@@ -1,0 +1,117 @@
+If your goal is to continuously feed BuiltEthiopia, I'd monitor sources in tiers.
+
+Tier 1 — Official Sources (Most Important)
+Addis Ababa Corridor Portal
+
+This is probably the single most important source for your site.
+
+Addis Ababa Corridor & Riverside Project
+
+Project descriptions
+Corridor segments
+Maps
+Riverside developments
+Photos
+
+Addis Ababa Corridor Project Portal
+
+Prime Minister's Office / Government Communication Service
+
+This is where Abiy's administration explains the strategic purpose behind projects.
+
+Examples:
+
+Corridor development
+Urban renewal
+Housing
+Riverside projects
+National infrastructure
+
+Government Communication Service
+
+Ethiopian News Agency (ENA)
+
+ENA is often the first place where:
+
+New projects are announced
+Expansion plans are reported
+Official statistics are published
+
+For example, ENA recently reported corridor development expanding to 75 cities.
+
+Tier 2 — Project Tracking Sources
+Addis Ababa City Administration
+
+For:
+
+New corridor phases
+Road projects
+Parks
+Public spaces
+Mayor announcements
+
+Much of the detailed implementation comes from the city administration rather than federal agencies.
+
+Ministry of Urban and Infrastructure
+
+For:
+
+National corridor rollout
+Smart city initiatives
+Urban development policies
+
+The ministry is effectively the "master source" for nationwide corridor expansion.
+
+Tier 3 — Research & Analysis
+Urban Studies & Academic Papers
+
+Useful because they often list specific corridors and project names.
+
+For example, studies reference corridors such as:
+
+Arat Kilo → Meskel Square → Bole Bridge
+Megenagna → Diaspora Square → Arat Kilo
+Other major Addis routes analyzed for traffic and urban impact.
+
+These papers are gold mines for BuiltEthiopia because they contain structured project information.
+
+Tier 4 — Media & Visual Sources
+EBC
+ENA
+Fana
+Addis Media Network
+
+They frequently publish:
+
+Drone footage
+Before/after imagery
+Progress updates
+
+These can populate your galleries and timelines.
+
+What I Would Do
+
+For BuiltEthiopia, create a database structure:
+
+Category: Urban Transformation
+Corridor Development
+Riverside Development
+Smart City Projects
+Housing
+Category: Heritage
+Adwa Museum
+Unity Park
+Historical restoration
+Category: Science & Innovation
+Science Museum
+Technology hubs
+Category: Mega Projects
+Chaka Project
+New airport developments
+National flagship projects
+Category: Parks & Public Spaces
+Entoto
+Friendship Park
+Sheger Riverside
+
+If I were building BuiltEthiopia today, I would start by manually collecting and documenting about 100 flagship projects from 2018–2026. Once that database exists, AI can do the rest: summaries, timelines, maps, recommendations, comparisons, and investment insights. That's the point where the platform becomes genuinely difficult for anyone else to replicate.

@@ -1,0 +1,163 @@
+# Media Centre Module – BuiltEthiopia
+
+## Objective
+
+Create a professional Media Centre for BuiltEthiopia that serves journalists, government communication offices, public institutions, researchers, development partners, and the general public.
+
+The Media Centre should become the central location for official media resources related to Ethiopia's development.
+
+This is not a blog.
+
+It is an institutional media resource.
+
+---
+
+## URL
+
+/media
+
+---
+
+## Sections
+
+### Latest Press Releases
+
+Display official press releases published by BuiltEthiopia and those received from verified institutions.
+
+Each release should include:
+
+* Title
+* Summary
+* Organization
+* Date
+* Related Project
+* Related Region
+* Download PDF (if available)
+
+---
+
+### Media Gallery
+
+Organize media into categories:
+
+* Infrastructure
+* Roads
+* Railways
+* Airports
+* Housing
+* Hospitals
+* Schools
+* Energy
+* Industrial Parks
+* Parks
+* Government Buildings
+* Tourism
+
+Each gallery item should include metadata and connect back to its related project.
+
+---
+
+### Photo Library
+
+Provide searchable project photographs.
+
+Each image should include:
+
+* Caption
+* Photographer or Source
+* Organization
+* Project
+* Region
+* Date
+* Usage rights
+* Verification status
+
+---
+
+### Video Library
+
+Organize official videos by project and organization.
+
+Support:
+
+* Embedded videos
+* Drone footage
+* Progress updates
+* Opening ceremonies
+* Interviews
+
+---
+
+### Logos & Brand Assets
+
+Provide official BuiltEthiopia branding.
+
+Include:
+
+* Logos
+* Brand colors
+* Usage guidelines
+* Media contact
+
+---
+
+### Media Contacts
+
+Display:
+
+Government Relations
+
+[government@builtethiopia.com](mailto:government@builtethiopia.com)
+
+Editorial
+
+[editor@builtethiopia.com](mailto:editor@builtethiopia.com)
+
+Media
+
+[media@builtethiopia.com](mailto:media@builtethiopia.com)
+
+General
+
+[info@builtethiopia.com](mailto:info@builtethiopia.com)
+
+---
+
+### Press Resources
+
+Create a downloadable media package containing:
+
+* Platform overview
+* Founder biography
+* Leadership information
+* High-resolution logos
+* Platform screenshots
+* Media Kit
+* Press Kit
+
+---
+
+## Future Expansion
+
+Prepare for:
+
+* Press accreditation
+* Event coverage requests
+* Media interview requests
+* Government media submissions
+* Livestream archive
+* Podcast archive
+
+---
+
+## Design
+
+Use the same institutional dark navy and orange design language.
+
+The page should resemble the media center of an international organization or government institution.
+
+---
+
+## Long-Term Vision
+
+The Media Centre should become the primary location where journalists, researchers, government agencies, and development partners obtain trusted visual and editorial resources about Ethiopia's development.

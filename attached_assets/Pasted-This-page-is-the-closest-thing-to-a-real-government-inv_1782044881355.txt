@@ -1,0 +1,239 @@
+This page is the closest thing to a real government/investor portal on the site.
+
+My score: 9.2/10
+
+Of all the pages you've shown me, this one has the highest potential value.
+
+What immediately works
+1. The page has a clear audience
+
+The homepage tries to serve everyone.
+
+The Heritage page serves tourists, students, and culture enthusiasts.
+
+The Investment page has one audience:
+
+Investors.
+
+That's why it feels focused.
+
+2. The metrics are strong
+
+I like:
+
+13+ Industrial Parks
+$5B+ FDI
+100K+ Jobs
+5,150 MW Clean Energy
+
+Visitors immediately understand:
+
+Ethiopia is building an economic story.
+
+3. Fantoli AI actually makes sense here
+
+The questions are useful:
+
+Best opportunities?
+Foreign ownership?
+Agriculture?
+Incentives?
+
+These are investor questions.
+
+Unlike many AI chat widgets, these feel natural.
+
+Biggest Problem
+The cards don't yet justify why an investor should care.
+
+Current:
+
+Bole-Lemi Industrial Park
+
+Special economic zone attracting FDI...
+
+Hawassa Industrial Park
+
+30,000+ jobs created...
+
+Good.
+
+But investors want:
+
+Investment Snapshot
+
+For example:
+
+Hawassa Industrial Park
+
+Investment:
+$250M
+
+Status:
+Operational
+
+Jobs:
+30,000+
+
+Sector:
+Textiles & Manufacturing
+
+Export Markets:
+EU, US, Middle East
+
+That immediately answers:
+
+Why should I click?
+
+Missing Feature #1
+Opportunity Score
+
+This is where BuiltEthiopia can become unique.
+
+Example:
+
+Hawassa Industrial Park
+
+Opportunity Score:
+92/100
+
+Why?
+
+Logistics 85
+Labor 94
+Energy 96
+Infrastructure 90
+
+Now you're not just documenting projects.
+
+You're helping decisions.
+
+Missing Feature #2
+Transformation Timeline
+
+You already nailed this on Heritage.
+
+Investment needs it too.
+
+Example:
+
+Hawassa
+
+2015
+Park launched
+
+2017
+Operations begin
+
+2020
+Export expansion
+
+2023
+Capacity growth
+
+2025
+New investment phase
+
+This is the same storytelling formula that worked for Lalibela.
+
+Missing Feature #3
+Connected Assets
+
+This is where your platform becomes impossible to copy.
+
+For Hawassa:
+
+Connected Assets
+
+Hawassa Airport
+Hawassa University
+Tourism Corridor
+Road Infrastructure
+Housing Projects
+
+Now investors understand the ecosystem.
+
+Biggest Strategic Risk
+
+The hero text says:
+
+Africa's Investment Frontier
+
+That's ambitious.
+
+You need evidence underneath.
+
+The page should prove it.
+
+For example:
+
+Why Ethiopia?
+Strategic location
+Renewable energy
+Population
+Industrial parks
+Market access
+
+The page should answer skepticism immediately.
+
+Something I really like
+
+The investment amount badges on the images.
+
+$100 million USD
+
+$250 million USD
+
+That's exactly the kind of information investors notice.
+
+I would expand this.
+
+Maybe:
+
+Investment
+Jobs
+Status
+
+all visible on the card.
+
+If I were improving only one thing
+
+I would make every investment card expandable just like Heritage.
+
+Example:
+
+Hawassa Industrial Park
+
+Overview
+
+Timeline
+
+Investment Impact
+
+Jobs Created
+
+Key Industries
+
+Infrastructure
+
+Related Projects
+
+Ask Fantoli
+
+The Heritage page is currently your most sophisticated page from a storytelling perspective.
+
+The Investment page should borrow that same structure.
+
+My ranking now
+Investment ⭐ 9.2/10
+Heritage ⭐ 9.0/10
+Homepage ⭐ 8.8/10
+Projects ⭐ 8.5/10
+Tourism ⭐ 8.5/10
+Map ⭐ 6.5/10
+
+The interesting thing is that the Investment section is starting to answer a question no other Ethiopia website answers well:
+
+"Where is Ethiopia building economic opportunity, and why does it matter?"
+
+That's a very powerful niche if you execute it well.

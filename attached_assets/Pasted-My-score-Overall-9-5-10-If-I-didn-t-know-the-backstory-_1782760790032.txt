@@ -1,0 +1,119 @@
+My score:
+
+Overall
+
+9.5 / 10
+
+If I didn't know the backstory, I would assume this came from an established organization.
+
+What is excellent
+
+✅ Cover page
+
+The dark navy cover immediately gives an institutional feel. The typography and layout are clean and professional.
+
+✅ Scope of Coverage
+
+This page is easy to scan. Government officials don't have much time, so the bullet-point format works well.
+
+✅ Platform Overview
+
+This is probably the strongest page.
+
+It clearly communicates that BuiltEthiopia is more than a news website by listing the platform modules.
+
+✅ Editorial Standards
+
+Excellent.
+
+This is what gives institutions confidence that there is a process behind the platform.
+
+✅ Institutional Collaboration
+
+Exactly the tone I was hoping for.
+
+It says:
+
+"We invite cooperation."
+
+It does not sound like:
+
+"Please help us."
+
+That's a big difference.
+
+✅ Leadership
+
+Simple.
+
+Professional.
+
+Not overdone.
+
+Three improvements before sending
+1. Add one page called:
+"Why BuiltEthiopia?"
+
+This is the only thing I think is missing.
+
+Answer one question:
+
+Why does this platform exist if government websites already exist?
+
+Something like:
+
+Development information is spread across many organizations.
+Projects evolve over years and are difficult to follow.
+BuiltEthiopia connects projects, organizations, documents, maps, timelines, and updates into one searchable public record.
+The platform complements—not replaces—official government communication.
+
+That page becomes your value proposition.
+
+2. Add screenshots
+
+Instead of only listing:
+
+Dashboard
+Map
+Timeline
+
+Show them.
+
+One page with four screenshots:
+
+Dashboard
+Project page
+Map
+Organization profile
+
+People believe what they can see.
+
+3. Add one sentence at the end
+
+Instead of ending with:
+
+"Invitation to Collaborate"
+
+End with something stronger.
+
+For example:
+
+BuiltEthiopia seeks long-term institutional collaboration to improve the quality, accessibility, and historical preservation of Ethiopia's publicly available development information.
+
+That sounds like a mission, not a request.
+
+One tiny wording change
+
+On page 3, the module list includes:
+
+AI Development Assistant
+
+I'd label it:
+
+AI Development Assistant (Planned)
+
+or
+
+AI Development Assistant — Coming Soon
+
+You don't want anyone expecting it today if it isn't ready.

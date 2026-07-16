@@ -1,0 +1,295 @@
+I want you to transform my existing BuiltEthiopia website into a professional, scalable development-intelligence platform.
+
+Before changing anything, inspect the entire existing project, database structure, routes, components, authentication system, and current design. Preserve useful existing work. Do not replace the project with a generic template.
+
+PROJECT IDENTITY
+
+Name: BuiltEthiopia
+
+Positioning:
+BuiltEthiopia is an independent digital platform that documents Ethiopia’s infrastructure, investment, urban development, heritage, public projects, and national transformation.
+
+Long-term direction:
+BuiltEthiopia will evolve into Ethiopia’s Development Intelligence and Advisory Firm. However, we are not pretending that all those capabilities already exist. The immediate goal is to build a strong, functional public-information platform that can later support research, advisory services, institutional partnerships, and advanced data products.
+
+CORE USERS
+
+The platform should serve:
+
+- Ethiopian citizens
+- Government institutions
+- Investors
+- Researchers
+- Journalists
+- Development organizations
+- Tourists and diaspora communities
+- BuiltEthiopia administrators and editors
+
+PHASE ONE: BUILD THE REAL FOUNDATION
+
+Build a working MVP containing the following modules:
+
+1. National Projects Database
+
+Create structured project profiles with:
+
+- Project name
+- Slug
+- Short summary
+- Full description
+- Category
+- Region
+- City or location
+- Geographic coordinates
+- Project owner
+- Contractor
+- Consultant
+- Funding source
+- Estimated cost
+- Start date
+- Expected completion date
+- Current status
+- Completion percentage
+- Last verified date
+- Verification status
+- Featured image
+- Image gallery
+- Sources and references
+- Related documents
+- Related organizations
+- Timeline updates
+
+Project statuses should include:
+
+- Proposed
+- Planned
+- Under study
+- Tendering
+- Under construction
+- Delayed
+- Suspended
+- Completed
+- Operational
+- Cancelled
+
+2. Organization Directory
+
+Create profiles for:
+
+- Federal ministries
+- Regional governments
+- City administrations
+- Public enterprises
+- Contractors
+- Consulting firms
+- Investment agencies
+- Universities
+- Development organizations
+
+Each organization should have:
+
+- Name
+- Logo
+- Organization type
+- Description
+- Website
+- Email
+- Phone number
+- Headquarters
+- Region
+- Verification status
+- Related projects
+- Documents
+- Latest updates
+
+3. Development Map
+
+Create an interactive map of Ethiopia displaying project locations.
+
+Users must be able to filter projects by:
+
+- Category
+- Region
+- Status
+- Organization
+- Completion year
+
+Clicking a map marker should display a project preview and a link to the complete project profile.
+
+Use an open-source mapping solution such as Leaflet and OpenStreetMap unless the existing project already uses another suitable mapping system.
+
+4. Development Timeline and Activity Feed
+
+Create a chronological feed showing:
+
+- New projects added
+- Construction progress updated
+- Project status changed
+- Organization verified
+- Investment announced
+- Official document published
+- Project completed
+
+Each activity entry should link to the relevant project or organization.
+
+5. National Dashboard
+
+Create a dashboard displaying real database statistics, including:
+
+- Total projects
+- Projects under construction
+- Completed projects
+- Planned projects
+- Projects by region
+- Projects by category
+- Projects by status
+- Recently updated projects
+
+Do not use invented numbers. All dashboard calculations must come from the database.
+
+6. Document Library
+
+Allow administrators to attach and categorize:
+
+- Government reports
+- Feasibility studies
+- Project documents
+- Investment documents
+- Maps
+- Policies
+- Public announcements
+
+Store document metadata, source organization, publication date, category, and related projects.
+
+7. Institutional Submission Portal
+
+Create a secure form allowing institutions to submit:
+
+- New projects
+- Corrections
+- Project updates
+- Documents
+- Photographs
+- Press releases
+- Organization information
+
+Submissions must enter a moderation queue. Nothing submitted by an outside institution should be published automatically.
+
+8. Administration System
+
+Create a secure administration dashboard where authorized users can:
+
+- Add, edit, archive, and publish projects
+- Manage organizations
+- Review institutional submissions
+- Upload documents and images
+- Add project timeline updates
+- Verify information
+- Feature selected projects
+- View basic platform statistics
+- Manage categories, regions, and project statuses
+
+Use role-based permissions:
+
+- Super Administrator
+- Administrator
+- Editor
+- Institutional Contributor
+
+9. Search and Filtering
+
+Create a global search covering projects, organizations, documents, and updates.
+
+Provide useful filters and human-readable URLs. Search pages should be fast, mobile-friendly, and easy to understand.
+
+10. Public Trust and Transparency
+
+Create or improve these pages:
+
+- About BuiltEthiopia
+- Mission and Vision
+- Editorial Policy
+- Verification Methodology
+- Corrections Policy
+- Government and Institutional Collaboration
+- Institutional Profile
+- Contact
+- Privacy Policy
+- Terms of Use
+
+Every project should clearly show:
+
+- Information sources
+- Last updated date
+- Last verified date
+- Verification status
+
+DESIGN DIRECTION
+
+The platform should feel like a serious national development database—not a news blog, government propaganda page, tourism template, or ordinary construction website.
+
+The design should be:
+
+- Professional
+- Modern
+- Credible
+- Data-focused
+- Visually connected to Ethiopia without excessive flag colors
+- Easy to use on mobile and desktop
+- Accessible and responsive
+
+Use restrained Ethiopian-inspired colors, strong typography, generous spacing, clean cards, readable data tables, and clear status indicators.
+
+Do not fill the interface with unnecessary animations, gradients, oversized headings, or generic AI-generated marketing language.
+
+TECHNICAL REQUIREMENTS
+
+- Use the project’s existing technology when practical.
+- Use PostgreSQL for production data.
+- Create a clean relational database schema.
+- Add proper validation and error handling.
+- Use reusable components.
+- Protect administration routes.
+- Sanitize user submissions.
+- Add pagination for large datasets.
+- Optimize images and page performance.
+- Create database migrations.
+- Preserve source attribution.
+- Make the architecture expandable for multiple languages later.
+- Prepare the structure for Amharic and Afaan Oromo, but launch the first complete version in English.
+- Do not expose credentials or secrets in the source code.
+- Do not invent institutional partnerships, government approvals, project facts, statistics, or verification claims.
+
+DEVELOPMENT PROCESS
+
+Work carefully in stages.
+
+First:
+
+1. Audit the existing project.
+2. Explain what already exists.
+3. Identify what should be preserved, repaired, removed, or rebuilt.
+4. Present the proposed database schema.
+5. Present the proposed routes and page structure.
+6. Produce a practical implementation plan.
+
+After that, begin implementing the foundation.
+
+Do not attempt to create every future BuiltEthiopia business unit immediately. Do not create empty pages merely to make the platform appear larger.
+
+The priority is a polished, functional system containing:
+
+- Projects
+- Organizations
+- Map
+- Timeline
+- Dashboard
+- Documents
+- Institutional submissions
+- Administration
+- Search
+- Verification and source transparency
+
+Build this as a credible platform that Kalid Kayo can demonstrate to institutions, investors, researchers, and development partners.
+
+The standard is not “a decent Replit website.” The standard is a serious, maintainable platform that can gradually become Ethiopia’s trusted development-intelligence infrastructure.

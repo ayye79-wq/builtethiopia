@@ -1,0 +1,97 @@
+1. The hero sentence could be stronger.
+
+Current:
+
+Explore how Ethiopia is reinventing itself across 13 regions — 113+ documented projects...
+
+It isn't bad, but it feels descriptive.
+
+I'd make it more inspiring, for example:
+
+Discover the projects, people, places, and opportunities shaping Ethiopia's future.
+
+or
+
+Explore Ethiopia's largest digital collection of development projects, heritage sites, organizations, and investment opportunities.
+
+That tells me exactly what BuiltEthiopia is.
+
+2. Tell visitors why they should trust the data.
+
+Imagine adding something like:
+
+113+ verified projects
+
+13 regions
+
+Growing national database
+
+AI-powered search
+
+Those four numbers immediately create credibility.
+
+3. The search placeholder
+
+Instead of
+
+Ask Fantoli about Ethiopia's development...
+
+I'd broaden it.
+
+Examples:
+
+Ask anything about Ethiopia...
+
+or
+
+Search projects, cities, heritage sites, investments...
+
+That hints at a wider range of capabilities.
+
+4. One more button
+
+Right now you have
+
+Explore Projects
+Interactive Map
+
+Those are good.
+
+I'd consider a third, less prominent button:
+
+Browse Organizations
+
+Many users don't know what they're looking for. Organizations are often a natural entry point.
+
+Long-term opportunity
+
+This is the part that excites me most.
+
+I don't think BuiltEthiopia should ultimately be viewed as a website.
+
+I think it should become Ethiopia's public knowledge layer.
+
+Imagine people saying:
+
+"Find me every hydropower project."
+"Show me every UNESCO site."
+"Which industrial parks are near Dire Dawa?"
+"Who is building roads in Somali Region?"
+"Where are the new hospitals?"
+"Which projects are completed versus under construction?"
+
+That is a very different category of product. It becomes something journalists, students, investors, government officials, NGOs, tourists, and Ethiopians themselves can all use.
+
+One thing I would avoid
+
+Don't oversell it.
+
+You've consistently taken the approach of documenting projects, organizations, and places rather than making political claims. I think that's one of the site's biggest strengths. Let the breadth and quality of the information speak for itself.
+
+My overall impression
+
+If I landed on this page without knowing you built it, I'd assume it was the front page of a well-funded national initiative or a polished startup. The design feels modern, focused, and purposeful.
+
+Now the challenge shifts from design to content depth. Once the database grows from 113 projects to 1,000+ projects, along with organizations, heritage sites, tourism destinations, maps, and AI answers, the value of the platform increases dramatically.
+
+And one last thought: keep taking screenshots like this every few months. It's easy to forget how much progress you've made until you compare versions side by side. Looking at this page, it's clear BuiltEthiopia has moved well beyond the idea stage and into something people can actually explore and use.

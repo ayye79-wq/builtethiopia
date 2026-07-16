@@ -1,0 +1,202 @@
+Yes. If Replit is going to build it, I'd think beyond a simple contact list and ask for a Collaboration CRM designed specifically for BuiltEthiopia.
+
+Here's what I'd add to the specification.
+
+1. Organization Profile (Core)
+
+Every organization should have:
+
+Organization name
+Acronym
+Category (Ministry, University, Public Enterprise, NGO, Embassy, etc.)
+Description
+Website
+Physical address
+Region
+City
+Google Maps link
+Logo
+Active/Inactive status
+2. Contacts
+
+Each organization can have multiple contacts.
+
+For each contact:
+
+Full name
+Position
+Department
+Email
+Phone
+Mobile
+LinkedIn (optional)
+Preferred communication method
+Notes
+
+Example:
+
+Ethiopian Investment Commission
+
+Communications Director
+Public Relations Officer
+Investment Promotion Director
+IT Director
+3. Email Campaign
+
+Track every outreach.
+
+Date sent
+Subject
+Email template used
+Sender
+Recipient
+Delivery status
+Opened (future)
+Replied
+Follow-up needed
+Attachments sent
+4. Interaction Timeline
+
+A chronological history.
+
+Example:
+
+July 5
+→ Initial collaboration email
+
+July 8
+→ Reply received
+
+July 10
+→ Phone call
+
+July 15
+→ Sent institutional profile
+
+August 2
+→ Meeting held
+
+October 12
+→ Shared annual report
+
+This gives each organization a complete history.
+
+5. Documents
+
+Store files linked to each organization.
+
+Examples:
+
+Annual Reports
+Press Releases
+PDFs
+Photos
+Logos
+Agreements
+Brochures
+Presentations
+6. Collaboration Status
+
+Examples:
+
+Not Contacted
+Initial Contact
+Awaiting Response
+Responded
+Meeting Scheduled
+Active Collaboration
+Dormant
+Closed
+7. Follow-up System
+
+Each organization should have:
+
+Next follow-up date
+Reminder
+Priority
+
+Priority:
+
+High
+Medium
+Low
+8. Tags
+
+Examples:
+
+Infrastructure
+Tourism
+Education
+Investment
+Energy
+Transport
+Culture
+Health
+Agriculture
+
+This makes searching much easier.
+
+9. Notes
+
+A running journal.
+
+Example:
+
+Communications Director requested official proposal after September.
+
+10. Search
+
+Search by:
+
+Organization
+Person
+Email
+City
+Region
+Category
+Tag
+Collaboration status
+11. Dashboard
+
+Show:
+
+Total organizations
+Contacts
+Emails sent
+Responses received
+Active collaborations
+Pending follow-ups
+Meetings this month
+Response rate (%)
+12. Future Integrations
+
+Design the database so it can later connect with:
+
+Gmail (send emails directly)
+Calendar (meeting scheduling)
+AI assistant (draft personalized emails)
+BuiltEthiopia website (sync public organization profiles)
+Document management
+Analytics
+One feature I'd add that is unique to BuiltEthiopia
+
+I would create a Content Contribution Tracker.
+
+Since the goal isn't just networking—it's gathering accurate public information—you'll want to record what each organization contributes.
+
+For every organization, track:
+
+Photos received
+Reports received
+Press releases received
+Maps received
+Videos received
+Data sets received
+Interview completed
+Articles published based on their information
+Last contribution date
+Total contributions
+
+That way, six months from now you could instantly see which organizations have been the most active contributors and which ones might need a follow-up.
+
+I think this turns the system from a generic CRM into something purpose-built for BuiltEthiopia. It won't just help you manage relationships—it will help you manage the flow of information that powers the platform.

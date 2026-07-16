@@ -1,0 +1,233 @@
+# National Projects Database – BuiltEthiopia
+
+## Objective
+
+Transform BuiltEthiopia from a news website into a structured national database of Ethiopia's development projects.
+
+Every development project should have its own permanent profile page.
+
+News articles may reference projects, but projects should exist independently as long-term records that are updated throughout their lifecycle.
+
+---
+
+## Project Model
+
+Create a standardized project record with the following fields:
+
+### Basic Information
+
+* Project Name
+* Project ID (automatic)
+* Project Slug
+* Short Description
+* Full Description
+
+---
+
+### Classification
+
+* Category
+
+  * Roads
+  * Railways
+  * Airports
+  * Housing
+  * Hospitals
+  * Schools
+  * Parks
+  * Water
+  * Energy
+  * Industry
+  * Tourism
+  * Government Buildings
+  * Smart Cities
+  * Other
+
+* Status
+
+  * Proposed
+  * Planning
+  * Under Construction
+  * Near Completion
+  * Completed
+  * Suspended
+
+---
+
+### Location
+
+* Country
+* Region
+* City
+* Woreda (optional)
+* Latitude
+* Longitude
+
+Future-ready for map integration.
+
+---
+
+### Organizations
+
+Allow multiple linked organizations.
+
+Examples:
+
+Owner
+
+Funding Agency
+
+Executing Agency
+
+Contractor
+
+Consultant
+
+Each should connect directly to Organization Profiles.
+
+---
+
+### Financial Information
+
+* Budget
+* Currency
+* Funding Source
+* Financing Type
+* Procurement Method (optional)
+
+---
+
+### Timeline
+
+* Announcement Date
+* Groundbreaking Date
+* Construction Start
+* Expected Completion
+* Actual Completion
+
+---
+
+### Progress
+
+Display:
+
+* Progress Percentage
+* Current Phase
+* Latest Milestone
+
+Use a visual progress bar.
+
+---
+
+### Media
+
+Allow:
+
+* Photos
+* Videos
+* Drone Footage
+* Maps
+* Renderings
+* Official Documents
+* PDFs
+
+---
+
+### Related Content
+
+Automatically connect:
+
+* News Articles
+* Press Releases
+* Organizations
+* Similar Projects
+
+---
+
+### Sources
+
+Store multiple sources.
+
+Examples:
+
+Official Government Source
+
+Contractor
+
+Public Enterprise
+
+News Agency
+
+BuiltEthiopia Research
+
+Every update should reference its source.
+
+---
+
+## Project Timeline
+
+Display a chronological timeline.
+
+Example:
+
+Announcement
+
+↓
+
+Groundbreaking
+
+↓
+
+20%
+
+↓
+
+50%
+
+↓
+
+75%
+
+↓
+
+Completed
+
+↓
+
+Opening Ceremony
+
+Each milestone should preserve photos and documents.
+
+---
+
+## Future Expansion
+
+Prepare architecture for:
+
+* Satellite imagery
+* GIS layers
+* AI-generated summaries
+* Historical versions
+* Progress comparisons
+* Interactive maps
+* Public comments (optional)
+* Government submissions
+* Verification badges
+
+---
+
+## Design
+
+The page should resemble a professional project management profile rather than a news article.
+
+Use cards, timelines, statistics, and structured sections.
+
+The design should communicate permanence, organization, and credibility.
+
+---
+
+## Long-Term Vision
+
+BuiltEthiopia should become Ethiopia's permanent digital archive of infrastructure and development.
+
+Articles may come and go, but project records should remain searchable and continuously updated for years.

@@ -1,0 +1,166 @@
+Next Improvement #1: Timeline Mode
+
+Add a toggle:
+
+Map | Timeline
+
+Users can slide:
+
+2018 → 2026
+
+and watch projects appear.
+
+Example:
+
+2019 → Unity Park
+2020 → Entoto Park
+2020 → Friendship Park
+2022 → Science Museum
+2023 → Corridor Development Phase 1
+2024 → Adwa Museum
+
+This becomes Ethiopia's transformation story.
+
+Next Improvement #2: Before / After Slider
+
+Every project should have:
+
+BEFORE ←→ AFTER
+
+This is probably the most powerful feature on the entire site.
+
+Especially for:
+
+Piassa
+Arat Kilo
+Meskel Square
+Sheger Riverside
+
+People love visual proof.
+
+Next Improvement #3: Regional Transformation Score
+
+Create a score:
+
+Region	Projects	Score
+Addis Ababa	120	95
+Oromia	80	84
+Amhara	60	73
+
+Now users can compare development activity.
+
+Next Improvement #4: AI Guided Tour
+
+User asks:
+
+I have one day in Addis.
+
+AI creates:
+
+Morning:
+
+Science Museum
+
+Lunch:
+
+Unity Park area
+
+Afternoon:
+
+Corridor Development walk
+
+Evening:
+
+Sheger Riverside
+
+This combines your data into a usable experience.
+
+Next Improvement #5: Project Dashboard
+
+For every project:
+
+Progress
+Budget
+Completion
+Photos
+Videos
+Map
+Nearby Attractions
+
+Think:
+
+Wikipedia page + Google Maps + Dashboard
+
+Next Improvement #6: Drone View Gallery
+
+Massive opportunity.
+
+Collect:
+
+Government drone footage
+Public drone footage
+YouTube embeds
+
+Now users can fly over:
+
+Corridor developments
+Parks
+Riverside projects
+
+Very powerful visually.
+
+Next Improvement #7: Ethiopia Then & Now
+
+This could go viral.
+
+Example:
+
+Piassa 1960
+↓
+Piassa 1990
+↓
+Piassa 2010
+↓
+Piassa 2026
+
+AI explains what changed.
+
+Next Improvement #8 (My Favorite)
+"What Is Near Me?"
+
+User opens site in Addis.
+
+BuiltEthiopia shows:
+
+Within 5 km:
+
+12 development projects
+4 museums
+3 parks
+2 heritage sites
+
+Most people don't realize how much is around them.
+
+Next Improvement #9 (The PM Feature)
+Transformation Counter
+
+On homepage:
+
+Built Ethiopia Since 2018
+
+127 Projects Documented
+48 Heritage Sites Restored
+1,245 km Urban Corridors
+18 Parks Created
+6.2 Million Visitors
+
+This immediately tells a story.
+
+If I had to prioritize:
+Before/After Slider
+Timeline Mode
+Transformation Counter
+AI Guided Tour
+Near Me
+
+Those five features would make BuiltEthiopia feel like a national platform instead of a directory.

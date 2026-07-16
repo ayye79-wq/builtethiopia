@@ -1,0 +1,128 @@
+# Government Partnership Module – BuiltEthiopia
+
+## Objective
+
+I want BuiltEthiopia to evolve from a news website into Ethiopia's central digital platform for documenting infrastructure and development projects.
+
+This page is **not** a marketing page. It is a professional landing page for government institutions, public enterprises, municipalities, development agencies, and authorized organizations that may wish to collaborate with BuiltEthiopia.
+
+The goal is to demonstrate that BuiltEthiopia is a serious, organized platform that welcomes official communication and values factual, verifiable information.
+
+---
+
+## Purpose
+
+The Government Partnership page should explain that BuiltEthiopia welcomes cooperation with:
+
+* Federal Ministries
+* Addis Ababa City Administration
+* Regional Governments
+* Public Enterprises
+* City Administrations
+* Infrastructure Agencies
+* Investment Commissions
+* Government Communication Offices
+* Universities
+* Development Organizations
+
+The page should make visitors feel that BuiltEthiopia is building a long-term institutional relationship rather than requesting favors.
+
+---
+
+## Information We Accept
+
+Government institutions should be encouraged to submit publicly shareable information such as:
+
+* Official press releases
+* Infrastructure project updates
+* Road construction updates
+* Housing projects
+* Hospital construction
+* School and university projects
+* Parks and recreational developments
+* Investment announcements
+* Public reports
+* Project completion announcements
+* Project groundbreaking ceremonies
+* Public statistics
+* Official photographs
+* Maps and renderings
+* Videos and drone footage
+* Event invitations
+* Public documents
+
+---
+
+## Editorial Principles
+
+Explain that:
+
+* Every submission is reviewed before publication.
+* BuiltEthiopia verifies factual information whenever possible.
+* Editorial independence is maintained.
+* Sources are clearly identified.
+* Corrections are welcomed if information changes.
+* The platform exists to preserve an accurate public record of Ethiopia's development.
+
+---
+
+## Contact Section
+
+Create a professional contact section with dedicated communication channels.
+
+Examples:
+
+Government Relations
+[government@builtethiopia.com](mailto:government@builtethiopia.com)
+
+Editorial
+[editor@builtethiopia.com](mailto:editor@builtethiopia.com)
+
+Media
+[media@builtethiopia.com](mailto:media@builtethiopia.com)
+
+General Information
+[info@builtethiopia.com](mailto:info@builtethiopia.com)
+
+At this stage these addresses may all forward to one inbox, but the interface should present them as separate organizational contacts.
+
+---
+
+## Future Vision
+
+Design this page with future expansion in mind.
+
+Later versions of BuiltEthiopia should allow government organizations to:
+
+* Submit project updates online
+* Upload official documents
+* Upload project photos
+* Upload videos
+* Request corrections
+* Provide project statistics
+* Maintain organization profiles
+* Track submitted updates
+
+These features do not need to be functional today, but the page structure should anticipate them.
+
+---
+
+## Design Style
+
+The page should feel:
+
+* Professional
+* Institutional
+* Government-friendly
+* Modern
+* Clean
+* Minimal
+* Trustworthy
+
+Avoid making it look like a news article.
+
+Instead, it should resemble the partnership pages used by organizations such as the World Bank, UN agencies, or major international development platforms.
+
+The overall message should be:
+
+**"BuiltEthiopia exists to document Ethiopia's development, and government institutions are invited to collaborate by sharing official, publicly available information to improve the accuracy and completeness of the national development record."**

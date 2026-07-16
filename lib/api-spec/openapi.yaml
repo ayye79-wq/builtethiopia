@@ -1,0 +1,2432 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: EthioAtlas API - Ethiopia's AI-Powered National Transformation Platform
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: projects
+    description: Development projects, heritage sites, tourism & investment opportunities
+  - name: categories
+    description: Project categories
+  - name: regions
+    description: Ethiopian regions and cities
+  - name: attractions
+    description: Nearby attractions linked to projects
+  - name: chat
+    description: AI assistant chat
+  - name: stats
+    description: Platform statistics and summaries
+  - name: organizations
+    description: Ethiopian government institutions and public organizations
+  - name: submissions
+    description: Project update submissions for editorial review
+  - name: milestones
+    description: Project history milestones and timeline events
+  - name: crm
+    description: Private collaboration CRM (organizations, contacts, activity, users) — requires authentication
+  - name: activity-feed
+    description: Public "Latest Updates" activity feed
+  - name: documents
+    description: Ethiopia's digital document library — plans, reports, and official publications
+  - name: media
+    description: Media Centre — press releases, photo gallery, and video library
+
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+
+  /projects:
+    get:
+      operationId: listProjects
+      tags: [projects]
+      summary: List all projects
+      description: Returns a paginated list of projects, optionally filtered
+      parameters:
+        - name: category
+          in: query
+          schema:
+            type: string
+          description: Filter by category slug
+        - name: region
+          in: query
+          schema:
+            type: string
+          description: Filter by region slug
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [completed, ongoing, planned]
+          description: Filter by project status
+        - name: search
+          in: query
+          schema:
+            type: string
+          description: Search by project name or description
+        - name: featured
+          in: query
+          schema:
+            type: boolean
+          description: Return only featured projects
+      responses:
+        "200":
+          description: List of projects
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Project"
+    post:
+      operationId: createProject
+      tags: [projects]
+      summary: Create a project
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProjectInput"
+      responses:
+        "201":
+          description: Created project
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Project"
+
+  /projects/{id}:
+    get:
+      operationId: getProject
+      tags: [projects]
+      summary: Get a single project
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Project details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProjectDetail"
+        "404":
+          description: Not found
+    patch:
+      operationId: updateProject
+      tags: [projects]
+      summary: Update a project
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProjectUpdate"
+      responses:
+        "200":
+          description: Updated project
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Project"
+    delete:
+      operationId: deleteProject
+      tags: [projects]
+      summary: Delete a project
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /projects/map:
+    get:
+      operationId: getProjectsMapData
+      tags: [projects]
+      summary: Get all projects with map coordinates
+      description: Lightweight endpoint returning only fields needed for map rendering
+      parameters:
+        - name: category
+          in: query
+          schema:
+            type: string
+        - name: region
+          in: query
+          schema:
+            type: string
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [completed, ongoing, planned]
+      responses:
+        "200":
+          description: Map data for all projects
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ProjectMapMarker"
+
+  /projects/featured:
+    get:
+      operationId: getFeaturedProjects
+      tags: [projects]
+      summary: Get featured projects
+      description: Returns featured/highlighted projects for the home page showcase
+      responses:
+        "200":
+          description: Featured projects
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Project"
+
+  /projects/{projectId}/milestones:
+    get:
+      operationId: listProjectMilestones
+      tags: [milestones]
+      summary: List milestones for a project
+      parameters:
+        - name: projectId
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: order
+          in: query
+          schema:
+            type: string
+            enum: [asc, desc]
+      responses:
+        "200":
+          description: List of milestones
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ProjectMilestone"
+    post:
+      operationId: createProjectMilestone
+      tags: [milestones]
+      summary: Add a milestone (admin)
+      parameters:
+        - name: projectId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateMilestoneInput"
+      responses:
+        "201":
+          description: Created milestone
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProjectMilestone"
+
+  /milestones/{id}:
+    patch:
+      operationId: updateProjectMilestone
+      tags: [milestones]
+      summary: Update a milestone (admin)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateMilestoneInput"
+      responses:
+        "200":
+          description: Updated milestone
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProjectMilestone"
+    delete:
+      operationId: deleteProjectMilestone
+      tags: [milestones]
+      summary: Delete a milestone (admin)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /submissions:
+    post:
+      operationId: createSubmission
+      tags: [submissions]
+      summary: Submit a project update for editorial review
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SubmissionInput"
+      responses:
+        "201":
+          description: Submission received
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SubmissionCreated"
+        "400":
+          description: Validation error
+
+  /admin/submissions:
+    get:
+      operationId: listSubmissions
+      tags: [submissions]
+      summary: List all submissions (admin)
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [new, under_review, needs_clarification, approved, rejected, published]
+      responses:
+        "200":
+          description: List of submissions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Submission"
+        "401":
+          description: Unauthorized
+
+  /admin/submissions/{id}:
+    get:
+      operationId: getSubmission
+      tags: [submissions]
+      summary: Get a single submission (admin)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Submission detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Submission"
+        "404":
+          description: Not found
+    patch:
+      operationId: updateSubmission
+      tags: [submissions]
+      summary: Update submission review status (admin)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SubmissionUpdate"
+      responses:
+        "200":
+          description: Updated submission
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Submission"
+
+  /organizations:
+    get:
+      operationId: listOrganizations
+      tags: [organizations]
+      summary: List all organizations
+      parameters:
+        - name: search
+          in: query
+          schema:
+            type: string
+          description: Search by organization name
+        - name: type
+          in: query
+          schema:
+            type: string
+            enum: [ministry, agency, enterprise, regional, city, university, other]
+          description: Filter by organization type
+      responses:
+        "200":
+          description: List of organizations
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Organization"
+
+  /organizations/{slug}:
+    get:
+      operationId: getOrganization
+      tags: [organizations]
+      summary: Get a single organization with stats and projects
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Organization detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OrganizationDetail"
+        "404":
+          description: Not found
+
+  /crm/me:
+    get:
+      operationId: getCrmMe
+      tags: [crm]
+      summary: Get (or JIT-provision) the current authenticated CRM user
+      responses:
+        "200":
+          description: Current CRM user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CrmUser"
+        "401":
+          description: Not authenticated
+
+  /crm/users:
+    get:
+      operationId: listCrmUsers
+      tags: [crm]
+      summary: List CRM users (admin only)
+      responses:
+        "200":
+          description: List of CRM users
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CrmUser"
+        "401":
+          description: Not authenticated
+        "403":
+          description: Forbidden
+
+  /crm/users/{id}/role:
+    patch:
+      operationId: updateCrmUserRole
+      tags: [crm]
+      summary: Update a CRM user's role (admin only)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CrmUserRoleUpdate"
+      responses:
+        "200":
+          description: Updated CRM user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CrmUser"
+        "401":
+          description: Not authenticated
+        "403":
+          description: Forbidden
+        "404":
+          description: Not found
+
+  /crm/organizations:
+    get:
+      operationId: listCrmOrganizations
+      tags: [crm]
+      summary: List all organizations with CRM fields (auth required)
+      parameters:
+        - name: search
+          in: query
+          schema:
+            type: string
+        - name: collaborationStatus
+          in: query
+          schema:
+            $ref: "#/components/schemas/CollaborationStatus"
+      responses:
+        "200":
+          description: List of organizations (CRM view)
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CrmOrganization"
+        "401":
+          description: Not authenticated
+    post:
+      operationId: createCrmOrganization
+      tags: [crm]
+      summary: Create a new organization (Admin/Editor only)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CrmOrganizationInput"
+      responses:
+        "201":
+          description: Created organization
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CrmOrganization"
+        "401":
+          description: Not authenticated
+        "403":
+          description: Forbidden
+
+  /crm/organizations/{id}:
+    get:
+      operationId: getCrmOrganization
+      tags: [crm]
+      summary: Get an organization with CRM fields, contacts, and activity (auth required)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Organization CRM detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CrmOrganizationDetail"
+        "401":
+          description: Not authenticated
+        "404":
+          description: Not found
+    patch:
+      operationId: updateCrmOrganization
+      tags: [crm]
+      summary: Update an organization's CRM fields (Admin/Editor only)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CrmOrganizationInput"
+      responses:
+        "200":
+          description: Updated organization
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CrmOrganization"
+        "401":
+          description: Not authenticated
+        "403":
+          description: Forbidden
+        "404":
+          description: Not found
+
+  /crm/organizations/{id}/contacts:
+    get:
+      operationId: listOrganizationContacts
+      tags: [crm]
+      summary: List contacts for an organization
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of contacts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/OrganizationContact"
+        "401":
+          description: Not authenticated
+    post:
+      operationId: createOrganizationContact
+      tags: [crm]
+      summary: Add a contact to an organization (Admin/Editor only)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OrganizationContactInput"
+      responses:
+        "201":
+          description: Created contact
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OrganizationContact"
+        "401":
+          description: Not authenticated
+        "403":
+          description: Forbidden
+
+  /crm/organizations/{id}/contacts/{contactId}:
+    patch:
+      operationId: updateOrganizationContact
+      tags: [crm]
+      summary: Update a contact (Admin/Editor only)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: contactId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OrganizationContactInput"
+      responses:
+        "200":
+          description: Updated contact
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OrganizationContact"
+        "401":
+          description: Not authenticated
+        "403":
+          description: Forbidden
+        "404":
+          description: Not found
+    delete:
+      operationId: deleteOrganizationContact
+      tags: [crm]
+      summary: Delete a contact (Admin/Editor only)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: contactId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+        "401":
+          description: Not authenticated
+        "403":
+          description: Forbidden
+        "404":
+          description: Not found
+
+  /crm/organizations/{id}/activity:
+    get:
+      operationId: listOrganizationActivity
+      tags: [crm]
+      summary: List activity/notes feed for an organization
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of activity entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/OrganizationActivity"
+        "401":
+          description: Not authenticated
+    post:
+      operationId: createOrganizationActivity
+      tags: [crm]
+      summary: Add an activity/note entry to an organization
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OrganizationActivityInput"
+      responses:
+        "201":
+          description: Created activity entry
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OrganizationActivity"
+        "401":
+          description: Not authenticated
+
+  /activity-feed:
+    get:
+      operationId: listPublicActivityFeed
+      tags: [activity-feed]
+      summary: List the latest public activity feed items
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+          description: Max number of items to return (default 10)
+      responses:
+        "200":
+          description: List of public activity feed items, newest first
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ActivityFeedItem"
+
+  /crm/activity-feed:
+    get:
+      operationId: listCrmActivityFeed
+      tags: [crm]
+      summary: List all activity feed items, including private ones (auth required)
+      responses:
+        "200":
+          description: List of activity feed items
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ActivityFeedItem"
+        "401":
+          description: Not authenticated
+    post:
+      operationId: createCrmActivityFeedItem
+      tags: [crm]
+      summary: Create a new activity feed item (Admin/Editor only)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ActivityFeedItemInput"
+      responses:
+        "201":
+          description: Created activity feed item
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ActivityFeedItem"
+        "401":
+          description: Not authenticated
+        "403":
+          description: Forbidden
+
+  /crm/activity-feed/{id}:
+    patch:
+      operationId: updateCrmActivityFeedItem
+      tags: [crm]
+      summary: Update an activity feed item (Admin/Editor only)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ActivityFeedItemInput"
+      responses:
+        "200":
+          description: Updated activity feed item
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ActivityFeedItem"
+        "401":
+          description: Not authenticated
+        "403":
+          description: Forbidden
+        "404":
+          description: Not found
+    delete:
+      operationId: deleteCrmActivityFeedItem
+      tags: [crm]
+      summary: Delete an activity feed item (Admin/Editor only)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+        "401":
+          description: Not authenticated
+        "403":
+          description: Forbidden
+        "404":
+          description: Not found
+
+  /categories:
+    get:
+      operationId: listCategories
+      tags: [categories]
+      summary: List all categories
+      responses:
+        "200":
+          description: All categories
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Category"
+
+  /regions:
+    get:
+      operationId: listRegions
+      tags: [regions]
+      summary: List all regions
+      responses:
+        "200":
+          description: All regions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Region"
+
+  /attractions:
+    get:
+      operationId: listAttractions
+      tags: [attractions]
+      summary: List attractions
+      parameters:
+        - name: projectId
+          in: query
+          schema:
+            type: integer
+          description: Filter attractions near a specific project
+        - name: type
+          in: query
+          schema:
+            type: string
+          description: Filter by attraction type (museum, hotel, restaurant, park, etc.)
+      responses:
+        "200":
+          description: List of attractions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Attraction"
+
+  /stats/summary:
+    get:
+      operationId: getPlatformStats
+      tags: [stats]
+      summary: Platform statistics summary
+      description: Returns counts by category, status, region — for the home page hero and dashboard
+      responses:
+        "200":
+          description: Platform stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlatformStats"
+
+  /stats/by-region:
+    get:
+      operationId: getStatsByRegion
+      tags: [stats]
+      summary: Project counts grouped by region
+      responses:
+        "200":
+          description: Stats by region
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/RegionStat"
+
+  /stats/by-category:
+    get:
+      operationId: getStatsByCategory
+      tags: [stats]
+      summary: Project counts grouped by category
+      responses:
+        "200":
+          description: Stats by category
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CategoryStat"
+
+  /chat/message:
+    post:
+      operationId: sendChatMessage
+      tags: [chat]
+      summary: Send a message to the AI assistant
+      description: AI assistant for tourism planning, investment queries, project discovery
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChatMessageInput"
+      responses:
+        "200":
+          description: AI response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatResponse"
+
+  /chat/history:
+    get:
+      operationId: getChatHistory
+      tags: [chat]
+      summary: Get recent chat session history
+      parameters:
+        - name: sessionId
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Chat messages
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ChatMessage"
+
+  /media/press-releases:
+    get:
+      operationId: listPressReleases
+      tags: [media]
+      summary: List press releases
+      parameters:
+        - name: search
+          in: query
+          schema:
+            type: string
+        - name: organization
+          in: query
+          schema:
+            type: integer
+        - name: region
+          in: query
+          schema:
+            type: integer
+        - name: featured
+          in: query
+          schema:
+            type: boolean
+      responses:
+        "200":
+          description: List of press releases
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PressRelease"
+
+  /media/press-releases/{id}:
+    get:
+      operationId: getPressRelease
+      tags: [media]
+      summary: Get a single press release
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Press release detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PressReleaseDetail"
+        "404":
+          description: Not found
+
+  /media/gallery:
+    get:
+      operationId: listMediaItems
+      tags: [media]
+      summary: List media gallery items (photos and videos)
+      parameters:
+        - name: type
+          in: query
+          schema:
+            type: string
+            enum: [photo, video, drone_footage, ceremony, interview]
+        - name: category
+          in: query
+          schema:
+            type: string
+        - name: project
+          in: query
+          schema:
+            type: integer
+        - name: region
+          in: query
+          schema:
+            type: integer
+        - name: featured
+          in: query
+          schema:
+            type: boolean
+      responses:
+        "200":
+          description: List of media items
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/MediaItem"
+
+  /documents:
+    get:
+      operationId: listDocuments
+      tags: [documents]
+      summary: List documents
+      description: Returns searchable/filterable list of documents in the digital library
+      parameters:
+        - name: search
+          in: query
+          schema:
+            type: string
+          description: Search by title or description
+        - name: category
+          in: query
+          schema:
+            type: string
+          description: Filter by document category slug
+        - name: organization
+          in: query
+          schema:
+            type: integer
+          description: Filter by organization ID
+        - name: region
+          in: query
+          schema:
+            type: integer
+          description: Filter by region ID
+        - name: year
+          in: query
+          schema:
+            type: integer
+          description: Filter by publication year
+        - name: language
+          in: query
+          schema:
+            type: string
+          description: Filter by language code (e.g. en, am)
+        - name: featured
+          in: query
+          schema:
+            type: boolean
+          description: Return only featured documents
+      responses:
+        "200":
+          description: List of documents
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Document"
+
+  /documents/{id}:
+    get:
+      operationId: getDocument
+      tags: [documents]
+      summary: Get a single document
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Document details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DocumentDetail"
+        "404":
+          description: Not found
+
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+
+    VerificationLevel:
+      type: string
+      enum: [official, verified, community, research, archived]
+
+    Project:
+      type: object
+      required: [id, name, slug, categoryId, regionId, status, description, latitude, longitude, featured, createdAt]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        slug:
+          type: string
+        categoryId:
+          type: integer
+        regionId:
+          type: integer
+        categoryName:
+          type: ["string", "null"]
+        regionName:
+          type: ["string", "null"]
+        status:
+          type: string
+          enum: [completed, ongoing, planned]
+        description:
+          type: string
+        shortDescription:
+          type: ["string", "null"]
+        latitude:
+          type: number
+        longitude:
+          type: number
+        imageUrl:
+          type: ["string", "null"]
+        imageSourceUrl:
+          type: ["string", "null"]
+        imageCredit:
+          type: ["string", "null"]
+        imageAltText:
+          type: ["string", "null"]
+        beforeImageUrl:
+          type: ["string", "null"]
+        afterImageUrl:
+          type: ["string", "null"]
+        featured:
+          type: boolean
+        investmentAmount:
+          type: ["string", "null"]
+        completionYear:
+          type: ["integer", "null"]
+        verificationLevel:
+          $ref: "#/components/schemas/VerificationLevel"
+        verifiedAt:
+          type: ["string", "null"]
+        sourceOrganization:
+          type: ["string", "null"]
+        sourceLinks:
+          type: ["string", "null"]
+        reviewedBy:
+          type: ["string", "null"]
+        updatedAt:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    ProjectDetail:
+      type: object
+      required: [id, name, slug, categoryId, regionId, status, description, latitude, longitude, featured, createdAt, attractions]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        slug:
+          type: string
+        categoryId:
+          type: integer
+        regionId:
+          type: integer
+        categoryName:
+          type: ["string", "null"]
+        regionName:
+          type: ["string", "null"]
+        status:
+          type: string
+          enum: [completed, ongoing, planned]
+        description:
+          type: string
+        shortDescription:
+          type: ["string", "null"]
+        latitude:
+          type: number
+        longitude:
+          type: number
+        imageUrl:
+          type: ["string", "null"]
+        imageSourceUrl:
+          type: ["string", "null"]
+        imageCredit:
+          type: ["string", "null"]
+        imageAltText:
+          type: ["string", "null"]
+        beforeImageUrl:
+          type: ["string", "null"]
+        afterImageUrl:
+          type: ["string", "null"]
+        featured:
+          type: boolean
+        investmentAmount:
+          type: ["string", "null"]
+        completionYear:
+          type: ["integer", "null"]
+        historicalSignificance:
+          type: ["string", "null"]
+        verificationLevel:
+          $ref: "#/components/schemas/VerificationLevel"
+        verifiedAt:
+          type: ["string", "null"]
+        sourceOrganization:
+          type: ["string", "null"]
+        sourceLinks:
+          type: ["string", "null"]
+        reviewedBy:
+          type: ["string", "null"]
+        updatedAt:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+        attractions:
+          type: array
+          items:
+            $ref: "#/components/schemas/Attraction"
+
+    ProjectMapMarker:
+      type: object
+      required: [id, name, latitude, longitude, categoryId, status]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        latitude:
+          type: number
+        longitude:
+          type: number
+        categoryId:
+          type: integer
+        categoryName:
+          type: ["string", "null"]
+        status:
+          type: string
+          enum: [completed, ongoing, planned]
+        imageUrl:
+          type: ["string", "null"]
+
+    ProjectInput:
+      type: object
+      required: [name, categoryId, regionId, status, description, latitude, longitude]
+      properties:
+        name:
+          type: string
+        categoryId:
+          type: integer
+        regionId:
+          type: integer
+        status:
+          type: string
+          enum: [completed, ongoing, planned]
+        description:
+          type: string
+        shortDescription:
+          type: string
+        latitude:
+          type: number
+        longitude:
+          type: number
+        imageUrl:
+          type: string
+        beforeImageUrl:
+          type: string
+        afterImageUrl:
+          type: string
+        featured:
+          type: boolean
+        investmentAmount:
+          type: string
+        completionYear:
+          type: integer
+        historicalSignificance:
+          type: string
+
+    ProjectUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+        status:
+          type: string
+          enum: [completed, ongoing, planned]
+        description:
+          type: string
+        shortDescription:
+          type: string
+        imageUrl:
+          type: string
+        beforeImageUrl:
+          type: string
+        afterImageUrl:
+          type: string
+        featured:
+          type: boolean
+        investmentAmount:
+          type: string
+        completionYear:
+          type: integer
+        historicalSignificance:
+          type: string
+        verificationLevel:
+          $ref: "#/components/schemas/VerificationLevel"
+        verifiedAt:
+          type: string
+        sourceOrganization:
+          type: string
+        sourceLinks:
+          type: string
+        reviewedBy:
+          type: string
+        updatedAt:
+          type: string
+
+    Category:
+      type: object
+      required: [id, name, slug, color, icon]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        slug:
+          type: string
+        description:
+          type: ["string", "null"]
+        color:
+          type: string
+        icon:
+          type: string
+        projectCount:
+          type: ["integer", "null"]
+
+    Region:
+      type: object
+      required: [id, name, slug]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        slug:
+          type: string
+        description:
+          type: ["string", "null"]
+        projectCount:
+          type: ["integer", "null"]
+
+    Attraction:
+      type: object
+      required: [id, name, type, latitude, longitude]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        type:
+          type: string
+        description:
+          type: ["string", "null"]
+        latitude:
+          type: number
+        longitude:
+          type: number
+        imageUrl:
+          type: ["string", "null"]
+        projectId:
+          type: ["integer", "null"]
+
+    PlatformStats:
+      type: object
+      required: [totalProjects, completedProjects, ongoingProjects, totalRegions, totalCategories, featuredCount]
+      properties:
+        totalProjects:
+          type: integer
+        completedProjects:
+          type: integer
+        ongoingProjects:
+          type: integer
+        plannedProjects:
+          type: integer
+        totalRegions:
+          type: integer
+        totalCategories:
+          type: integer
+        featuredCount:
+          type: integer
+
+    RegionStat:
+      type: object
+      required: [regionId, regionName, projectCount]
+      properties:
+        regionId:
+          type: integer
+        regionName:
+          type: string
+        projectCount:
+          type: integer
+
+    CategoryStat:
+      type: object
+      required: [categoryId, categoryName, projectCount, color]
+      properties:
+        categoryId:
+          type: integer
+        categoryName:
+          type: string
+        projectCount:
+          type: integer
+        color:
+          type: string
+
+    SubmissionInput:
+      type: object
+      required: [orgName, contactPerson, officialTitle, email, institutionType, projectName, projectCategory, region, projectStatus, shortDescription, fullDetails, sourceType, permissionConfirmed, accuracyConfirmed]
+      properties:
+        orgName:
+          type: string
+        contactPerson:
+          type: string
+        officialTitle:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        institutionType:
+          type: string
+        projectName:
+          type: string
+        projectCategory:
+          type: string
+        region:
+          type: string
+        city:
+          type: string
+        projectStatus:
+          type: string
+        shortDescription:
+          type: string
+        fullDetails:
+          type: string
+        sourceType:
+          type: string
+        sourceLink:
+          type: string
+        documentLink:
+          type: string
+        photoLinks:
+          type: string
+        permissionConfirmed:
+          type: boolean
+        accuracyConfirmed:
+          type: boolean
+
+    SubmissionCreated:
+      type: object
+      required: [id, message]
+      properties:
+        id:
+          type: integer
+        message:
+          type: string
+
+    SubmissionUpdate:
+      type: object
+      properties:
+        reviewStatus:
+          type: string
+          enum: [new, under_review, needs_clarification, approved, rejected, published]
+        adminNotes:
+          type: string
+
+    Submission:
+      type: object
+      required: [id, orgName, contactPerson, officialTitle, email, institutionType, projectName, projectCategory, region, projectStatus, shortDescription, fullDetails, sourceType, permissionConfirmed, accuracyConfirmed, reviewStatus, createdAt, updatedAt]
+      properties:
+        id:
+          type: integer
+        orgName:
+          type: string
+        contactPerson:
+          type: string
+        officialTitle:
+          type: string
+        email:
+          type: string
+        phone:
+          type: ["string", "null"]
+        institutionType:
+          type: string
+        projectName:
+          type: string
+        projectCategory:
+          type: string
+        region:
+          type: string
+        city:
+          type: ["string", "null"]
+        projectStatus:
+          type: string
+        shortDescription:
+          type: string
+        fullDetails:
+          type: string
+        sourceType:
+          type: string
+        sourceLink:
+          type: ["string", "null"]
+        documentLink:
+          type: ["string", "null"]
+        photoLinks:
+          type: ["string", "null"]
+        permissionConfirmed:
+          type: boolean
+        accuracyConfirmed:
+          type: boolean
+        reviewStatus:
+          type: string
+          enum: [new, under_review, needs_clarification, approved, rejected, published]
+        adminNotes:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+
+    OrganizationVerificationStatus:
+      type: string
+      enum: [unverified, verified, official_contact, official_partner]
+
+    Organization:
+      type: object
+      required: [id, slug, name, type, description, createdAt]
+      properties:
+        id:
+          type: integer
+        slug:
+          type: string
+        name:
+          type: string
+        type:
+          type: string
+          enum: [ministry, agency, enterprise, regional, city, university, other]
+        description:
+          type: string
+        website:
+          type: ["string", "null"]
+        headquarters:
+          type: ["string", "null"]
+        establishedYear:
+          type: ["integer", "null"]
+        logoUrl:
+          type: ["string", "null"]
+        projectCount:
+          type: ["integer", "null"]
+        isOfficialPartner:
+          type: boolean
+        hasOfficialContact:
+          type: boolean
+        verificationStatus:
+          $ref: "#/components/schemas/OrganizationVerificationStatus"
+        createdAt:
+          type: string
+
+    OrganizationProject:
+      type: object
+      required: [id, name, slug, status, categoryId, regionId, createdAt]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        slug:
+          type: string
+        status:
+          type: string
+          enum: [completed, ongoing, planned]
+        categoryId:
+          type: integer
+        categoryName:
+          type: ["string", "null"]
+        regionId:
+          type: integer
+        regionName:
+          type: ["string", "null"]
+        investmentAmount:
+          type: ["string", "null"]
+        completionYear:
+          type: ["integer", "null"]
+        imageUrl:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    OrganizationStats:
+      type: object
+      required: [totalProjects, completedProjects, ongoingProjects, plannedProjects]
+      properties:
+        totalProjects:
+          type: integer
+        completedProjects:
+          type: integer
+        ongoingProjects:
+          type: integer
+        plannedProjects:
+          type: integer
+
+    OrganizationDetail:
+      type: object
+      required: [id, slug, name, type, description, createdAt, stats, projects]
+      properties:
+        id:
+          type: integer
+        slug:
+          type: string
+        name:
+          type: string
+        type:
+          type: string
+          enum: [ministry, agency, enterprise, regional, city, university, other]
+        description:
+          type: string
+        website:
+          type: ["string", "null"]
+        headquarters:
+          type: ["string", "null"]
+        establishedYear:
+          type: ["integer", "null"]
+        logoUrl:
+          type: ["string", "null"]
+        isOfficialPartner:
+          type: boolean
+        hasOfficialContact:
+          type: boolean
+        verificationStatus:
+          $ref: "#/components/schemas/OrganizationVerificationStatus"
+        createdAt:
+          type: string
+        stats:
+          $ref: "#/components/schemas/OrganizationStats"
+        projects:
+          type: array
+          items:
+            $ref: "#/components/schemas/OrganizationProject"
+
+    CrmRole:
+      type: string
+      enum: [admin, editor, viewer]
+
+    CollaborationStatus:
+      type: string
+      enum:
+        - not_contacted
+        - initial_contact
+        - awaiting_response
+        - responded
+        - meeting_scheduled
+        - active_collaboration
+        - dormant
+        - closed
+
+    PreferredContactMethod:
+      type: string
+      enum: [email, phone, mobile, linkedin, in_person]
+
+    ActivityType:
+      type: string
+      enum: [note, status_change, contact_added, contact_updated, email_sent, call, meeting, other]
+
+    ActivityFeedItemType:
+      type: string
+      enum:
+        - new_project
+        - org_verified
+        - construction_update
+        - investment_announced
+        - satellite_update
+        - project_completed
+        - other
+
+    ActivityFeedItem:
+      type: object
+      required: [id, type, title, description, isPublic, createdAt, updatedAt]
+      properties:
+        id:
+          type: integer
+        type:
+          $ref: "#/components/schemas/ActivityFeedItemType"
+        title:
+          type: string
+        description:
+          type: string
+        relatedProjectId:
+          type: ["integer", "null"]
+        relatedProjectName:
+          type: ["string", "null"]
+        relatedOrganizationId:
+          type: ["integer", "null"]
+        relatedOrganizationName:
+          type: ["string", "null"]
+        relatedOrganizationSlug:
+          type: ["string", "null"]
+        isPublic:
+          type: boolean
+        createdBy:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+
+    ActivityFeedItemInput:
+      type: object
+      required: [type, title, description]
+      properties:
+        type:
+          $ref: "#/components/schemas/ActivityFeedItemType"
+        title:
+          type: string
+        description:
+          type: string
+        relatedProjectId:
+          type: ["integer", "null"]
+        relatedOrganizationId:
+          type: ["integer", "null"]
+        isPublic:
+          type: boolean
+
+    CrmUser:
+      type: object
+      required: [id, clerkUserId, email, role, createdAt]
+      properties:
+        id:
+          type: integer
+        clerkUserId:
+          type: string
+        email:
+          type: string
+        name:
+          type: ["string", "null"]
+        role:
+          $ref: "#/components/schemas/CrmRole"
+        createdAt:
+          type: string
+        lastActiveAt:
+          type: ["string", "null"]
+
+    CrmUserRoleUpdate:
+      type: object
+      required: [role]
+      properties:
+        role:
+          $ref: "#/components/schemas/CrmRole"
+
+    OrganizationContact:
+      type: object
+      required: [id, organizationId, fullName, createdAt]
+      properties:
+        id:
+          type: integer
+        organizationId:
+          type: integer
+        fullName:
+          type: string
+        position:
+          type: ["string", "null"]
+        department:
+          type: ["string", "null"]
+        email:
+          type: ["string", "null"]
+        phone:
+          type: ["string", "null"]
+        mobile:
+          type: ["string", "null"]
+        linkedin:
+          type: ["string", "null"]
+        preferredContactMethod:
+          anyOf:
+            - $ref: "#/components/schemas/PreferredContactMethod"
+            - type: "null"
+        notes:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+        updatedAt:
+          type: ["string", "null"]
+        createdBy:
+          type: ["string", "null"]
+
+    OrganizationContactInput:
+      type: object
+      required: [fullName]
+      properties:
+        fullName:
+          type: string
+        position:
+          type: ["string", "null"]
+        department:
+          type: ["string", "null"]
+        email:
+          type: ["string", "null"]
+        phone:
+          type: ["string", "null"]
+        mobile:
+          type: ["string", "null"]
+        linkedin:
+          type: ["string", "null"]
+        preferredContactMethod:
+          anyOf:
+            - $ref: "#/components/schemas/PreferredContactMethod"
+            - type: "null"
+        notes:
+          type: ["string", "null"]
+
+    OrganizationActivity:
+      type: object
+      required: [id, organizationId, type, summary, createdAt]
+      properties:
+        id:
+          type: integer
+        organizationId:
+          type: integer
+        actorId:
+          type: ["string", "null"]
+        actorName:
+          type: ["string", "null"]
+        type:
+          $ref: "#/components/schemas/ActivityType"
+        summary:
+          type: string
+        metadata:
+          type: ["object", "null"]
+        createdAt:
+          type: string
+
+    OrganizationActivityInput:
+      type: object
+      required: [summary]
+      properties:
+        type:
+          $ref: "#/components/schemas/ActivityType"
+        summary:
+          type: string
+        metadata:
+          type: ["object", "null"]
+
+    CrmOrganization:
+      type: object
+      required: [id, slug, name, type, description, isActive, isPublic, collaborationStatus, verificationStatus, createdAt]
+      properties:
+        id:
+          type: integer
+        slug:
+          type: string
+        name:
+          type: string
+        type:
+          type: string
+          enum: [ministry, agency, enterprise, regional, city, university, other]
+        description:
+          type: string
+        website:
+          type: ["string", "null"]
+        headquarters:
+          type: ["string", "null"]
+        establishedYear:
+          type: ["integer", "null"]
+        logoUrl:
+          type: ["string", "null"]
+        isOfficialPartner:
+          type: boolean
+        hasOfficialContact:
+          type: boolean
+        verificationStatus:
+          $ref: "#/components/schemas/OrganizationVerificationStatus"
+        acronym:
+          type: ["string", "null"]
+        googleMapsLink:
+          type: ["string", "null"]
+        isActive:
+          type: boolean
+        isPublic:
+          type: boolean
+        city:
+          type: ["string", "null"]
+        regionId:
+          type: ["integer", "null"]
+        regionName:
+          type: ["string", "null"]
+        tags:
+          type: ["array", "null"]
+          items:
+            type: string
+        collaborationStatus:
+          $ref: "#/components/schemas/CollaborationStatus"
+        projectCount:
+          type: ["integer", "null"]
+        contactCount:
+          type: ["integer", "null"]
+        createdAt:
+          type: string
+
+    CrmOrganizationInput:
+      type: object
+      required: [name, type, description]
+      properties:
+        slug:
+          type: ["string", "null"]
+        name:
+          type: string
+        type:
+          type: string
+          enum: [ministry, agency, enterprise, regional, city, university, other]
+        description:
+          type: string
+        website:
+          type: ["string", "null"]
+        headquarters:
+          type: ["string", "null"]
+        establishedYear:
+          type: ["integer", "null"]
+        logoUrl:
+          type: ["string", "null"]
+        isOfficialPartner:
+          type: boolean
+        hasOfficialContact:
+          type: boolean
+        verificationStatus:
+          $ref: "#/components/schemas/OrganizationVerificationStatus"
+        acronym:
+          type: ["string", "null"]
+        googleMapsLink:
+          type: ["string", "null"]
+        isActive:
+          type: boolean
+        isPublic:
+          type: boolean
+        city:
+          type: ["string", "null"]
+        regionId:
+          type: ["integer", "null"]
+        tags:
+          type: ["array", "null"]
+          items:
+            type: string
+        collaborationStatus:
+          $ref: "#/components/schemas/CollaborationStatus"
+
+    CrmOrganizationDetail:
+      allOf:
+        - $ref: "#/components/schemas/CrmOrganization"
+        - type: object
+          required: [contacts, activity]
+          properties:
+            contacts:
+              type: array
+              items:
+                $ref: "#/components/schemas/OrganizationContact"
+            activity:
+              type: array
+              items:
+                $ref: "#/components/schemas/OrganizationActivity"
+
+    ProjectMilestone:
+      type: object
+      required: [id, projectId, milestoneDate, title, milestoneType, createdAt]
+      properties:
+        id:
+          type: integer
+        projectId:
+          type: integer
+        milestoneDate:
+          type: string
+        title:
+          type: string
+        description:
+          type: ["string", "null"]
+        milestoneType:
+          type: string
+          enum: [announcement, planning, funding, groundbreaking, construction_start, progress, near_completion, completed, opening, government_visit, expansion, renovation, other]
+        progressPercentage:
+          type: ["number", "null"]
+        sourceUrl:
+          type: ["string", "null"]
+        photoLinks:
+          type: ["string", "null"]
+        videoLinks:
+          type: ["string", "null"]
+        documentLinks:
+          type: ["string", "null"]
+        relatedArticleUrl:
+          type: ["string", "null"]
+        officialSource:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    CreateMilestoneInput:
+      type: object
+      required: [milestoneDate, title, milestoneType]
+      properties:
+        milestoneDate:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        milestoneType:
+          type: string
+          enum: [announcement, planning, funding, groundbreaking, construction_start, progress, near_completion, completed, opening, government_visit, expansion, renovation, other]
+        progressPercentage:
+          type: number
+        sourceUrl:
+          type: string
+        photoLinks:
+          type: string
+        videoLinks:
+          type: string
+        documentLinks:
+          type: string
+        relatedArticleUrl:
+          type: string
+        officialSource:
+          type: string
+
+    ChatMessageInput:
+      type: object
+      required: [message, sessionId]
+      properties:
+        message:
+          type: string
+        sessionId:
+          type: string
+
+    ChatResponse:
+      type: object
+      required: [message, sessionId]
+      properties:
+        message:
+          type: string
+        sessionId:
+          type: string
+        relatedProjectIds:
+          type: array
+          items:
+            type: integer
+
+    ChatMessage:
+      type: object
+      required: [id, sessionId, role, content, createdAt]
+      properties:
+        id:
+          type: integer
+        sessionId:
+          type: string
+        role:
+          type: string
+          enum: [user, assistant]
+        content:
+          type: string
+        createdAt:
+          type: string
+
+    MediaType:
+      type: string
+      enum: [photo, video, drone_footage, ceremony, interview]
+
+    MediaGalleryCategory:
+      type: string
+      enum: [infrastructure, roads, railways, airports, housing, hospitals, schools, energy, industrial_parks, parks, government_buildings, tourism, other]
+
+    PressRelease:
+      type: object
+      required: [id, title, slug, publicationDate, language, verificationLevel, createdAt]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        slug:
+          type: string
+        summary:
+          type: ["string", "null"]
+        organizationId:
+          type: ["integer", "null"]
+        organizationName:
+          type: ["string", "null"]
+        regionId:
+          type: ["integer", "null"]
+        regionName:
+          type: ["string", "null"]
+        relatedProjectId:
+          type: ["integer", "null"]
+        relatedProjectName:
+          type: ["string", "null"]
+        publicationDate:
+          type: string
+        pdfUrl:
+          type: ["string", "null"]
+        language:
+          type: string
+        verificationLevel:
+          $ref: "#/components/schemas/VerificationLevel"
+        featured:
+          type: boolean
+        createdAt:
+          type: string
+
+    PressReleaseDetail:
+      type: object
+      required: [id, title, slug, publicationDate, language, verificationLevel, createdAt]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        slug:
+          type: string
+        summary:
+          type: ["string", "null"]
+        content:
+          type: ["string", "null"]
+        organizationId:
+          type: ["integer", "null"]
+        organizationName:
+          type: ["string", "null"]
+        organizationSlug:
+          type: ["string", "null"]
+        regionId:
+          type: ["integer", "null"]
+        regionName:
+          type: ["string", "null"]
+        relatedProjectId:
+          type: ["integer", "null"]
+        relatedProjectName:
+          type: ["string", "null"]
+        publicationDate:
+          type: string
+        pdfUrl:
+          type: ["string", "null"]
+        language:
+          type: string
+        verificationLevel:
+          $ref: "#/components/schemas/VerificationLevel"
+        featured:
+          type: boolean
+        createdAt:
+          type: string
+
+    MediaItem:
+      type: object
+      required: [id, title, slug, type, category, usageRights, verificationLevel, createdAt]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        slug:
+          type: string
+        type:
+          $ref: "#/components/schemas/MediaType"
+        category:
+          $ref: "#/components/schemas/MediaGalleryCategory"
+        caption:
+          type: ["string", "null"]
+        credit:
+          type: ["string", "null"]
+        organizationId:
+          type: ["integer", "null"]
+        organizationName:
+          type: ["string", "null"]
+        projectId:
+          type: ["integer", "null"]
+        projectName:
+          type: ["string", "null"]
+        regionId:
+          type: ["integer", "null"]
+        regionName:
+          type: ["string", "null"]
+        dateTaken:
+          type: ["string", "null"]
+        imageUrl:
+          type: ["string", "null"]
+        thumbnailUrl:
+          type: ["string", "null"]
+        videoUrl:
+          type: ["string", "null"]
+        videoEmbedUrl:
+          type: ["string", "null"]
+        usageRights:
+          type: string
+        verificationLevel:
+          $ref: "#/components/schemas/VerificationLevel"
+        featured:
+          type: boolean
+        createdAt:
+          type: string
+
+    DocumentCategory:
+      type: string
+      enum:
+        - master_plan
+        - strategic_plan
+        - project_report
+        - annual_report
+        - eia
+        - feasibility_study
+        - procurement
+        - tender
+        - contract
+        - press_release
+        - official_statement
+        - budget
+        - map
+        - engineering_drawing
+        - policy
+        - investment_guide
+        - research_paper
+        - statistical_report
+        - urban_plan
+        - transportation_plan
+        - water_energy_plan
+        - housing_plan
+        - tourism_document
+        - other
+
+    Document:
+      type: object
+      required: [id, title, slug, category, language, verificationLevel, createdAt]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        documentId:
+          type: ["string", "null"]
+        slug:
+          type: string
+        description:
+          type: ["string", "null"]
+        category:
+          $ref: "#/components/schemas/DocumentCategory"
+        organizationId:
+          type: ["integer", "null"]
+        organizationName:
+          type: ["string", "null"]
+        regionId:
+          type: ["integer", "null"]
+        regionName:
+          type: ["string", "null"]
+        publicationDate:
+          type: ["string", "null"]
+        language:
+          type: string
+        fileType:
+          type: ["string", "null"]
+        fileSize:
+          type: ["string", "null"]
+        fileUrl:
+          type: ["string", "null"]
+        sourceUrl:
+          type: ["string", "null"]
+        verificationLevel:
+          $ref: "#/components/schemas/VerificationLevel"
+        verifiedAt:
+          type: ["string", "null"]
+        reviewedBy:
+          type: ["string", "null"]
+        featured:
+          type: boolean
+        createdAt:
+          type: string
+        updatedAt:
+          type: ["string", "null"]
+
+    DocumentDetail:
+      type: object
+      required: [id, title, slug, category, language, verificationLevel, createdAt]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        documentId:
+          type: ["string", "null"]
+        slug:
+          type: string
+        description:
+          type: ["string", "null"]
+        category:
+          $ref: "#/components/schemas/DocumentCategory"
+        organizationId:
+          type: ["integer", "null"]
+        organizationName:
+          type: ["string", "null"]
+        organizationSlug:
+          type: ["string", "null"]
+        regionId:
+          type: ["integer", "null"]
+        regionName:
+          type: ["string", "null"]
+        regionSlug:
+          type: ["string", "null"]
+        relatedProjectIds:
+          type: ["string", "null"]
+        publicationDate:
+          type: ["string", "null"]
+        language:
+          type: string
+        fileType:
+          type: ["string", "null"]
+        fileSize:
+          type: ["string", "null"]
+        fileUrl:
+          type: ["string", "null"]
+        sourceUrl:
+          type: ["string", "null"]
+        verificationLevel:
+          $ref: "#/components/schemas/VerificationLevel"
+        verifiedAt:
+          type: ["string", "null"]
+        reviewedBy:
+          type: ["string", "null"]
+        featured:
+          type: boolean
+        createdAt:
+          type: string
+        updatedAt:
+          type: ["string", "null"]

@@ -1,0 +1,240 @@
+This is the first page where I can honestly say:
+
+This could be the signature feature of BuiltEthiopia.
+
+Not the Heritage page.
+Not the Investment page.
+
+This page.
+
+Because nobody else is asking:
+
+"Where should Ethiopia build next?"
+
+Overall Score
+Concept: 10/10
+Layout: 8/10
+Typography: 7.5/10
+Visual Impact: 6.5/10
+Strategic Value: 10/10
+
+The concept is stronger than the design right now.
+
+Typography Analysis
+Hero Title
+Current
+
+Opportunity Engine
+
+The font is beautiful.
+
+But...
+
+It's huge.
+
+Maybe 15-20% too large.
+
+Right now the page says:
+
+OPPORTUNITY ENGINE
+
+instead of:
+
+Here's a sophisticated AI tool.
+
+I'd reduce it slightly.
+
+Current feeling:
+
+Marketing page
+
+Desired feeling:
+
+Bloomberg Terminal
+McKinsey Dashboard
+World Bank Tool
+Subtitle
+
+Current:
+
+Not just what Ethiopia has built — but where it should build next.
+
+This is one of the strongest lines on the entire website.
+
+Don't touch it.
+
+Seriously.
+
+Keep it.
+
+Input Area
+
+Current font size feels slightly small.
+
+Especially:
+
+Budget
+Region
+Example prompts
+
+I'd increase them by:
+
+1–2px
+
+The page is supposed to feel analytical.
+
+Users shouldn't squint.
+
+Layout Analysis
+The Three Modes
+Investor Mode
+Diaspora Mode
+Government Mode
+
+Excellent idea.
+
+But visually:
+
+They look like tabs.
+
+I think they should look like:
+
+Personas
+
+Almost like choosing a role.
+
+Example:
+
+📈 Investor
+
+Find sectors and locations with the strongest growth potential.
+
+🌍 Diaspora
+
+Discover opportunities connected to your home region.
+
+🏛 Government
+
+Identify development gaps and strategic priorities.
+
+Visual Hierarchy
+
+Right now:
+
+Huge title
+Tabs
+Form
+
+The form is actually the star.
+
+I would make the form larger and the title slightly smaller.
+
+Biggest Missing Feature
+Sample Output
+
+The page currently asks:
+
+Ask me a question.
+
+But I can't see what happens next.
+
+You need:
+
+Example Analysis
+Recommended Region
+
+Bahir Dar
+
+Opportunity Score: 91
+
+Why?
+
+✓ Tourism growth
+
+✓ Airport connectivity
+
+✓ Heritage concentration
+
+✓ Hotel shortage
+
+Investment Suggestion:
+
+Boutique Hotel Development
+
+Estimated Capital:
+
+$350,000–$800,000
+
+Now visitors immediately understand the value.
+
+Color Analysis
+
+Interestingly...
+
+This page has less emotional appeal than Heritage.
+
+But that's okay.
+
+Because this page is about:
+
+Analysis
+Decisions
+Intelligence
+
+The softer colors work.
+
+What feels "startup"
+
+The Analyze button.
+
+It looks like:
+
+Submit Form
+
+It should look like:
+
+Generate Opportunity Analysis
+
+or
+
+Run Analysis
+
+or
+
+Discover Opportunities
+
+The Real Strategic Observation
+
+The Heritage page explains:
+
+What Ethiopia has.
+
+The Investment page explains:
+
+What Ethiopia built.
+
+The Opportunity Engine explains:
+
+What Ethiopia should do next.
+
+That's a completely different category.
+
+If this were a real AI system backed by your data, this is the feature that ministries, regional governments, diaspora investors, and development agencies would remember.
+
+One Thing I Would Change Tomorrow
+
+Add a result panel directly below the form.
+
+Even a fake example.
+
+Because right now the page asks a question but doesn't demonstrate the answer.
+
+Without that, visitors think:
+
+"Interesting form."
+
+With it, they think:
+
+"This thing actually thinks."
+
+And that changes the entire perception of the platform.

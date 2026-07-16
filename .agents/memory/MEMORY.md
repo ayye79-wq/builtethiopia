@@ -1,0 +1,5 @@
+- [Leaflet in pnpm monorepo](leaflet-pnpm.md) — leaflet/react-leaflet must be explicitly installed per-package; CSS via index.css @import; MapContainer in position:fixed container for reliable tile rendering.
+- [react-pdf Vite Buffer polyfill](react-pdf-vite.md) — @react-pdf/renderer v4 needs Buffer polyfill in Vite; fix: install `buffer`, alias in vite.config, define global, and import Buffer in main.tsx.
+- [Orval query key gotcha](orval-query-keys.md) — generated `queryKey`s are single templated-string arrays, not path-segment arrays; hand-written `invalidateQueries` keys must match exactly or use the generated `get<Hook>QueryKey()` helper.
+- [Zod .parse() on raw Drizzle rows](zod-parse-drizzle-dates.md) — Drizzle timestamp columns return JS `Date`; Zod response schemas expect ISO strings, so `.parse()` throws unless dates are serialized first (e.g. JSON round-trip) before validation.
+- [Express router mount order](express-router-mount-order.md) — path-less `router.use(authMiddleware)` intercepts everything reaching that router; register public sibling routers before it, or narrow its mount path.

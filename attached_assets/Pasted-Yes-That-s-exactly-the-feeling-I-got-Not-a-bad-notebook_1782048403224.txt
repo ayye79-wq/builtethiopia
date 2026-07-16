@@ -1,0 +1,179 @@
+Yes. That's exactly the feeling I got.
+
+Not a bad notebook.
+
+A beautiful notebook.
+
+But still a notebook.
+
+The page has the aesthetic of:
+
+Notion
+Obsidian
+Medium editor
+Personal knowledge base
+
+rather than:
+
+National platform
+Government portal
+Economic intelligence system
+
+The reason is not the content.
+
+It's the scale.
+
+What's creating the notebook feeling?
+1. Everything is the same size
+
+Look at:
+
+Stats cards
+Filters
+Search box
+Project cards
+
+Everything has roughly the same visual weight.
+
+Your eye doesn't know where to land.
+
+A dashboard needs hierarchy.
+
+2. Too much white space
+
+There is a lot of empty space between:
+
+Header
+Metrics
+Filters
+Cards
+
+The result feels like reading a document.
+
+Not exploring a platform.
+
+3. Cards look like article cards
+
+The Sheger card could be:
+
+Blog post
+
+The Lalibela card could be:
+
+News article
+
+The Hawassa card could be:
+
+Magazine feature
+
+Nothing visually says:
+
+This is a strategic national asset.
+
+4. The metrics are too quiet
+
+Look at:
+
+12 Projects
+8 Regions
+11 Completed
+$18.4B
+
+These should hit harder.
+
+Right now they look like notes in a notebook.
+
+They should feel like dashboard KPIs.
+
+Compare mentally
+
+Current feeling:
+
+"Here are some projects I documented."
+
+Desired feeling:
+
+"This is Ethiopia's Transformation Dashboard."
+
+Big difference.
+
+What I would do
+Option A (My favorite)
+
+Make the stats section much stronger.
+
+Instead of small cards:
+
+12
+Projects Documented
+
+$18.4B
+Investment Recorded
+
+Make them visually dominant.
+
+Almost like Bloomberg terminals or World Bank dashboards.
+
+Option B
+
+Reduce page width.
+
+Right now everything stretches horizontally.
+
+That contributes to the notebook feeling.
+
+Option C
+
+Add a darker dashboard section.
+
+For example:
+
+National Transformation Dashboard
+
+with:
+
+Total investment
+Projects
+Regions
+Tourism sites
+Heritage sites
+
+Dark background.
+
+Then below it, project cards.
+
+That creates contrast.
+
+The deeper issue
+
+Your typography says:
+
+Heritage.
+Knowledge.
+Storytelling.
+
+Which works beautifully for Heritage and Fantoli.
+
+But the Projects page needs:
+
+Data.
+Scale.
+Impact.
+
+Different personality.
+
+If I were brutally honest
+
+The Heritage page looks like a premium cultural platform.
+
+The Fantoli page looks like an AI product.
+
+The Investment page looks like a government investment portal.
+
+The Projects page currently looks like:
+
+A very well-designed research notebook.
+
+Not a national transformation dashboard.
+
+The content is strong. The visual language just hasn't fully caught up with the ambition of the project yet.

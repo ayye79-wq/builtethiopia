@@ -1,0 +1,154 @@
+# Organization Profiles Module – BuiltEthiopia
+
+## Objective
+
+Create a new feature called **Organizations**.
+
+BuiltEthiopia is evolving beyond a news website into a structured platform documenting Ethiopia's development. Every organization involved in public development should have its own profile page that serves as a central hub for all related projects, announcements, statistics, and updates.
+
+The goal is to make organizations discoverable and to organize development information by institution rather than only by news article.
+
+---
+
+## Organization Directory
+
+Create a searchable directory listing organizations.
+
+Examples include:
+
+* Office of the Prime Minister
+* Addis Ababa City Administration
+* Ministry of Urban & Infrastructure
+* Ethiopian Investment Commission
+* Ethiopian Roads Administration
+* Ethiopian Railways Corporation
+* Ethiopian Electric Power
+* Ethiopian Electric Utility
+* Ethiopian Airports Enterprise
+* Ethiopian Airlines
+* Industrial Parks Development Corporation
+* Regional Governments
+* City Administrations
+* Public Universities
+
+Allow search, filtering, and alphabetical browsing.
+
+---
+
+## Individual Organization Profile
+
+Each organization should have a dedicated profile page containing:
+
+### Header
+
+* Organization logo placeholder
+* Organization name
+* Organization type
+* Short description
+* Official website
+* Headquarters
+* Established year (optional)
+
+---
+
+### Overview
+
+Brief description of the organization's role in Ethiopia's development.
+
+---
+
+### Development Statistics
+
+Display cards for:
+
+* Total Projects
+* Completed Projects
+* Projects Under Construction
+* Recently Updated Projects
+* Related News Articles
+
+These values should automatically update as the database grows.
+
+---
+
+### Current Projects
+
+Display all projects associated with the organization.
+
+Each project card should show:
+
+* Project Name
+* Region
+* Category
+* Status
+* Progress
+* Last Updated
+
+---
+
+### Latest Announcements
+
+Display official press releases and updates related to the organization.
+
+---
+
+### Gallery
+
+Photos and videos related to projects.
+
+---
+
+### Related Organizations
+
+Suggest similar institutions.
+
+Example:
+
+Ministry of Urban & Infrastructure
+
+↓
+
+Related
+
+* Addis Ababa City Administration
+* Ethiopian Roads Administration
+* Ethiopian Investment Commission
+
+---
+
+## Future Expansion
+
+Design the module to support future features including:
+
+* Official verified organization badge
+* Government login portal
+* Direct submission of project updates
+* Official document uploads
+* Organization dashboard
+* Annual reports
+* Interactive statistics
+* Development timeline
+
+These features do not need to be functional yet but the architecture should support them.
+
+---
+
+## Design
+
+Use the same institutional visual language already established throughout BuiltEthiopia.
+
+The interface should resemble a combination of:
+
+* Government directory
+* Professional organization profile
+* Knowledge base
+
+The experience should communicate credibility, organization, and long-term sustainability.
+
+---
+
+## Long-Term Goal
+
+BuiltEthiopia should become the definitive public directory of Ethiopian institutions involved in infrastructure, urban development, investment, and national transformation.
+
+Every article, project, and statistic should connect back to an organization profile, creating an interconnected knowledge network rather than isolated news content.

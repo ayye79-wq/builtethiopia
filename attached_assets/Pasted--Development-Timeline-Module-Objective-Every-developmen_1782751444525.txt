@@ -1,0 +1,163 @@
+# Development Timeline Module
+
+## Objective
+
+Every development project should have its own permanent historical timeline.
+
+The timeline should preserve the complete history of a project from announcement to completion.
+
+This is not a news feed.
+
+It is a chronological project history.
+
+---
+
+## Timeline Structure
+
+Each project should support unlimited milestones.
+
+Examples:
+
+Announcement
+
+Planning Approved
+
+Funding Secured
+
+Groundbreaking Ceremony
+
+Construction Started
+
+10% Complete
+
+25% Complete
+
+50% Complete
+
+75% Complete
+
+Near Completion
+
+Completed
+
+Official Opening
+
+Expansion
+
+Renovation
+
+Each milestone should include:
+
+* Date
+* Title
+* Description
+* Photos
+* Videos
+* Documents
+* Official source
+* Related article
+* Progress percentage (optional)
+
+---
+
+## Timeline Display
+
+Display milestones vertically.
+
+Newest at top.
+
+Allow users to switch to oldest-first.
+
+Each milestone should have:
+
+Timeline icon
+
+Date
+
+Headline
+
+Summary
+
+Media preview
+
+Related project updates
+
+---
+
+## Timeline Filters
+
+Allow filtering by:
+
+Construction
+
+Government Announcement
+
+Funding
+
+Media
+
+Completion
+
+Official Visit
+
+Investment
+
+Other
+
+---
+
+## Timeline Integration
+
+Every project profile should include a Timeline tab.
+
+Articles should automatically link to the appropriate milestone.
+
+Organizations should display timeline activity for their projects.
+
+The dashboard should show recent timeline updates.
+
+---
+
+## Future Expansion
+
+Prepare architecture for:
+
+Satellite imagery comparison
+
+Before and after photos
+
+Monthly progress reports
+
+AI-generated milestone summaries
+
+Interactive map playback
+
+Construction speed analytics
+
+Historical archive
+
+---
+
+## Design
+
+Use an elegant vertical timeline.
+
+Inspired by:
+
+NASA mission timelines
+
+Large infrastructure project reports
+
+Professional construction documentation
+
+The design should communicate permanence, history, and progress.
+
+---
+
+## Long-Term Vision
+
+BuiltEthiopia should preserve the history of Ethiopia's development for decades.
+
+Visitors should be able to follow a project from its first announcement to its completion, including every major milestone, document, and photograph.
+
+This timeline should become one of the defining features of the platform.

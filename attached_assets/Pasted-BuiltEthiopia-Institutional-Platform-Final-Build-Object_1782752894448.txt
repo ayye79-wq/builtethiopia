@@ -1,0 +1,142 @@
+BuiltEthiopia Institutional Platform Final Build
+
+Objective:
+Finish BuiltEthiopia as a polished institutional development-information platform ready for government outreach, media contact, and public credibility.
+
+Do not add unrelated random features. Focus on connecting, polishing, and packaging what already exists.
+
+Current goal:
+BuiltEthiopia should look like a serious platform that documents Ethiopia’s infrastructure, urban development, public projects, investment activity, and national transformation.
+
+Required pages/modules:
+1. Home
+2. Projects Database
+3. Individual Project Profile Pages
+4. Development Timeline inside each project
+5. Organization Directory
+6. Individual Organization Profile Pages
+7. Interactive Development Map
+8. National Development Dashboard
+9. Submit Project Update Portal
+10. Government Partnership page at /government
+11. About BuiltEthiopia page
+12. Leadership & Advisors section
+13. Editorial Policy page
+14. Corrections Policy page
+15. Contact page
+16. Media Kit page
+17. Press Kit page
+
+Core data relationships:
+- Projects connect to one or more organizations.
+- Organizations show related projects, updates, statistics, and media.
+- Articles/updates connect to projects when applicable.
+- Project timelines show milestones, photos, documents, sources, and progress.
+- Map markers come from project location data.
+- Dashboard statistics calculate from project records.
+- Submissions go into editorial review before publication.
+
+Submission workflow:
+Create statuses:
+- Draft
+- Submitted
+- Under Review
+- Needs Clarification
+- Approved
+- Published
+- Archived
+
+Contact channels:
+Display these as separate official channels:
+- Government Relations: government@builtethiopia.com
+- Editorial: editor@builtethiopia.com
+- Media: media@builtethiopia.com
+- General Information: info@builtethiopia.com
+
+Leadership:
+Add a professional Leadership & Advisors section:
+- Kalid Kayo — Founder & Publisher
+- Yared K. Senbeto — Strategic Advisor, Government Relations & Institutional Partnerships
+
+Media Kit:
+Create a professional Media Kit page summarizing:
+- Mission
+- Vision
+- What BuiltEthiopia covers
+- Projects Database
+- Organizations
+- Dashboard
+- Map
+- Government Partnership
+- Editorial standards
+- Leadership
+- Contact information
+
+Press Kit:
+Create a Press Kit page with sections for:
+- BuiltEthiopia overview
+- Founder bio
+- Platform screenshots/placeholders
+- Logo/brand asset placeholders
+- Media contact
+- Downloadable media kit placeholder
+
+Navigation:
+Main nav:
+- Projects
+- Organizations
+- Map
+- Dashboard
+- About
+
+Footer:
+- Government Partnership
+- Submit Project Update
+- Editorial Policy
+- Corrections Policy
+- Contact
+- Media Kit
+- Press Kit
+- Fantoli AI
+- info@builtethiopia.com
+
+Design:
+Use one consistent institutional style across the whole site:
+- Dark navy foundation
+- Orange accent buttons
+- Clean white content sections
+- Serif headlines
+- Professional cards
+- Government-friendly tone
+- Mobile responsive layout
+
+Important design feeling:
+The site should feel like a development intelligence platform, not a blog.
+
+Final polish:
+- Remove placeholder text that looks unfinished.
+- Make all buttons clickable or clearly marked “Soon.”
+- Fix broken links.
+- Ensure footer appears on every page.
+- Ensure consistent spacing, typography, colors, and page headers.
+- Make sure mobile view looks clean.
+- Make sure /government remains linked from the footer, not main nav.
+- Keep future features visually dimmed and clearly labeled “Soon.”
+
+Final outcome:
+BuiltEthiopia should be ready for outreach to:
+- Addis Ababa Mayor’s Office
+- Office of the Prime Minister
+- Ethiopian Roads Administration
+- Ministry of Urban & Infrastructure
+- Ethiopian Investment Commission
+- Ethiopian Electric Power
+- Ethiopian Railways
+- Ethiopian Airports
+- Regional governments
+- City administrations
+- Universities
+- Development partners
+
+The platform should communicate:
+“BuiltEthiopia documents Ethiopia’s development through structured projects, organizations, maps, dashboards, timelines, and verified institutional updates.”

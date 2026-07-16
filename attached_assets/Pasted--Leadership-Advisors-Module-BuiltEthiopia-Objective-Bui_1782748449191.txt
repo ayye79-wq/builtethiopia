@@ -1,0 +1,87 @@
+# Leadership & Advisors Module – BuiltEthiopia
+
+## Objective
+
+BuiltEthiopia is evolving from an individual project into a long-term institutional platform dedicated to documenting Ethiopia's development.
+
+To reflect this growth, create a professional **Leadership & Advisors** section on the About Us page.
+
+The goal is to present the organization as a credible institution with clearly defined leadership and advisory roles while keeping the design clean and professional.
+
+---
+
+## Leadership Section
+
+Display two profile cards.
+
+### Kalid Kayo
+
+**Title**
+Founder & Publisher
+
+**Description**
+
+Founder of BuiltEthiopia and responsible for the platform's vision, editorial direction, product development, research strategy, and long-term growth.
+
+Leads the development of BuiltEthiopia as Ethiopia's premier digital archive for infrastructure, urban development, investment, and public projects.
+
+---
+
+### Yared K. Senbeto
+
+**Title**
+Strategic Advisor
+
+**Specialization**
+Government Relations & Institutional Partnerships
+
+**Description**
+
+Provides strategic guidance on institutional engagement and supports collaboration with government agencies, public institutions, development organizations, and strategic partners.
+
+Advises on strengthening relationships that improve the accuracy, accessibility, and public value of development information.
+
+---
+
+## Design Requirements
+
+Use the same institutional design language as the Government Partnership page.
+
+Each profile should include:
+
+* Professional profile card
+* Name
+* Title
+* Short biography
+* Optional profile photo placeholder
+* LinkedIn icon placeholder (for future use)
+
+Do not use cartoon-style profile cards.
+
+The layout should resemble the leadership pages of respected nonprofit organizations, think tanks, or international development institutions.
+
+---
+
+## Future Expansion
+
+Design this section so additional leadership and advisory roles can be added later without redesigning the page.
+
+Possible future roles include:
+
+* Editor-in-Chief
+* Managing Editor
+* Research & Data Lead
+* GIS & Mapping Advisor
+* Photography & Media Lead
+* Regional Correspondents
+* Technology Advisor
+
+The page should automatically scale as additional members are added.
+
+---
+
+## Overall Goal
+
+Visitors—including government officials, public institutions, investors, researchers, and development partners—should immediately recognize that BuiltEthiopia is being built as a serious, long-term institution rather than a personal website.
+
+The tone should communicate professionalism, credibility, transparency, and long-term commitment.

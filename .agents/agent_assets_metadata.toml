@@ -1,0 +1,31 @@
+uploads = []
+
+[[generated]]
+id = "Q5RKIsxG_KqBDWr7IguZX"
+uri = "file://artifacts/ethioatlas/public/images/hero-bg.png"
+type = "image"
+title = "Ethiopian landscape hero"
+
+[[generated]]
+id = "EiXYJTJlVyWQ9jmTSdWdh"
+uri = "file://artifacts/ethioatlas/public/images/tourism-placeholder.png"
+type = "image"
+title = "Tourism project placeholder"
+
+[[generated]]
+id = "1ATVnRPyzvwQ7IAQnOVd7"
+uri = "file://artifacts/ethioatlas/public/images/investment-placeholder.png"
+type = "image"
+title = "Investment project placeholder"
+
+[[generated]]
+id = "U5-ao1UKcliw24wRzAKkE"
+uri = "file://attached_assets/builtethiopia_cover.png"
+type = "image"
+title = "builtethiopia music cover"
+
+[[outputs]]
+id = "u4-d4nPqn38wokapIXAmB"
+uri = "file://attached_assets/builtethiopia_cover.png"
+type = "image"
+title = "BuiltEthiopia — Music Cover Art"

@@ -1,0 +1,92 @@
+I think this could become one of the most valuable internal assets for BuiltEthiopia.
+
+Right now, we're thinking about sending five emails. That's a campaign.
+
+I'm thinking about building the relationship infrastructure behind BuiltEthiopia.
+
+Imagine that five years from now, BuiltEthiopia is the largest online reference about Ethiopia. By then, you won't be communicating with just five organizations—you could have relationships with hundreds of institutions. Without a structured system, you'll lose track of contacts, previous conversations, and follow-ups. Organizations that engage stakeholders successfully usually keep a centralized record of contacts and interactions for exactly this reason.
+
+What would the database contain?
+
+Each organization would have its own profile.
+
+Field	Example
+Organization	Addis Ababa City Administration
+Category	Local Government
+Website	addismayor.gov.et
+Main Email	info@...
+Communications Office	Name & email
+Public Relations	Name & email
+Phone	+251...
+Address	Addis Ababa
+Contact Person	Communications Director
+Status	Not Contacted / Contacted / Responded / Partner
+Date Sent	July 2026
+Follow-up	August 2026
+Notes	Interested in sharing press releases
+Why this matters
+
+Suppose you email 100 organizations.
+
+After six months:
+
+18 reply.
+12 ask for more information.
+7 request a meeting.
+3 become active collaborators.
+
+If all you have is a folder of emails, it becomes difficult to remember who said what and when to follow up. A stakeholder database lets you keep every interaction in one place, making long-term relationship management much easier.
+
+Future expansion
+
+The database wouldn't stop with government agencies. It could eventually include:
+
+Federal ministries
+Regional governments
+City administrations
+Universities
+Museums
+National parks
+Investment commissions
+Industrial parks
+Airports
+Airlines
+Public enterprises
+NGOs
+International organizations
+Embassies
+Chambers of commerce
+Research institutes
+Media organizations
+
+Imagine 300–500 organizations in one searchable directory.
+
+It becomes more than a contact list
+
+Eventually, it could evolve into a lightweight CRM (Customer/Stakeholder Relationship Management) system.
+
+For each organization, you could track:
+
+Every email sent
+Every reply received
+Meetings held
+Documents shared
+Photos received
+Press releases received
+Memorandums of understanding
+Collaboration history
+People you've worked with
+Next follow-up date
+
+This kind of centralized tracking is a common best practice for managing institutional relationships because it preserves continuity and helps ensure follow-through over long periods.
+
+Why I think this fits BuiltEthiopia
+
+This isn't just about organizing your outreach. It aligns with BuiltEthiopia's broader mission of documenting and connecting information.
+
+In fact, I can imagine this becoming one of BuiltEthiopia's internal systems:
+
+Public side: Articles, projects, maps, timelines, organizations, photos, and reports that visitors can explore.
+Private side: Your collaboration database—every institution you've contacted, every relationship you've built, and every interaction you've had.
+
+In the long run, that private system could become just as valuable as the public website because it would preserve the institutional network that supports BuiltEthiopia's growth.
