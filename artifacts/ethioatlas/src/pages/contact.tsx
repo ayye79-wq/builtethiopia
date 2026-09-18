@@ -4,11 +4,26 @@ import { Link } from "wouter";
 
 const CHANNELS = [
   {
+    id: "advisory",
+    label: "Intelligence & Advisory",
+    email: "info@builtethiopia.com",
+    description:
+      "For investors, developers, donors, consultants, and institutions seeking opportunity screening, briefing packs, research, site visits, or field support.",
+    audience: [
+      "Investor Briefings",
+      "Site Visits",
+      "Research & Data",
+      "Custom Research",
+    ],
+    accent: "bg-amber-500",
+    ring: "ring-amber-200",
+  },
+  {
     id: "government",
     label: "Government Relations",
     email: "government@builtethiopia.com",
     description:
-      "For federal ministries, regional governments, city administrations, public enterprises, and authorized institutions seeking to cooperate with BuiltEthiopia, submit project information, or establish a data-sharing arrangement.",
+      "For institutions seeking a selective research, evidence-sharing, or factual-clarification relationship with BuiltEthiopia.",
     audience: [
       "Federal Ministries",
       "Regional Governments",
@@ -70,11 +85,13 @@ const CHANNELS = [
 export default function ContactPage() {
   return (
     <div className="min-h-screen bg-background">
-
       {/* Hero */}
       <div className="bg-slate-900 text-white">
         <div className="container max-w-4xl mx-auto px-6 pt-12 pb-14">
-          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+          >
             <div className="text-[11px] uppercase tracking-widest font-medium text-orange-400 mb-4">
               BuiltEthiopia · Contact
             </div>
@@ -83,8 +100,9 @@ export default function ContactPage() {
             </h1>
             <p className="text-slate-300 text-base md:text-lg leading-relaxed max-w-2xl">
               BuiltEthiopia maintains separate contact channels for government
-              relations, editorial matters, media enquiries, and general information.
-              Please use the most relevant channel for a timely response.
+              relations, editorial matters, media enquiries, and general
+              information. Please use the most relevant channel for a timely
+              response.
             </p>
           </motion.div>
         </div>
@@ -168,12 +186,13 @@ export default function ContactPage() {
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
             <div>
               <h3 className="text-lg font-serif font-bold mb-2">
-                Want to submit project information?
+                Have evidence or a correction to share?
               </h3>
               <p className="text-slate-300 text-sm leading-relaxed max-w-md">
-                Government institutions and authorized organizations can submit project
-                updates directly through our structured portal. All submissions enter
-                editorial review before publication.
+                Researchers, institutions, professionals, and members of the
+                public can privately share source material or request a factual
+                correction. BuiltEthiopia independently decides what enters the
+                public record.
               </p>
             </div>
             <div className="flex flex-col gap-2 shrink-0">
@@ -181,7 +200,7 @@ export default function ContactPage() {
                 href="/submit"
                 className="inline-flex items-center gap-2 text-sm font-medium px-5 py-2.5 rounded-full bg-orange-500 text-white hover:bg-orange-400 transition-colors whitespace-nowrap"
               >
-                Submit Project Update
+                Share Information
               </Link>
               <Link
                 href="/government"
@@ -195,7 +214,9 @@ export default function ContactPage() {
 
         {/* Related links */}
         <div className="mt-10 pt-6 border-t border-border/60">
-          <p className="text-xs text-muted-foreground mb-4 uppercase tracking-widest font-medium">Related</p>
+          <p className="text-xs text-muted-foreground mb-4 uppercase tracking-widest font-medium">
+            Related
+          </p>
           <div className="flex flex-wrap gap-3">
             {[
               { href: "/editorial-policy", label: "Editorial Policy" },

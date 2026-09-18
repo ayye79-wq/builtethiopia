@@ -394,7 +394,7 @@ export default function DashboardPage() {
             { href: "/map", icon: Globe2, label: "Interactive Map", desc: "Explore projects by location" },
             { href: "/explore", icon: BarChart3, label: "Project Explorer", desc: "Search and filter all projects" },
             { href: "/organizations", icon: Building2, label: "Organizations", desc: "Government institutions directory" },
-            { href: "/submit", icon: FileText, label: "Submit Update", desc: "Add official project information" },
+            { href: "/submit", icon: FileText, label: "Share Information", desc: "Send a source lead or correction" },
           ].map(n => (
             <Link key={n.href} href={n.href}>
               <div className="group bg-card border border-border/60 rounded-xl p-4 hover:border-orange-300 hover:shadow-sm transition-all cursor-pointer">

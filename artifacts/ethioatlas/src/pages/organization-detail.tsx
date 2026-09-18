@@ -24,8 +24,8 @@ const STATUS_CONFIG = {
 
 const FUTURE_FEATURES = [
   { icon: BadgeCheck, label: "Verified Badge", desc: "Official verified organization status" },
-  { icon: Upload, label: "Document Uploads", desc: "Official reports and publications" },
-  { icon: UserCircle, label: "Gov Login Portal", desc: "Direct access for institutional staff" },
+  { icon: Upload, label: "Source Archive", desc: "Public reports and publications" },
+  { icon: UserCircle, label: "Research Contacts", desc: "Contacts for factual clarification" },
   { icon: BarChart2, label: "Interactive Stats", desc: "Live project dashboards and timelines" },
   { icon: FileText, label: "Annual Reports", desc: "Year-in-review and development statistics" },
   { icon: Clock, label: "Dev Timeline", desc: "Historical record of all projects over time" },
@@ -196,7 +196,7 @@ export default function OrganizationDetailPage() {
                   <Link href="/government" className="text-orange-600 hover:underline">
                     contact us
                   </Link>{" "}
-                  to submit project information.
+                  to share public sources or factual corrections.
                 </p>
               </div>
             </div>
@@ -249,11 +249,12 @@ export default function OrganizationDetailPage() {
               <h2 className="text-xs font-semibold text-muted-foreground uppercase tracking-widest">Platform Roadmap</h2>
             </div>
             <h3 className="text-xl font-serif font-bold text-foreground mb-2">
-              Institutional Collaboration Features
+              Independent Research Features
             </h3>
             <p className="text-sm text-muted-foreground leading-relaxed mb-7 max-w-2xl">
-              When the institutional portal launches, registered organizations will be able to
-              manage their own profiles, submit project updates, and publish official documents.
+              BuiltEthiopia is expanding its independently maintained research records, source
+              archive, verification contacts, comparisons, and historical tracking. Organizations
+              may clarify facts or share evidence, but they do not manage or publish records.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
               {FUTURE_FEATURES.map((f) => {

@@ -1,6 +1,10 @@
 import { lazy, Suspense, useEffect, useRef } from "react";
 import { Switch, Route, useLocation, Router as WouterRouter } from "wouter";
-import { QueryClient, QueryClientProvider, useQueryClient } from "@tanstack/react-query";
+import {
+  QueryClient,
+  QueryClientProvider,
+  useQueryClient,
+} from "@tanstack/react-query";
 import { ClerkProvider, SignIn, SignUp, useClerk } from "@clerk/react";
 import { publishableKeyFromHost } from "@clerk/react/internal";
 import { shadcn } from "@clerk/themes";
@@ -23,7 +27,9 @@ const OpportunityPage = lazy(() => import("@/pages/opportunity"));
 const GovernmentPage = lazy(() => import("@/pages/government"));
 const AboutPage = lazy(() => import("@/pages/about"));
 const OrganizationsPage = lazy(() => import("@/pages/organizations"));
-const OrganizationDetailPage = lazy(() => import("@/pages/organization-detail"));
+const OrganizationDetailPage = lazy(
+  () => import("@/pages/organization-detail"),
+);
 const SubmitPage = lazy(() => import("@/pages/submit"));
 const AdminSubmissionsPage = lazy(() => import("@/pages/admin-submissions"));
 const DashboardPage = lazy(() => import("@/pages/dashboard"));
@@ -36,10 +42,16 @@ const AnnualReportPage = lazy(() => import("@/pages/annual-report"));
 const DocumentsPage = lazy(() => import("@/pages/documents"));
 const DocumentDetailPage = lazy(() => import("@/pages/document-detail"));
 const MediaPage = lazy(() => import("@/pages/media"));
-const InstitutionalProfilePage = lazy(() => import("@/pages/institutional-profile"));
+const InstitutionalProfilePage = lazy(
+  () => import("@/pages/institutional-profile"),
+);
+const IntelligencePage = lazy(() => import("@/pages/intelligence"));
+const ServicesPage = lazy(() => import("@/pages/services"));
 
 const CrmOrganizationsPage = lazy(() => import("@/pages/crm/organizations"));
-const CrmOrganizationDetailPage = lazy(() => import("@/pages/crm/organization-detail"));
+const CrmOrganizationDetailPage = lazy(
+  () => import("@/pages/crm/organization-detail"),
+);
 const CrmUsersPage = lazy(() => import("@/pages/crm/users"));
 const CrmActivityFeedPage = lazy(() => import("@/pages/crm/activity-feed"));
 
@@ -63,7 +75,9 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
 // Clerk passes full paths to routerPush/routerReplace, but wouter's
 // setLocation prepends the base — strip it to avoid doubling.
 function stripBase(path: string): string {
-  return basePath && path.startsWith(basePath) ? path.slice(basePath.length) || "/" : path;
+  return basePath && path.startsWith(basePath)
+    ? path.slice(basePath.length) || "/"
+    : path;
 }
 
 if (!clerkPubKey) {
@@ -92,7 +106,8 @@ const clerkAppearance = {
   },
   elements: {
     rootBox: "w-full flex justify-center",
-    cardBox: "bg-white rounded-2xl w-[440px] max-w-full overflow-hidden shadow-xl border border-border/40",
+    cardBox:
+      "bg-white rounded-2xl w-[440px] max-w-full overflow-hidden shadow-xl border border-border/40",
     card: "!shadow-none !border-0 !bg-transparent !rounded-none",
     footer: "!shadow-none !border-0 !bg-transparent !rounded-none",
     headerTitle: "font-serif text-foreground",
@@ -130,7 +145,11 @@ function RouteFallback() {
 function SignInPage() {
   return (
     <div className="flex min-h-[100dvh] items-center justify-center bg-background px-4">
-      <SignIn routing="path" path={`${basePath}/sign-in`} signUpUrl={`${basePath}/sign-up`} />
+      <SignIn
+        routing="path"
+        path={`${basePath}/sign-in`}
+        signUpUrl={`${basePath}/sign-up`}
+      />
     </div>
   );
 }
@@ -138,7 +157,11 @@ function SignInPage() {
 function SignUpPage() {
   return (
     <div className="flex min-h-[100dvh] items-center justify-center bg-background px-4">
-      <SignUp routing="path" path={`${basePath}/sign-up`} signInUrl={`${basePath}/sign-in`} />
+      <SignUp
+        routing="path"
+        path={`${basePath}/sign-up`}
+        signInUrl={`${basePath}/sign-in`}
+      />
     </div>
   );
 }
@@ -151,7 +174,10 @@ function ClerkQueryClientCacheInvalidator() {
   useEffect(() => {
     const unsubscribe = addListener(({ user }) => {
       const userId = user?.id ?? null;
-      if (prevUserIdRef.current !== undefined && prevUserIdRef.current !== userId) {
+      if (
+        prevUserIdRef.current !== undefined &&
+        prevUserIdRef.current !== userId
+      ) {
         rqClient.clear();
       }
       prevUserIdRef.current = userId;
@@ -182,7 +208,10 @@ function Router() {
         <Route path="/admin/submissions" component={AdminSubmissionsPage} />
         <Route path="/admin/users" component={CrmUsersPage} />
         <Route path="/admin/activity-feed" component={CrmActivityFeedPage} />
-        <Route path="/admin/organizations/:id" component={CrmOrganizationDetailPage} />
+        <Route
+          path="/admin/organizations/:id"
+          component={CrmOrganizationDetailPage}
+        />
         <Route path="/admin/organizations" component={CrmOrganizationsPage} />
         <Route path="/admin" component={CrmOrganizationsPage} />
         <Route path="/government" component={GovernmentPage} />
@@ -196,7 +225,12 @@ function Router() {
         <Route path="/documents/:id" component={DocumentDetailPage} />
         <Route path="/documents" component={DocumentsPage} />
         <Route path="/media" component={MediaPage} />
-        <Route path="/institutional-profile" component={InstitutionalProfilePage} />
+        <Route
+          path="/institutional-profile"
+          component={InstitutionalProfilePage}
+        />
+        <Route path="/intelligence" component={IntelligencePage} />
+        <Route path="/services" component={ServicesPage} />
         <Route component={NotFound} />
       </Switch>
     </Suspense>
@@ -205,7 +239,8 @@ function Router() {
 
 function AppRoutes() {
   const [location] = useLocation();
-  const isAuthRoute = location.startsWith("/sign-in") || location.startsWith("/sign-up");
+  const isAuthRoute =
+    location.startsWith("/sign-in") || location.startsWith("/sign-up");
 
   if (isAuthRoute) {
     return (

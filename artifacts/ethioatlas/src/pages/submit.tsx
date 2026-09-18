@@ -173,14 +173,15 @@ export default function SubmitPage() {
           <div className="container max-w-3xl mx-auto px-6 py-16 md:py-20">
             <div className="flex items-center gap-2 text-slate-400 text-xs font-medium uppercase tracking-widest mb-6">
               <span className="w-5 h-px bg-slate-500" />
-              Submission Received
+              Information Received
             </div>
             <h1 className="text-3xl md:text-4xl font-serif font-bold text-white mb-5">
-              Thank you for your submission.
+              Thank you for sharing this information.
             </h1>
             <p className="text-slate-300 text-base md:text-lg leading-relaxed max-w-xl">
-              Your submission has been received and will be reviewed by the BuiltEthiopia
-              editorial team before publication. We will contact you at{" "}
+              Your material has been received for independent editorial review. Sharing
+              information does not create a right to publication or control over a record.
+              We will contact you at{" "}
               <span className="text-white font-medium">{form.email}</span> if we need
               additional information.
             </p>
@@ -188,8 +189,8 @@ export default function SubmitPage() {
         </div>
         <div className="container max-w-3xl mx-auto px-6 py-12">
           <div className="bg-card border border-border/60 rounded-2xl p-8 space-y-4 text-sm text-muted-foreground leading-relaxed">
-            <p><span className="font-semibold text-foreground">What happens next:</span> Every submission is reviewed by our editorial team for accuracy, completeness, and relevance before publication.</p>
-            <p>If your submission is accepted, it will be added to the BuiltEthiopia national development database and attributed to <span className="font-medium text-foreground">{form.orgName}</span>.</p>
+            <p><span className="font-semibold text-foreground">What happens next:</span> Our researchers evaluate the source, seek independent confirmation where needed, and decide whether the information supports a new record, an update, or a correction.</p>
+            <p>BuiltEthiopia retains full editorial control. Source acknowledgement may be provided to <span className="font-medium text-foreground">{form.orgName}</span>, but contributors do not manage or publish platform records.</p>
             <p>For questions, contact <a href="mailto:editor@builtethiopia.com" className="text-orange-600 hover:underline">editor@builtethiopia.com</a>.</p>
           </div>
         </div>
@@ -205,15 +206,15 @@ export default function SubmitPage() {
         <div className="container max-w-3xl mx-auto px-6 py-14 md:py-18">
           <div className="flex items-center gap-2 text-slate-400 text-xs font-medium uppercase tracking-widest mb-6">
             <span className="w-5 h-px bg-slate-500" />
-            Institutional Submissions
+            Research Leads &amp; Corrections
           </div>
           <h1 className="text-3xl md:text-4xl font-serif font-bold text-white leading-tight mb-4">
-            Submit a Project Update
+            Share Information or Request a Correction
           </h1>
           <p className="text-slate-300 text-sm md:text-base leading-relaxed max-w-2xl">
-            This form is for government institutions, public enterprises, contractors,
-            universities, and development organizations to submit official project
-            information for editorial review. All submissions are reviewed before publication.
+            Privately share a source, project lead, document, field observation, or factual
+            correction with BuiltEthiopia's research team. This is not an institutional
+            publishing portal, and no contributor receives control over platform records.
           </p>
         </div>
       </div>
@@ -223,9 +224,9 @@ export default function SubmitPage() {
         <div className="container max-w-3xl mx-auto px-6 py-3.5 flex items-start gap-3">
           <AlertCircle className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
           <p className="text-xs text-amber-800 leading-relaxed">
-            <span className="font-semibold">Editorial review required.</span>{" "}
-            Submissions do not publish automatically. BuiltEthiopia reviews every
-            submission for accuracy and public interest before publication.
+            <span className="font-semibold">Independent verification required.</span>{" "}
+            Information never publishes automatically. BuiltEthiopia determines whether and
+            how evidence is used, based on verification and public value.
           </p>
         </div>
       </div>
@@ -250,7 +251,7 @@ export default function SubmitPage() {
 
           {/* ── Section 1: Contact ──────────────────────────────────────── */}
           <div className="bg-card border border-border/60 rounded-2xl p-6 md:p-8">
-            <SectionHeader num="1" title="Contact Information" subtitle="Details of the person submitting this information." />
+            <SectionHeader num="1" title="Source Contact" subtitle="Details of the person sharing this lead or correction." />
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <Field label="Organization Name" required>
                 <div className="relative">
@@ -287,7 +288,7 @@ export default function SubmitPage() {
 
           {/* ── Section 2: Project ──────────────────────────────────────── */}
           <div className="bg-card border border-border/60 rounded-2xl p-6 md:p-8">
-            <SectionHeader num="2" title="Project Information" subtitle="Details about the development project or infrastructure." />
+            <SectionHeader num="2" title="Information to Review" subtitle="Describe the project, claim, update, or correction for independent research." />
             <div className="space-y-5">
               <Field label="Project Name" required>
                 <div className="relative">

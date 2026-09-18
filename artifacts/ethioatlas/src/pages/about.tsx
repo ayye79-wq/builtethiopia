@@ -358,10 +358,9 @@ export default function AboutPage() {
                 accurate data, official sources, imagery, and historical context.
               </p>
               <p>
-                We are also building toward deeper institutional integration — a dedicated
-                submission portal for government institutions, a verified organization
-                directory, real-time data feeds, and structured partnerships with Ethiopia's
-                universities and research institutions.
+                We are also building toward a stronger independent research network, including
+                verified source contacts, selective evidence sharing relationships, public data
+                feeds, and research partnerships with Ethiopia's universities and experts.
               </p>
               <p className="text-foreground font-medium">
                 The goal is a platform that Ethiopia — and the world — can rely on as the

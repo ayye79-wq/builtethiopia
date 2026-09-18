@@ -692,8 +692,8 @@ export default function AnnualReportPage() {
                 <ul className="space-y-2 text-sm text-muted-foreground">
                   {[
                     "Expand project database to all 13 regions with equal depth",
-                    "Launch verified institutional login for government submitters",
-                    "Build official data-sharing partnerships with federal ministries",
+                    "Expand independent research and field verification capacity",
+                    "Build selective evidence-sharing relationships with trusted sources",
                     "Introduce project-level financial tracking and investment data",
                     "Publish quarterly development bulletins",
                     "Launch a structured API for researchers and data partners",
@@ -764,8 +764,8 @@ export default function AnnualReportPage() {
                   <p className="text-[11px] uppercase tracking-widest text-slate-400 font-medium mb-2">Government Partnership</p>
                   <h4 className="text-base font-serif font-bold text-white mb-2">Collaborate with BuiltEthiopia</h4>
                   <p className="text-sm text-slate-300 leading-relaxed mb-4">
-                    Federal ministries, regional governments, and public enterprises can establish a formal
-                    data-sharing partnership with BuiltEthiopia.
+                    Institutions can discuss selective research cooperation, evidence sharing, and factual
+                    clarification while BuiltEthiopia retains editorial control.
                   </p>
                   <span className="inline-flex items-center gap-1.5 text-sm font-medium text-orange-400 group-hover:text-orange-300 transition-colors">
                     Learn more <ChevronRight className="h-3.5 w-3.5" />
@@ -774,14 +774,13 @@ export default function AnnualReportPage() {
               </Link>
               <Link href="/submit">
                 <div className="border border-border bg-card rounded-2xl p-6 hover:border-orange-300 transition-colors group">
-                  <p className="text-[11px] uppercase tracking-widest text-muted-foreground font-medium mb-2">Submit Project Update</p>
+                  <p className="text-[11px] uppercase tracking-widest text-muted-foreground font-medium mb-2">Share Information</p>
                   <h4 className="text-base font-serif font-bold text-foreground mb-2">Contribute to the Record</h4>
                   <p className="text-sm text-muted-foreground leading-relaxed mb-4">
-                    Government institutions and authorized organizations can submit project data through our
-                    structured editorial portal.
+                    Share source material, research leads, or factual corrections for independent review.
                   </p>
                   <span className="inline-flex items-center gap-1.5 text-sm font-medium text-orange-600 group-hover:text-orange-700 transition-colors">
-                    Submit update <ChevronRight className="h-3.5 w-3.5" />
+                    Share information <ChevronRight className="h-3.5 w-3.5" />
                   </span>
                 </div>
               </Link>

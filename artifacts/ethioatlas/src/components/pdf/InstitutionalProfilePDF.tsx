@@ -762,7 +762,7 @@ export function InstitutionalProfileDocument({ baseUrl }: { baseUrl: string }) {
           <View style={s.colLast}>
             {["Media Centre", "Government Partnership Portal",
               "Verification System", "Annual Development Report",
-              "Institutional Submission Portal", "AI Development Assistant (Planned)",
+              "Independent Evidence Review", "AI Development Assistant (Planned)",
             ].map(t => <Bullet key={t} text={t} />)}
           </View>
         </View>
@@ -1003,7 +1003,7 @@ export function InstitutionalProfileDocument({ baseUrl }: { baseUrl: string }) {
           <View style={s.contactItem}>
             <Text style={s.contactLabel}>GOVERNMENT PORTAL</Text>
             <Text style={s.contactValue}>builtethiopia.com/government</Text>
-            <Text style={s.contactSub}>Institutional submission portal</Text>
+            <Text style={s.contactSub}>Selective research and evidence sharing</Text>
           </View>
         </View>
 

@@ -223,7 +223,7 @@ export default function EditorialPolicyPage() {
                 href="/submit"
                 className="inline-flex items-center justify-center gap-1.5 text-sm text-slate-300 hover:text-white transition-colors"
               >
-                Submit a project update <ChevronRight className="h-3.5 w-3.5" />
+                Share information <ChevronRight className="h-3.5 w-3.5" />
               </Link>
             </div>
           </div>
@@ -236,7 +236,7 @@ export default function EditorialPolicyPage() {
             {[
               { href: "/corrections-policy", label: "Corrections Policy" },
               { href: "/about", label: "About BuiltEthiopia" },
-              { href: "/submit", label: "Submit Project Update" },
+              { href: "/submit", label: "Share Information" },
             ].map(({ href, label }) => (
               <Link
                 key={href}

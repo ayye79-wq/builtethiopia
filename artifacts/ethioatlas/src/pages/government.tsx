@@ -59,7 +59,7 @@ const EDITORIAL_PRINCIPLES = [
   {
     icon: Building2,
     title: "Official Review",
-    body: "Institutional submissions undergo editorial review before publication. We do not publish unverified or promotional content.",
+    body: "Information shared by institutions is treated as source material for independent review. Institutions cannot create, manage, or publish platform records.",
   },
   {
     icon: Mail,
@@ -72,7 +72,7 @@ const CONTACTS = [
   {
     label: "Government Relations",
     email: "government@builtethiopia.com",
-    description: "For institutional partnerships, official submissions, and cooperation enquiries.",
+    description: "For selective research relationships, evidence sharing, and cooperation enquiries.",
   },
   {
     label: "Editorial",
@@ -92,12 +92,12 @@ const CONTACTS = [
 ];
 
 const FUTURE_FEATURES = [
-  { icon: Upload, label: "Online Project Submission", desc: "Submit project updates, documents, and media directly through a secure institutional portal." },
-  { icon: FileText, label: "Document Upload", desc: "Upload official reports, photographs, maps, and drone footage linked to specific projects." },
-  { icon: UserCircle, label: "Organization Profiles", desc: "Maintain a verified institutional profile with your mandate, active projects, and contact information." },
-  { icon: BarChart2, label: "Project Statistics", desc: "Provide official figures — budgets, timelines, employment, beneficiaries — attached to project records." },
-  { icon: Bell, label: "Correction Requests", desc: "Submit correction requests through a formal channel with tracking and resolution confirmation." },
-  { icon: Clock, label: "Submission Tracking", desc: "Track the status of submitted updates from receipt through editorial review to publication." },
+  { icon: Upload, label: "Private Evidence Sharing", desc: "Share public reports, photographs, maps, or other source material for independent review." },
+  { icon: FileText, label: "Source Archive", desc: "Preserve verified public documents and link them to independently maintained records." },
+  { icon: UserCircle, label: "Research Contacts", desc: "Maintain trusted contacts for factual clarification without granting publishing access." },
+  { icon: BarChart2, label: "Independent Analysis", desc: "Compare public figures, timelines, implementation status, and historical changes." },
+  { icon: Bell, label: "Correction Requests", desc: "Request factual corrections with supporting evidence and receive a documented response." },
+  { icon: Clock, label: "Periodic Verification", desc: "Recheck important records through research, field contacts, and current public sources." },
 ];
 
 export default function GovernmentPage() {
@@ -158,7 +158,7 @@ export default function GovernmentPage() {
           <span>·</span>
           <span>13 regions covered</span>
           <span>·</span>
-          <span>Editorial review on all submissions</span>
+          <span>Independent editorial review</span>
         </div>
       </div>
 
@@ -192,13 +192,13 @@ export default function GovernmentPage() {
         <section>
           <div className="flex items-center gap-3 mb-2">
             <span className="w-1 h-5 bg-orange-500 rounded-full shrink-0" />
-            <h2 className="text-xs font-semibold text-muted-foreground uppercase tracking-widest">Accepted Submissions</h2>
+            <h2 className="text-xs font-semibold text-muted-foreground uppercase tracking-widest">Research Sources</h2>
           </div>
           <h3 className="text-xl md:text-2xl font-serif font-bold text-foreground mb-6 pl-4">
             Information we welcome
           </h3>
           <p className="text-muted-foreground text-sm md:text-base leading-relaxed mb-8 pl-4 max-w-2xl">
-            We accept any publicly shareable, officially sourced information about
+            BuiltEthiopia selectively reviews publicly shareable source material about
             Ethiopia's development projects, infrastructure, and institutional activity.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pl-4">
@@ -227,7 +227,7 @@ export default function GovernmentPage() {
             <h2 className="text-xs font-semibold text-muted-foreground uppercase tracking-widest">Editorial Standards</h2>
           </div>
           <h3 className="text-xl md:text-2xl font-serif font-bold text-foreground mb-6 pl-4">
-            How we handle submitted information
+            How we handle shared information
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pl-4">
             {EDITORIAL_PRINCIPLES.map((p) => {
@@ -297,12 +297,12 @@ export default function GovernmentPage() {
               <h2 className="text-xs font-semibold text-muted-foreground uppercase tracking-widest">Platform Roadmap</h2>
             </div>
             <h3 className="text-xl md:text-2xl font-serif font-bold text-foreground mb-2">
-              Institutional Submission Portal
+              Research &amp; Evidence Partnerships
             </h3>
             <p className="text-sm text-muted-foreground leading-relaxed mb-8 max-w-2xl">
-              A dedicated institutional portal is under development. When launched, registered
-              organizations will be able to submit and manage their own project information directly.
-              The following capabilities are planned:
+              BuiltEthiopia is developing selective research relationships rather than an open
+              institutional portal. Organizations may share evidence or clarify facts, while
+              BuiltEthiopia retains full control over verification, editing, and publication.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
               {FUTURE_FEATURES.map((f) => {

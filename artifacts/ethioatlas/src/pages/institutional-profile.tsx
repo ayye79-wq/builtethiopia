@@ -77,9 +77,9 @@ const PLATFORM_MODULES = [
   { icon: FileText,   label: "Document Library",                   desc: "Official plans, reports, and publications" },
   { icon: Globe,      label: "Media Centre",                       desc: "Press releases, photography, and video resources" },
   { icon: ShieldCheck,label: "Verification System",               desc: "Five-tier verification: Official, Verified, Community, Research, Archived" },
-  { icon: Users,      label: "Government Partnership Portal",      desc: "Institutional submission and collaboration gateway" },
+  { icon: Users,      label: "Research Partnership Channel",      desc: "Selective evidence sharing and collaboration" },
   { icon: Award,      label: "Annual Development Report",          desc: "Yearly synthesis of Ethiopia's documented progress" },
-  { icon: BookOpen,   label: "Institutional Submission Portal",    desc: "Editorial pipeline for government-sourced information" },
+  { icon: BookOpen,   label: "Independent Evidence Review",    desc: "Research pipeline for externally sourced information" },
   { icon: Globe,      label: "AI Development Assistant",          desc: "Conversational guide powered by the project database" },
 ];
 
