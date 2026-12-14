@@ -17,12 +17,14 @@ const ROLE_LABELS: Record<string, string> = {
   admin: "Admin",
   editor: "Editor",
   viewer: "Viewer",
+  pending: "Pending",
 };
 
 const ROLE_DESCRIPTIONS: Record<string, string> = {
   admin: "Full access — manage organizations, contacts, and team roles",
   editor: "Can create/edit organizations, contacts, and activity",
-  viewer: "Read-only access to the CRM",
+  viewer: "Can view the CRM and add notes",
+  pending: "New sign-ups — no access until you choose a role",
 };
 
 function UserRow({ user, currentUserId }: { user: CrmUser; currentUserId?: number }) {
@@ -110,7 +112,7 @@ export default function CrmUsersPage() {
         </p>
       </div>
 
-      <div className="grid sm:grid-cols-3 gap-3 mb-6">
+      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
         {Object.entries(ROLE_DESCRIPTIONS).map(([role, desc]) => (
           <div key={role} className="rounded-lg border border-border bg-background p-4">
             <p className="text-sm font-semibold text-foreground mb-1">{ROLE_LABELS[role]}</p>

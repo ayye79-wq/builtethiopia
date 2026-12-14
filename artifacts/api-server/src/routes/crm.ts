@@ -82,6 +82,10 @@ router.get("/crm/me", async (req, res): Promise<void> => {
   res.json(GetCrmMeResponse.parse(serialize(req.crmUser)));
 });
 
+// Everything below is private partner data. Pending accounts can only read
+// their own /crm/me, so keep new routes after this line.
+router.use("/crm", requireCrmRole("admin", "editor", "viewer"));
+
 router.get("/crm/users", requireCrmRole("admin"), async (_req, res): Promise<void> => {
   const users = await db.select().from(crmUsersTable).orderBy(crmUsersTable.createdAt);
   res.json(ListCrmUsersResponse.parse(serialize(users)));

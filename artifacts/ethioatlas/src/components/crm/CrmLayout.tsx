@@ -10,18 +10,21 @@ const ROLE_LABEL: Record<string, string> = {
   admin: "Admin",
   editor: "Editor",
   viewer: "Viewer",
+  pending: "Pending",
 };
 
 const ROLE_COLOR: Record<string, string> = {
   admin: "bg-primary text-primary-foreground border-transparent",
   editor: "bg-blue-50 text-blue-700 border-blue-200",
   viewer: "bg-gray-50 text-gray-700 border-gray-200",
+  pending: "bg-amber-50 text-amber-800 border-amber-200",
 };
 
 function CrmGate({ children }: { children: ReactNode }) {
   const [, setLocation] = useLocation();
   const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
-  const { isClerkLoaded, isSignedIn, isLoading, isError } = useCrmAuth();
+  const { isClerkLoaded, isSignedIn, isLoading, isError, crmUser } = useCrmAuth();
+  const { signOut } = useClerk();
 
   useEffect(() => {
     if (isClerkLoaded && !isSignedIn) {
@@ -48,6 +51,21 @@ function CrmGate({ children }: { children: ReactNode }) {
         <p className="text-sm text-muted-foreground max-w-sm">
           Something went wrong verifying access. Try refreshing, or contact an administrator.
         </p>
+      </div>
+    );
+  }
+
+  if (crmUser?.role === "pending") {
+    return (
+      <div className="flex min-h-[60vh] flex-col items-center justify-center gap-3 text-center px-4">
+        <p className="text-lg font-semibold text-foreground">Your account is waiting for approval</p>
+        <p className="text-sm text-muted-foreground max-w-sm">
+          This area is for the BuiltEthiopia team. An administrator needs to approve your account
+          before you can use it.
+        </p>
+        <Button variant="outline" size="sm" onClick={() => signOut()}>
+          Sign out
+        </Button>
       </div>
     );
   }

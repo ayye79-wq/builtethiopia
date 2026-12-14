@@ -1748,7 +1748,7 @@ components:
 
     CrmRole:
       type: string
-      enum: [admin, editor, viewer]
+      enum: [admin, editor, viewer, pending]
 
     CollaborationStatus:
       type: string

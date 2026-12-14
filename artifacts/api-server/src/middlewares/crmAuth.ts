@@ -35,7 +35,8 @@ export async function getOrProvisionCrmUser(clerkUserId: string): Promise<CrmUse
   const name = [clerkUser.firstName, clerkUser.lastName].filter(Boolean).join(" ") || null;
 
   const totalUsers = (await db.select().from(crmUsersTable)).length;
-  const role: CrmUser["role"] = totalUsers === 0 ? "admin" : "viewer";
+  // Sign-up is open to anyone, so new accounts wait for an admin to approve them.
+  const role: CrmUser["role"] = totalUsers === 0 ? "admin" : "pending";
 
   // Two concurrent first-time requests for the same (or different) users can
   // both reach here before either insert commits. Use an upsert keyed on the

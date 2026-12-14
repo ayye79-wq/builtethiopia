@@ -7,7 +7,7 @@ export const crmUsersTable = pgTable("crm_users", {
   clerkUserId: text("clerk_user_id").notNull().unique(),
   email: text("email").notNull(),
   name: text("name"),
-  role: text("role", { enum: ["admin", "editor", "viewer"] }).notNull().default("viewer"),
+  role: text("role", { enum: ["admin", "editor", "viewer", "pending"] }).notNull().default("viewer"),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   lastActiveAt: timestamp("last_active_at", { withTimezone: true }),
 });

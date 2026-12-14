@@ -576,7 +576,7 @@ export const GetCrmMeResponse = zod.object({
   "clerkUserId": zod.string(),
   "email": zod.string(),
   "name": zod.string().nullish(),
-  "role": zod.enum(['admin', 'editor', 'viewer']),
+  "role": zod.enum(['admin', 'editor', 'viewer', 'pending']),
   "createdAt": zod.string(),
   "lastActiveAt": zod.string().nullish()
 })
@@ -590,7 +590,7 @@ export const ListCrmUsersResponseItem = zod.object({
   "clerkUserId": zod.string(),
   "email": zod.string(),
   "name": zod.string().nullish(),
-  "role": zod.enum(['admin', 'editor', 'viewer']),
+  "role": zod.enum(['admin', 'editor', 'viewer', 'pending']),
   "createdAt": zod.string(),
   "lastActiveAt": zod.string().nullish()
 })
@@ -605,7 +605,7 @@ export const UpdateCrmUserRoleParams = zod.object({
 })
 
 export const UpdateCrmUserRoleBody = zod.object({
-  "role": zod.enum(['admin', 'editor', 'viewer'])
+  "role": zod.enum(['admin', 'editor', 'viewer', 'pending'])
 })
 
 export const UpdateCrmUserRoleResponse = zod.object({
@@ -613,7 +613,7 @@ export const UpdateCrmUserRoleResponse = zod.object({
   "clerkUserId": zod.string(),
   "email": zod.string(),
   "name": zod.string().nullish(),
-  "role": zod.enum(['admin', 'editor', 'viewer']),
+  "role": zod.enum(['admin', 'editor', 'viewer', 'pending']),
   "createdAt": zod.string(),
   "lastActiveAt": zod.string().nullish()
 })

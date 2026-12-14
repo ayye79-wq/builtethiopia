@@ -484,6 +484,7 @@ export const CrmRole = {
   admin: 'admin',
   editor: 'editor',
   viewer: 'viewer',
+  pending: 'pending',
 } as const;
 
 export type CollaborationStatus = typeof CollaborationStatus[keyof typeof CollaborationStatus];
