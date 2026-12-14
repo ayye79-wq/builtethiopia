@@ -10,8 +10,12 @@ import {
   DeleteProjectParams,
   GetProjectsMapDataQueryParams,
 } from "@workspace/api-zod";
+import { requireCrmAuth, requireCrmRole } from "../middlewares/crmAuth";
 
 const router = Router();
+
+/* Records are public to read; only signed-in admins and editors may change them. */
+const requireEditor = [requireCrmAuth, requireCrmRole("admin", "editor")];
 
 /* Shared column selector including verification fields */
 const projectColumns = {
@@ -138,7 +142,7 @@ router.get("/projects", async (req, res) => {
   }
 });
 
-router.post("/projects", async (req, res) => {
+router.post("/projects", ...requireEditor, async (req, res) => {
   try {
     const body = CreateProjectBody.parse(req.body);
     const slug = body.name.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "");
@@ -182,7 +186,7 @@ router.get("/projects/:id", async (req, res) => {
   }
 });
 
-router.patch("/projects/:id", async (req, res) => {
+router.patch("/projects/:id", ...requireEditor, async (req, res) => {
   try {
     const { id } = UpdateProjectParams.parse(req.params);
     const body = UpdateProjectBody.parse(req.body);
@@ -205,7 +209,7 @@ router.patch("/projects/:id", async (req, res) => {
   }
 });
 
-router.delete("/projects/:id", async (req, res) => {
+router.delete("/projects/:id", ...requireEditor, async (req, res) => {
   try {
     const { id } = DeleteProjectParams.parse(req.params);
     await db.delete(projectsTable).where(eq(projectsTable.id, id));

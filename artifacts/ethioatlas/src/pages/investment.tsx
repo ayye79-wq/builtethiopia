@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
+import { ProjectImage } from "@/components/ProjectImage";
+import { SHOW_UNSOURCED_DETAILS } from "@/lib/site";
 import { useListProjects } from "@workspace/api-client-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -14,26 +16,12 @@ import {
 } from "lucide-react";
 
 /* ─── Status colours ───────────────────────────────────────────────────── */
-const STATUS_COLORS: Record<string, string> = {
-  completed:   "bg-emerald-500/15 text-emerald-700 border-emerald-500/20",
-  ongoing:     "bg-blue-500/15 text-blue-700 border-blue-500/20",
-  in_progress: "bg-amber-500/15 text-amber-700 border-amber-500/20",
-  planned:     "bg-slate-500/15 text-slate-600 border-slate-500/20",
-};
 const STATUS_LABELS: Record<string, string> = {
   completed:   "Operational",
   ongoing:     "Under Construction",
   in_progress: "In Development",
   planned:     "Pipeline",
 };
-
-/* ─── Hero stats ───────────────────────────────────────────────────────── */
-const HIGHLIGHTS = [
-  { icon: <Factory className="h-5 w-5" />, value: "13+",   label: "Industrial Parks",      color: "text-blue-600" },
-  { icon: <Globe   className="h-5 w-5" />, value: "$5B+",  label: "FDI Attracted",          color: "text-primary" },
-  { icon: <Users   className="h-5 w-5" />, value: "100K+", label: "Jobs Created",            color: "text-emerald-600" },
-  { icon: <Zap     className="h-5 w-5" />, value: "5,150", label: "MW Clean Energy (GERD)", color: "text-amber-600" },
-];
 
 /* ─── Why Ethiopia proof points ────────────────────────────────────────── */
 const WHY_ETHIOPIA = [
@@ -419,9 +407,8 @@ function SignalBars({ signals }: { signals: InvestEnrichment["signals"] }) {
 function InvestmentCard({ project, index }: { project: any; index: number }) {
   const [expanded, setExpanded] = useState(false);
   const [, navigate] = useLocation();
-  const enrichment = getEnrichment(project.name);
+  const enrichment = SHOW_UNSOURCED_DETAILS ? getEnrichment(project.name) : undefined;
   const statusLabel = STATUS_LABELS[project.status] ?? project.status?.replace("_", " ");
-  const statusClass = STATUS_COLORS[project.status] ?? STATUS_COLORS.planned;
 
   return (
     <motion.div
@@ -434,17 +421,12 @@ function InvestmentCard({ project, index }: { project: any; index: number }) {
         {/* Image */}
         <Link href={`/projects/${project.id}`}>
           <div className="h-48 w-full bg-muted relative overflow-hidden cursor-pointer shrink-0">
-            <img
-              src={project.imageUrl || "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=800"}
-              alt={project.name}
-              className="object-cover w-full h-full hover:scale-105 transition-transform duration-500"
-              onError={(e) => { (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=800"; }}
-            />
+            <ProjectImage project={project} className="hover:scale-105 transition-transform duration-500" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
 
             {/* Status badge */}
             <div className="absolute top-3 right-3">
-              <span className={`text-xs px-2.5 py-1 rounded-full border font-medium backdrop-blur-sm bg-background/85 ${statusClass}`}>
+              <span className={`text-xs px-2.5 py-1 rounded-full border border-white/60 bg-white/95 text-stone-800 font-medium`}>
                 {statusLabel}
               </span>
             </div>
@@ -513,16 +495,14 @@ function InvestmentCard({ project, index }: { project: any; index: number }) {
               </div>
               <TimelineStrip events={enrichment.timeline} />
             </div>
-          ) : (
-            <div className="text-xs text-muted-foreground/50">Development timeline not yet available.</div>
-          )}
+          ) : null}
 
           {/* Expand toggle */}
           <button
             onClick={() => setExpanded(!expanded)}
             className="w-full flex items-center justify-between text-xs text-muted-foreground hover:text-foreground transition-colors pt-1 border-t border-border/40 mt-auto"
           >
-            <span className="font-medium">Investment Deep Dive &amp; Ask Fantoli</span>
+            <span className="font-medium">Ask Fantoli about this project</span>
             {expanded ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
           </button>
 
@@ -673,31 +653,6 @@ export default function InvestmentPage() {
           </div>
         </div>
       </motion.div>
-
-      {/* ── Stats bar — dark blue band ───────────────────────────────────── */}
-      <div className="rounded-2xl bg-gradient-to-br from-blue-950 via-slate-900 to-slate-950 px-6 py-6 mb-6 overflow-hidden relative">
-        <div className="absolute inset-0 opacity-[0.035]" style={{ backgroundImage: "linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px)", backgroundSize: "40px 40px" }} />
-        <div className="relative z-10">
-          <div className="text-[11px] uppercase tracking-[0.18em] text-blue-400/70 font-medium mb-5 flex items-center gap-2">
-            <span className="inline-block w-4 h-px bg-blue-500" />
-            Investment Portal Metrics
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-0 divide-y md:divide-y-0 md:divide-x divide-white/[0.08]">
-            {[
-              { value: "13+",   label: "Industrial Parks",     sub: "operational zones",        accent: "text-sky-400"     },
-              { value: "$5B+",  label: "FDI Attracted",        sub: "committed foreign capital", accent: "text-primary"     },
-              { value: "100K+", label: "Jobs Created",         sub: "direct employment",        accent: "text-emerald-400" },
-              { value: "5,150", label: "MW Clean Energy",      sub: "GERD + hydro fleet",       accent: "text-amber-400"   },
-            ].map(({ value, label, sub, accent }) => (
-              <div key={label} className="px-5 py-3 first:pl-0 last:pr-0">
-                <div className={`text-4xl md:text-5xl font-serif font-bold leading-none tabular-nums ${accent}`}>{value}</div>
-                <div className="text-white/90 text-sm font-medium mt-2">{label}</div>
-                <div className="text-slate-500 text-[11px] mt-0.5">{sub}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
 
       {/* ── Why Ethiopia ─────────────────────────────────────────────────── */}
       <div className="mb-8 rounded-xl border border-blue-500/15 bg-blue-500/4 overflow-hidden">

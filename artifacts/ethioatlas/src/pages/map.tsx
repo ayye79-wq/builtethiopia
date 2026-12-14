@@ -1,3 +1,5 @@
+import { ProjectImage } from "@/components/ProjectImage";
+import { formatInvestment, formatYear, statusLabel, yearLabel } from "@/lib/project-format";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { MapContainer, TileLayer, CircleMarker, Circle, useMap, Tooltip } from "react-leaflet";
 import { useListProjects, useListRegions, useListCategories } from "@workspace/api-client-react";
@@ -36,23 +38,6 @@ const STATUS_DOT: Record<string, string> = {
   completed: "bg-emerald-500", ongoing: "bg-blue-500",
   in_progress: "bg-amber-500", planned: "bg-slate-400", planning: "bg-slate-400",
 };
-const STATUS_BAR: Record<string, string> = {
-  completed: "bg-emerald-500", ongoing: "bg-blue-500",
-  in_progress: "bg-amber-500", planned: "bg-slate-300", planning: "bg-slate-300",
-};
-
-function derivedProgress(p: Project): number {
-  if (p.status === "completed") return 100;
-  if (p.status === "ongoing") {
-    if (p.completionYear) {
-      const base = p.completionYear - 4;
-      const now = new Date().getFullYear();
-      return Math.min(92, Math.max(18, Math.round(((now - base) / (p.completionYear - base)) * 100)));
-    }
-    return 58;
-  }
-  return 12;
-}
 
 /* ─── Map helpers ─────────────────────────────────────────────────────────── */
 function MapFly({ target }: { target: { lat: number; lng: number; zoom: number } | null }) {
@@ -69,30 +54,11 @@ function haversineKm(a: number, b: number, c: number, d: number) {
   return R * 2 * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x));
 }
 
-/* ─── Progress bar ────────────────────────────────────────────────────────── */
-function ProgressBar({ pct, status }: { pct: number; status: string }) {
-  return (
-    <div>
-      <div className="flex justify-between items-center mb-1">
-        <span className="text-[11px] text-muted-foreground">Progress</span>
-        <span className="text-[11px] font-semibold tabular-nums">{pct}%</span>
-      </div>
-      <div className="h-1.5 rounded-full bg-muted overflow-hidden">
-        <div
-          className={`h-full rounded-full transition-all ${STATUS_BAR[status] ?? "bg-slate-400"}`}
-          style={{ width: `${pct}%` }}
-        />
-      </div>
-    </div>
-  );
-}
-
 /* ─── Sidebar project card ────────────────────────────────────────────────── */
 function SidebarCard({ project, selected, onFocus }: {
   project: Project; selected: boolean; onFocus: () => void;
 }) {
   const color = categoryColor(project.categoryName);
-  const pct = derivedProgress(project);
   return (
     <div
       className={`w-full px-4 py-3.5 border-b border-border/30 transition-colors hover:bg-muted/40 ${selected ? "bg-orange-50/60 border-l-2 border-l-orange-500" : "border-l-2 border-l-transparent"}`}
@@ -103,18 +69,13 @@ function SidebarCard({ project, selected, onFocus }: {
           <p className="text-xs font-semibold text-foreground leading-snug line-clamp-2 hover:underline">{project.name}</p>
           <div className="flex items-center gap-1.5 mt-1 flex-wrap">
             <span className={`h-1.5 w-1.5 rounded-full shrink-0 ${STATUS_DOT[project.status ?? "planned"] ?? "bg-slate-400"}`} />
-            <span className="text-[10px] text-muted-foreground">{STATUS_LABEL[project.status ?? "planned"] ?? project.status}</span>
+            <span className="text-[10px] text-muted-foreground">{statusLabel(project)}</span>
             {project.regionName && (
               <>
                 <span className="text-muted-foreground/30">·</span>
                 <span className="text-[10px] text-muted-foreground truncate">{project.regionName}</span>
               </>
             )}
-          </div>
-          <div className="mt-2">
-            <div className="h-1 rounded-full bg-muted overflow-hidden">
-              <div className={`h-full rounded-full ${STATUS_BAR[project.status ?? "planned"] ?? "bg-slate-300"}`} style={{ width: `${pct}%` }} />
-            </div>
           </div>
         </Link>
         <button
@@ -133,7 +94,6 @@ function SidebarCard({ project, selected, onFocus }: {
 /* ─── Right detail panel ──────────────────────────────────────────────────── */
 function DetailPanel({ project, onClose }: { project: Project; onClose: () => void }) {
   const color = categoryColor(project.categoryName);
-  const pct = derivedProgress(project);
   const status = project.status ?? "planned";
   return (
     <motion.div
@@ -147,14 +107,7 @@ function DetailPanel({ project, onClose }: { project: Project; onClose: () => vo
     >
       {/* Image */}
       <div className="relative h-44 shrink-0 bg-muted">
-        {project.imageUrl ? (
-          <img src={project.imageUrl} alt={project.name} className="w-full h-full object-cover"
-            onError={e => { (e.target as HTMLImageElement).style.display = "none"; }} />
-        ) : (
-          <div className="w-full h-full flex items-center justify-center bg-slate-100">
-            <MapIcon className="h-8 w-8 text-muted-foreground/20" />
-          </div>
-        )}
+        <ProjectImage key={project.id} project={project} />
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
         <button onClick={onClose}
           className="absolute top-2.5 right-2.5 h-7 w-7 rounded-full bg-black/50 hover:bg-black/80 text-white flex items-center justify-center backdrop-blur-sm transition-colors">
@@ -174,18 +127,15 @@ function DetailPanel({ project, onClose }: { project: Project; onClose: () => vo
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
           <span className={`flex items-center gap-1.5`}>
             <span className={`h-2 w-2 rounded-full ${STATUS_DOT[status] ?? "bg-slate-400"}`} />
-            {STATUS_LABEL[status] ?? project.status}
+            {statusLabel(project)}
           </span>
           {project.regionName && (
             <span className="text-muted-foreground/60">{project.regionName}</span>
           )}
           {project.completionYear && (
-            <span className="text-muted-foreground/60">Est. {project.completionYear}</span>
+            <span className="text-muted-foreground/60">{yearLabel(project)} {formatYear(project.completionYear)}</span>
           )}
         </div>
-
-        {/* Progress */}
-        <ProgressBar pct={pct} status={status} />
 
         {/* Short description */}
         {project.shortDescription && (
@@ -196,7 +146,7 @@ function DetailPanel({ project, onClose }: { project: Project; onClose: () => vo
         {project.investmentAmount && (
           <div className="bg-muted/50 rounded-lg px-3 py-2.5">
             <div className="text-[10px] uppercase tracking-wider text-muted-foreground mb-0.5">Investment</div>
-            <div className="text-sm font-semibold text-foreground">{project.investmentAmount}</div>
+            <div className="text-sm font-semibold text-foreground">{formatInvestment(project.investmentAmount)}</div>
           </div>
         )}
 
@@ -327,6 +277,16 @@ export default function MapPage() {
     setSelectedProject(p);
     setFlyTarget({ lat: p.latitude, lng: p.longitude, zoom: 10 });
   }, []);
+
+  /* "View on map" links arrive as /map?project=<id>: focus that project once loaded. */
+  const focusedFromUrl = useRef(false);
+  useEffect(() => {
+    if (focusedFromUrl.current || allProjects.length === 0) return;
+    focusedFromUrl.current = true;
+    const id = Number(new URLSearchParams(window.location.search).get("project"));
+    const target = allProjects.find((p) => p.id === id);
+    if (target) handleSelectProject(target);
+  }, [allProjects, handleSelectProject]);
 
   const clearFilters = () => {
     setSelectedCategory(null);
@@ -618,7 +578,7 @@ export default function MapPage() {
           className="hidden sm:block bg-background/96 border border-border/60 rounded-xl p-3 shadow-sm backdrop-blur-sm">
           <div className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider mb-2">Categories</div>
           <div className="space-y-1.5">
-            {Object.entries(CATEGORY_COLORS).map(([name, color]) => (
+            {Object.entries(CATEGORY_COLORS).filter(([name]) => categories.includes(name)).map(([name, color]) => (
               <button key={name} onClick={() => setSelectedCategory(selectedCategory === name ? null : name)}
                 className={`flex items-center gap-2 w-full text-left transition-opacity ${selectedCategory && selectedCategory !== name ? "opacity-40" : "opacity-100"}`}>
                 <span className="h-2.5 w-2.5 rounded-full shrink-0" style={{ backgroundColor: color }} />

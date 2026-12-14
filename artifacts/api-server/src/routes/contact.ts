@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { logger } from "../lib/logger";
+import { formRateLimit } from "../middlewares/rateLimit";
 
 const router = Router();
 
@@ -24,7 +25,7 @@ const INSTITUTION_TYPES = [
   "Other Government Body",
 ] as const;
 
-router.post("/contact/government", async (req, res) => {
+router.post("/contact/government", formRateLimit, async (req, res) => {
   const {
     organizationName,
     contactPerson,

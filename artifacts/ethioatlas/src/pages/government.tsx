@@ -152,7 +152,7 @@ export default function GovernmentPage() {
       {/* ── Divider strip ─────────────────────────────────────────────── */}
       <div className="border-b border-border bg-muted/30">
         <div className="container max-w-5xl mx-auto px-6 py-4 flex flex-wrap gap-x-8 gap-y-2 text-xs text-muted-foreground">
-          <span>Established platform · 113 documented projects</span>
+          <span>Independent platform · work in progress</span>
           <span>·</span>
           <span>10 development categories</span>
           <span>·</span>

@@ -12,6 +12,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Loader2 } from "lucide-react";
 
+import { ErrorBoundary } from "@/components/ErrorBoundary";
 import MainLayout from "@/components/layout/MainLayout";
 import Home from "@/pages/home";
 
@@ -78,10 +79,6 @@ function stripBase(path: string): string {
   return basePath && path.startsWith(basePath)
     ? path.slice(basePath.length) || "/"
     : path;
-}
-
-if (!clerkPubKey) {
-  throw new Error("Missing VITE_CLERK_PUBLISHABLE_KEY in .env file");
 }
 
 const clerkAppearance = {
@@ -237,6 +234,8 @@ function Router() {
   );
 }
 
+const CLERK_PREFIXES = ["/sign-in", "/sign-up", "/admin"];
+
 function AppRoutes() {
   const [location] = useLocation();
   const isAuthRoute =
@@ -253,9 +252,31 @@ function AppRoutes() {
 
   return (
     <MainLayout>
-      <Router />
+      <ErrorBoundary resetKey={location}>
+        <Router />
+      </ErrorBoundary>
     </MainLayout>
   );
+}
+
+/**
+ * Only the admin area needs sign-in, so public pages never load Clerk and keep
+ * working when it is down or not configured.
+ */
+function AuthGate() {
+  const [location] = useLocation();
+
+  if (!CLERK_PREFIXES.some((prefix) => location.startsWith(prefix))) {
+    return <AppRoutes />;
+  }
+  if (!clerkPubKey) {
+    return (
+      <p className="p-16 text-center text-muted-foreground">
+        Sign-in isn't configured in this environment.
+      </p>
+    );
+  }
+  return <ClerkProviderWithRoutes />;
 }
 
 function ClerkProviderWithRoutes() {
@@ -285,13 +306,8 @@ function ClerkProviderWithRoutes() {
       routerPush={(to) => setLocation(stripBase(to))}
       routerReplace={(to) => setLocation(stripBase(to), { replace: true })}
     >
-      <QueryClientProvider client={queryClient}>
-        <ClerkQueryClientCacheInvalidator />
-        <TooltipProvider>
-          <AppRoutes />
-          <Toaster />
-        </TooltipProvider>
-      </QueryClientProvider>
+      <ClerkQueryClientCacheInvalidator />
+      <AppRoutes />
     </ClerkProvider>
   );
 }
@@ -299,7 +315,12 @@ function ClerkProviderWithRoutes() {
 function App() {
   return (
     <WouterRouter base={basePath}>
-      <ClerkProviderWithRoutes />
+      <QueryClientProvider client={queryClient}>
+        <TooltipProvider>
+          <AuthGate />
+          <Toaster />
+        </TooltipProvider>
+      </QueryClientProvider>
     </WouterRouter>
   );
 }

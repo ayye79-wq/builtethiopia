@@ -59,9 +59,9 @@ export const VERIFICATION_CONFIG: Record<VerificationLevel, {
     icon: Users,
   },
   research: {
-    label: "Research",
-    shortLabel: "Research",
-    description: "Information compiled from public reports, research, and credible media sources.",
+    label: "Not yet verified",
+    shortLabel: "Unverified",
+    description: "Compiled from public reports. Sources have not been attached or independently checked yet.",
     dotClass: "bg-slate-400",
     pillClass: "bg-slate-50 border-slate-200",
     textClass: "text-slate-600",
@@ -144,7 +144,7 @@ export function VerificationPanel({ info }: { info: VerificationInfo }) {
           </div>
         </div>
         <span className={`text-[10px] font-semibold uppercase tracking-widest px-2 py-1 rounded-md border ${cfg.pillClass} ${cfg.textClass} ${cfg.borderClass}`}>
-          {level}
+          {cfg.shortLabel}
         </span>
       </div>
 

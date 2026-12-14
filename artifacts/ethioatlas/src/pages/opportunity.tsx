@@ -454,7 +454,7 @@ export default function OpportunityPage() {
               </div>
               <div>
                 <p className="text-sm font-medium text-foreground">Analyzing Ethiopia's opportunity landscape…</p>
-                <p className="text-xs text-muted-foreground mt-1">Scanning 113 projects across 13 regions</p>
+                <p className="text-xs text-muted-foreground mt-1">Reading the atlas records</p>
               </div>
             </div>
           </motion.div>

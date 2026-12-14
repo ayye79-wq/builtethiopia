@@ -10,7 +10,6 @@ import {
   Building2,
   BookOpen,
   Star,
-  ImageOff,
   Map,
   Sparkles,
   History,
@@ -27,6 +26,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Card, CardContent } from "@/components/ui/card";
 import { BeforeAfterSlider } from "@/components/ui/before-after-slider";
 import { ProjectMiniMap } from "@/components/ui/project-mini-map";
+import { ProjectImage, projectImageUrl } from "@/components/ProjectImage";
+import { formatInvestment, formatYear, isHeritage, statusLabel, yearLabel } from "@/lib/project-format";
 import { ProjectTimeline } from "@/components/ui/project-timeline";
 
 const STATUS_CONFIG: Record<string, { label: string; color: string }> = {
@@ -75,7 +76,6 @@ export default function ProjectDetail() {
   const { id } = useParams<{ id: string }>();
   const numId = parseInt(id ?? "0", 10);
   const [activeTab, setActiveTab] = useState<Tab>("overview");
-  const [imgError, setImgError] = useState(false);
 
   const {
     data: project,
@@ -106,7 +106,6 @@ export default function ProjectDetail() {
     color: "bg-muted text-muted-foreground",
   };
   const hasBeforeAfter = !!(project.beforeImageUrl && project.afterImageUrl);
-  const heroImage = project.imageUrl;
 
   const infoCards = [
     project.regionName && {
@@ -121,13 +120,13 @@ export default function ProjectDetail() {
     },
     project.completionYear && {
       icon: Calendar,
-      label: "Completed",
-      value: String(project.completionYear),
+      label: yearLabel(project),
+      value: formatYear(project.completionYear),
     },
     project.investmentAmount && {
       icon: DollarSign,
       label: "Investment",
-      value: project.investmentAmount,
+      value: formatInvestment(project.investmentAmount),
     },
   ].filter(Boolean) as { icon: typeof MapPin; label: string; value: string }[];
 
@@ -155,7 +154,7 @@ export default function ProjectDetail() {
           <div className="mb-6">
             <div className="flex flex-wrap items-center gap-2 mb-3">
               <Badge variant="outline" className={`text-xs ${statusCfg.color}`}>
-                {statusCfg.label}
+                {isHeritage(project) ? statusLabel(project) : statusCfg.label}
               </Badge>
               <VerificationPill
                 level={
@@ -201,28 +200,16 @@ export default function ProjectDetail() {
                 Drag the handle to compare before &amp; after
               </p>
             </div>
-          ) : heroImage && !imgError ? (
+          ) : (
             <div className="mb-8">
               <div className="rounded-2xl overflow-hidden aspect-video bg-muted">
-                <img
-                  src={heroImage}
-                  alt={project.imageAltText ?? project.name}
-                  className="w-full h-full object-cover"
-                  onError={() => setImgError(true)}
-                />
+                <ProjectImage project={project} />
               </div>
-              {project.imageCredit && (
-                <p className="text-[11px] text-muted-foreground/50 mt-1.5 text-right pr-1">
+              {project.imageCredit && projectImageUrl(project) === project.imageUrl && (
+                <p className="text-xs text-muted-foreground mt-1.5 text-right pr-1">
                   Photo: {project.imageCredit}
                 </p>
               )}
-            </div>
-          ) : (
-            <div className="mb-8 rounded-2xl bg-muted/60 border border-border/40 flex flex-col items-center justify-center gap-3 aspect-video">
-              <ImageOff className="h-10 w-10 text-muted-foreground/25" />
-              <span className="text-xs text-muted-foreground/50">
-                No image available
-              </span>
             </div>
           )}
 
@@ -230,11 +217,11 @@ export default function ProjectDetail() {
           {infoCards.length > 0 && (
             <div className="rounded-2xl bg-gradient-to-br from-slate-950 via-slate-900 to-zinc-900 px-6 py-5 mb-8">
               <div
-                className={`grid grid-cols-2 md:grid-cols-${Math.min(infoCards.length, 4)} divide-y md:divide-y-0 md:divide-x divide-white/[0.08]`}
+                className={`grid grid-cols-2 ${infoCards.length > 3 ? "md:grid-cols-4" : "md:grid-cols-3"} divide-y md:divide-y-0 md:divide-x divide-white/[0.08]`}
               >
                 {infoCards.map(({ icon: Icon, label, value }) => {
                   const isInvestment = label === "Investment";
-                  const isYear = label === "Completed";
+                  const isYear = label === yearLabel(project);
                   return (
                     <div key={label} className="px-5 py-3 first:pl-0 last:pr-0">
                       <div className="text-[11px] uppercase tracking-wider text-slate-400 font-medium mb-2 flex items-center gap-1.5">

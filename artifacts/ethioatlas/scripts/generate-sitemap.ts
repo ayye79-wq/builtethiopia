@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const SITE_URL = "https://www.builtethiopia.com";
+const SITE_URL = "https://builtethiopia.com";
 
 const STATIC_ROUTES: Array<{ path: string; changefreq: string; priority: string }> = [
   { path: "/", changefreq: "daily", priority: "1.0" },
@@ -10,15 +10,7 @@ const STATIC_ROUTES: Array<{ path: string; changefreq: string; priority: string 
   { path: "/tourism", changefreq: "weekly", priority: "0.8" },
   { path: "/heritage", changefreq: "weekly", priority: "0.8" },
   { path: "/investment", changefreq: "weekly", priority: "0.8" },
-  { path: "/opportunity", changefreq: "weekly", priority: "0.6" },
-  { path: "/organizations", changefreq: "weekly", priority: "0.7" },
-  { path: "/documents", changefreq: "weekly", priority: "0.7" },
-  { path: "/media", changefreq: "weekly", priority: "0.6" },
-  { path: "/government", changefreq: "monthly", priority: "0.5" },
   { path: "/about", changefreq: "monthly", priority: "0.5" },
-  { path: "/annual-report", changefreq: "monthly", priority: "0.5" },
-  { path: "/press-kit", changefreq: "monthly", priority: "0.4" },
-  { path: "/media-kit", changefreq: "monthly", priority: "0.4" },
   { path: "/editorial-policy", changefreq: "yearly", priority: "0.3" },
   { path: "/corrections-policy", changefreq: "yearly", priority: "0.3" },
   { path: "/contact", changefreq: "yearly", priority: "0.3" },
@@ -65,7 +57,7 @@ async function fetchDynamicEntries(): Promise<UrlEntry[]> {
   // Imported dynamically (and only after confirming DATABASE_URL is set) so a
   // missing DB configuration can never crash the frontend build — it just
   // falls back to a static-only sitemap.
-  const { ne } = await import("drizzle-orm");
+  const { eq, ne } = await import("drizzle-orm");
   const { pool, db, projectsTable, organizationsTable, documentsTable } = await import(
     "@workspace/db"
   );
@@ -78,7 +70,7 @@ async function fetchDynamicEntries(): Promise<UrlEntry[]> {
         .select({ id: projectsTable.id })
         .from(projectsTable)
         .where(ne(projectsTable.verificationLevel, "archived")),
-      db.select({ slug: organizationsTable.slug }).from(organizationsTable),
+      db.select({ slug: organizationsTable.slug }).from(organizationsTable).where(eq(organizationsTable.isPublic, true)),
       db
         .select({ id: documentsTable.id })
         .from(documentsTable)

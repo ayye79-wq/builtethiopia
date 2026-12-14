@@ -69,7 +69,7 @@ function PdfDownloadButton({ variant = "hero" }: { variant?: "hero" | "cta" }) {
 }
 
 const PLATFORM_MODULES = [
-  { icon: Database,    label: "National Projects Database",        desc: "113+ development projects documented across 13 regions" },
+  { icon: Database,    label: "National Projects Database",        desc: "A growing set of development projects and heritage sites" },
   { icon: Building2,  label: "Organization Directory",             desc: "Federal ministries, public enterprises, and institutions" },
   { icon: MapPin,     label: "Interactive Development Map",        desc: "Geo-coded project markers with category filtering" },
   { icon: BarChart3,  label: "National Development Dashboard",     desc: "Live statistics, completion rates, and regional breakdowns" },

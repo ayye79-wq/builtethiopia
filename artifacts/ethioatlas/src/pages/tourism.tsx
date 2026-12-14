@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
+import { ProjectImage } from "@/components/ProjectImage";
+import { formatInvestment, formatYear, yearLabel } from "@/lib/project-format";
 import { useListProjects } from "@workspace/api-client-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -27,25 +29,11 @@ function getCategoryBadge(categoryName?: string | null) {
   return CATEGORY_BADGE[key] ?? { label: categoryName ?? "Project", className: "bg-muted text-muted-foreground border-border", dot: "bg-muted-foreground" };
 }
 
-const STATUS_COLORS: Record<string, string> = {
-  completed:   "bg-emerald-500/15 text-emerald-700 border-emerald-500/20",
-  ongoing:     "bg-blue-500/15 text-blue-700 border-blue-500/20",
-  planned:     "bg-slate-500/15 text-slate-600 border-slate-500/20",
-};
-
 const STATUS_LABEL: Record<string, string> = {
   completed: "✓ Completed",
   ongoing:   "● In Progress",
   planned:   "◌ Planned",
 };
-
-/* ── Page-level stats ────────────────────────────────────── */
-const HIGHLIGHTS = [
-  { icon: <Mountain className="h-5 w-5" />,   value: "$2.4B+",  label: "Tourism Investment",      color: "text-primary" },
-  { icon: <Globe    className="h-5 w-5" />,   value: "9",       label: "UNESCO Heritage Sites",   color: "text-primary" },
-  { icon: <TrendingUp className="h-5 w-5" />, value: "680K+",   label: "Annual Visitors",         color: "text-primary" },
-  { icon: <Building2 className="h-5 w-5" />,  value: "40+",     label: "Sites Developed 2018–25", color: "text-primary" },
-];
 
 /* ── Fantoli prompts — development-focused ───────────────── */
 const QUICK_QUESTIONS = [
@@ -53,8 +41,7 @@ const QUICK_QUESTIONS = [
   "Show tourism corridors by region",
   "Which destinations received new infrastructure investment?",
   "Create a heritage and development itinerary for Ethiopia",
-  "How many jobs did tourism projects create?",
-  "What roads and airports serve the Simien Mountains?",
+    "What roads and airports serve the Simien Mountains?",
 ];
 
 /* ── Nearby infrastructure links per region ─────────────── */
@@ -104,14 +91,13 @@ export default function TourismPage() {
         <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent" />
         <div className="relative z-10 p-6 md:p-10 w-full">
           <Badge className="mb-4 bg-emerald-600/90 text-white border-none text-xs tracking-wider uppercase">
-            🌍 Tourism Transformation
+            Tourism
           </Badge>
           <h1 className="text-3xl md:text-5xl font-serif font-bold text-white leading-tight max-w-3xl mb-3">
             How Ethiopia is Building its Tourism Future
           </h1>
           <p className="text-white/75 max-w-2xl text-sm md:text-base leading-relaxed mb-6">
-            Every destination on this page is backed by real investment — roads completed, facilities upgraded,
-            communities served. This is not a travel guide. It is Ethiopia's transformation story.
+            Parks, lakes and landscapes in the atlas, and what is being built around them.
           </p>
           <div className="flex flex-wrap gap-3">
             <Button
@@ -126,53 +112,6 @@ export default function TourismPage() {
               </Button>
             </Link>
           </div>
-        </div>
-      </motion.div>
-
-      {/* ── Development Stats — dark emerald band ─────────────── */}
-      <motion.div
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="rounded-2xl bg-gradient-to-br from-emerald-950 via-slate-900 to-slate-950 px-6 py-6 mb-8 overflow-hidden relative"
-      >
-        <div className="absolute inset-0 opacity-[0.035]" style={{ backgroundImage: "linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px)", backgroundSize: "40px 40px" }} />
-        <div className="relative z-10">
-          <div className="text-[11px] uppercase tracking-[0.18em] text-emerald-400/70 font-medium mb-5 flex items-center gap-2">
-            <span className="inline-block w-4 h-px bg-emerald-500" />
-            Tourism Development Metrics
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-0 divide-y md:divide-y-0 md:divide-x divide-white/[0.08]">
-            {[
-              { value: "$2.4B+", label: "Tourism Investment",      sub: "committed 2018–25",      accent: "text-primary" },
-              { value: "9",      label: "UNESCO Heritage Sites",    sub: "world-recognised",       accent: "text-primary" },
-              { value: "680K+",  label: "Annual Visitors",          sub: "pre-pandemic baseline",  accent: "text-primary" },
-              { value: "40+",    label: "Sites Developed 2018–25", sub: "roads, lodges, centers", accent: "text-primary" },
-            ].map(({ value, label, sub, accent }) => (
-              <div key={label} className="px-5 py-3 first:pl-0 last:pr-0">
-                <div className={`text-4xl md:text-5xl font-serif font-bold leading-none tabular-nums ${accent}`}>{value}</div>
-                <div className="text-white/90 text-sm font-medium mt-2">{label}</div>
-                <div className="text-slate-500 text-[11px] mt-0.5">{sub}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </motion.div>
-
-      {/* ── Badge Legend ──────────────────────────────────────── */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.2 }}
-        className="mb-8 p-4 bg-muted/30 border border-border/40 rounded-xl"
-      >
-        <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3">Development Category</p>
-        <div className="flex flex-wrap gap-2">
-          {Object.values(CATEGORY_BADGE).map(({ label, className, dot }) => (
-            <span key={label} className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-xs font-medium ${className}`}>
-              <span className={`w-1.5 h-1.5 rounded-full ${dot}`} />
-              {label}
-            </span>
-          ))}
         </div>
       </motion.div>
 
@@ -211,7 +150,7 @@ export default function TourismPage() {
           />
         </div>
         <p className="text-sm text-muted-foreground mt-1">
-          Each site reflects real infrastructure built, investment made, and communities transformed.
+          Compiled from public reports.
         </p>
       </div>
 
@@ -244,16 +183,11 @@ export default function TourismPage() {
                   {/* Image */}
                   <Link href={`/projects/${project.id}`}>
                     <div className="h-48 w-full bg-muted relative overflow-hidden shrink-0">
-                      <img
-                        src={project.imageUrl || "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800"}
-                        alt={project.name}
-                        className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
-                        onError={(e) => { (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800"; }}
-                      />
+                      <ProjectImage project={project} className="group-hover:scale-105 transition-transform duration-500" />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
                       {/* Status pill */}
                       <div className="absolute top-3 right-3">
-                        <span className={`text-xs px-2 py-1 rounded-full border font-medium ${STATUS_COLORS[project.status] ?? STATUS_COLORS.planned}`}>
+                        <span className={`text-xs px-2 py-1 rounded-full border border-white/60 bg-white/95 text-stone-800 font-medium`}>
                           {STATUS_LABEL[project.status] ?? project.status}
                         </span>
                       </div>
@@ -261,7 +195,7 @@ export default function TourismPage() {
                       {project.investmentAmount && (
                         <div className="absolute bottom-3 left-3">
                           <span className="text-xs px-2 py-1 rounded-full bg-black/60 text-white backdrop-blur font-medium">
-                            💰 {project.investmentAmount}
+                            {formatInvestment(project.investmentAmount)}
                           </span>
                         </div>
                       )}
@@ -296,13 +230,13 @@ export default function TourismPage() {
                       <div className="flex gap-3 pt-1">
                         {project.completionYear && (
                           <div className="flex-1 bg-muted/50 rounded-lg px-3 py-2 text-center">
-                            <div className="text-sm font-bold text-foreground">{project.completionYear}</div>
-                            <div className="text-[10px] text-muted-foreground uppercase tracking-wide">Completed</div>
+                            <div className="text-sm font-bold text-foreground">{formatYear(project.completionYear)}</div>
+                            <div className="text-[10px] text-muted-foreground uppercase tracking-wide">{yearLabel(project)}</div>
                           </div>
                         )}
                         {project.investmentAmount && (
                           <div className="flex-1 bg-muted/50 rounded-lg px-3 py-2 text-center">
-                            <div className="text-sm font-bold text-primary">{project.investmentAmount}</div>
+                            <div className="text-sm font-bold text-primary">{formatInvestment(project.investmentAmount)}</div>
                             <div className="text-[10px] text-muted-foreground uppercase tracking-wide">Investment</div>
                           </div>
                         )}

@@ -75,6 +75,7 @@ export default defineConfig({
     port,
     strictPort: true,
     host: "0.0.0.0",
+    proxy: { "/api": "http://localhost:8099" },
     allowedHosts: true,
     fs: {
       strict: true,

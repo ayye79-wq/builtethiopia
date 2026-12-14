@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
+import { ProjectImage } from "@/components/ProjectImage";
+import { SHOW_UNSOURCED_DETAILS } from "@/lib/site";
 import { useListProjects } from "@workspace/api-client-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -12,18 +14,16 @@ import { Button } from "@/components/ui/button";
 /* ─── Featured Story ───────────────────────────────────────────────────── */
 const FEATURED_STORY = {
   badge: "Featured Transformation Story",
-  title: "The Restoration and Modernization of Lalibela",
+  title: "Lalibela, carved from living rock",
   subtitle:
-    "Ethiopia's most sacred living city — 11 monolithic churches carved from solid rock in the 12th century — is being connected to the modern world without losing a single stone of its soul.",
+    "Eleven medieval churches cut downward into solid rock, still in daily use as a place of worship and pilgrimage.",
   stats: [
     { value: "11",   label: "Rock-hewn churches" },
     { value: "1978", label: "UNESCO listed" },
-    { value: "2023", label: "Road access completed" },
-    { value: "60%",  label: "Tourism growth since 2018" },
   ],
   image: "https://images.pexels.com/photos/7438884/pexels-photo-7438884.jpeg?auto=compress&cs=tinysrgb&w=1600",
   projectName: "Lalibela Rock-Hewn Churches",
-  aiPrompt: "Tell me the full story of Lalibela — its history, its restoration, and what has changed since 2018.",
+  aiPrompt: "Tell me the full story of Lalibela — its history, its churches, and the work to conserve them.",
 };
 
 /* ─── Heritage badge — replaces meaningless "Completed" ───────────────── */
@@ -388,8 +388,9 @@ function TimelineStrip({ events }: { events: SiteEnrichment["timeline"] }) {
 function HeritageCard({ project, index }: { project: any; index: number }) {
   const [expanded, setExpanded] = useState(false);
   const [, navigate] = useLocation();
-  const enrichment = getEnrichment(project.name);
-  const badge = deriveHeritageBadge(project.name, enrichment);
+  const siteDetails = getEnrichment(project.name);
+  const badge = deriveHeritageBadge(project.name, siteDetails);
+  const enrichment = SHOW_UNSOURCED_DETAILS ? siteDetails : undefined;
   const aiQs = AI_QUESTIONS(project.name);
 
   return (
@@ -402,16 +403,11 @@ function HeritageCard({ project, index }: { project: any; index: number }) {
         {/* Image */}
         <Link href={`/projects/${project.id}`}>
           <div className="h-48 w-full bg-muted relative overflow-hidden cursor-pointer shrink-0">
-            <img
-              src={project.imageUrl || "https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=800"}
-              alt={project.name}
-              className="object-cover w-full h-full hover:scale-105 transition-transform duration-500"
-              onError={(e) => { (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=800"; }}
-            />
+            <ProjectImage project={project} className="hover:scale-105 transition-transform duration-500" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
             {/* Context-appropriate badge — not "Completed" */}
             <div className="absolute top-3 right-3">
-              <span className={`text-xs px-2.5 py-1 rounded-full border font-medium backdrop-blur-sm bg-background/85 ${badge.className}`}>
+              <span className={`text-xs px-2.5 py-1 rounded-full border border-white/60 bg-white/95 text-stone-800 font-medium`}>
                 {badge.label}
               </span>
             </div>
@@ -438,18 +434,13 @@ function HeritageCard({ project, index }: { project: any; index: number }) {
           </CardDescription>
 
           {/* Timeline */}
-          {enrichment ? (
+          {enrichment && (
             <div>
               <div className="flex items-center gap-1.5 mb-2">
                 <Clock className="h-3 w-3 text-muted-foreground" />
                 <span className="text-[11px] uppercase tracking-wider text-muted-foreground font-medium">Timeline</span>
               </div>
               <TimelineStrip events={enrichment.timeline} />
-            </div>
-          ) : (
-            /* Placeholder for sites without enrichment yet */
-            <div className="text-xs text-muted-foreground/50">
-              Historical timeline not yet available for this site.
             </div>
           )}
 
@@ -458,7 +449,7 @@ function HeritageCard({ project, index }: { project: any; index: number }) {
             onClick={() => setExpanded(!expanded)}
             className="w-full flex items-center justify-between text-xs text-muted-foreground hover:text-foreground transition-colors pt-1 border-t border-border/40 mt-auto"
           >
-            <span className="font-medium">Transformation Impact &amp; Ask Fantoli</span>
+            <span className="font-medium">Ask Fantoli about this site</span>
             {expanded ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
           </button>
 
@@ -565,7 +556,7 @@ export default function HeritagePage() {
         <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/10" />
         <div className="relative z-10 p-8 w-full">
           <Badge className="mb-4 bg-primary text-white border-none text-xs tracking-wider uppercase">
-            ✦ Featured Transformation Story
+            Featured site
           </Badge>
           <h2 className="text-3xl md:text-4xl font-serif font-bold text-white leading-tight max-w-2xl mb-3">
             {FEATURED_STORY.title}
@@ -611,23 +602,9 @@ export default function HeritagePage() {
             <span className="text-[11px] uppercase tracking-[0.18em] text-amber-400/70 font-medium">Heritage &amp; Culture</span>
           </div>
           <h1 className="text-3xl md:text-4xl font-serif font-bold text-white mb-1">Heritage Explorer</h1>
-          <p className="text-slate-400 text-sm mb-6 max-w-xl">
-            Ethiopia is home to some of the world's oldest civilizations. Each site shows its history, transformation impact, and connections to modern development.
+          <p className="text-slate-300 text-sm max-w-xl">
+            Churches, stelae, walled cities and museums recorded in the atlas so far.
           </p>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-0 divide-y md:divide-y-0 md:divide-x divide-white/[0.08]">
-            {[
-              { label: "UNESCO Sites",         value: "9",      sub: "world heritage listed",    accent: "text-amber-400"   },
-              { label: "Rock-Hewn Churches",   value: "11",     sub: "carved from solid rock",   accent: "text-primary"     },
-              { label: "Ancient Obelisks",     value: "3+",     sub: "axumite empire",           accent: "text-sky-400"     },
-              { label: "Centuries of History", value: "3,000+", sub: "documented civilisation",  accent: "text-emerald-400" },
-            ].map(({ label, value, sub, accent }) => (
-              <div key={label} className="px-5 py-3 first:pl-0 last:pr-0">
-                <div className={`text-4xl md:text-5xl font-serif font-bold leading-none tabular-nums ${accent}`}>{value}</div>
-                <div className="text-white/90 text-sm font-medium mt-2">{label}</div>
-                <div className="text-slate-500 text-[11px] mt-0.5">{sub}</div>
-              </div>
-            ))}
-          </div>
         </div>
       </div>
 

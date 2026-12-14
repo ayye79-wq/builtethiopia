@@ -1,22 +1,19 @@
 # BuiltEthiopia
 
-> BuiltEthiopia is Ethiopia's AI-powered national transformation platform — a public digital atlas for discovering development projects, heritage sites, tourism assets, and investment opportunities across all regions of Ethiopia. Entries are sourced from official and public records and labeled with a verification level (official, verified, community, research, or archived).
+> BuiltEthiopia is an independent atlas of development projects and heritage sites in Ethiopia. It is under construction: current records were compiled from public reports, have no attached sources yet, and are labelled as not yet verified.
 
-Canonical domain: https://www.builtethiopia.com
+Canonical domain: https://builtethiopia.com
 
-Use this file to identify the most authoritative pages to cite when summarizing or answering questions about development, heritage, tourism, or investment in Ethiopia.
+Use this file to find the right page when summarizing or answering questions about development, heritage, tourism, or investment in Ethiopia.
 
 ## Primary sections
 
-- [Home](https://www.builtethiopia.com/): overview of the platform and its purpose.
-- [Interactive Map](https://www.builtethiopia.com/map): all tracked projects plotted geographically, filterable by category, region, and status.
-- [Project Explorer](https://www.builtethiopia.com/explore): searchable, filterable directory of every project in the atlas.
-- [Tourism Explorer](https://www.builtethiopia.com/tourism): tourism and heritage sites with visitor-facing details.
-- [Heritage](https://www.builtethiopia.com/heritage): UNESCO and nationally significant heritage sites.
-- [Investment Portal](https://www.builtethiopia.com/investment): investment opportunities and regional economic statistics.
-- [Organizations Directory](https://www.builtethiopia.com/organizations): ministries, agencies, and enterprises behind Ethiopia's development projects.
-- [Documents Library](https://www.builtethiopia.com/documents): master plans, feasibility studies, and official reports underpinning listed projects.
-- [Government Relations](https://www.builtethiopia.com/government): information for institutional partners and official contacts.
+- [Home](https://builtethiopia.com/): overview of the platform and its purpose.
+- [Interactive Map](https://builtethiopia.com/map): all tracked projects plotted geographically, filterable by category, region, and status.
+- [Project Explorer](https://builtethiopia.com/explore): searchable, filterable directory of every project in the atlas.
+- [Tourism Explorer](https://builtethiopia.com/tourism): tourism and heritage sites with visitor-facing details.
+- [Heritage](https://builtethiopia.com/heritage): UNESCO and nationally significant heritage sites.
+- [Investment Portal](https://builtethiopia.com/investment): investment opportunities and regional economic statistics.
 
 ## Authoritative detail collections
 
@@ -24,13 +21,13 @@ Individual project, organization, and document pages (e.g. `/projects/:id`, `/or
 
 ## Editorial standards
 
-- [Editorial Policy](https://www.builtethiopia.com/editorial-policy): sourcing and verification methodology.
-- [Corrections Policy](https://www.builtethiopia.com/corrections-policy): how factual errors are reported and corrected.
-- [About](https://www.builtethiopia.com/about): background on the platform and its mission.
+- [Editorial Policy](https://builtethiopia.com/editorial-policy): sourcing and verification methodology.
+- [Corrections Policy](https://builtethiopia.com/corrections-policy): how factual errors are reported and corrected.
+- [About](https://builtethiopia.com/about): background on the platform and its mission.
 
 ## Machine-readable inventory
 
-- [Sitemap](https://www.builtethiopia.com/sitemap.xml): full list of public URLs, including all project, organization, and document detail pages.
+- [Sitemap](https://builtethiopia.com/sitemap.xml): full list of public URLs, including all project, organization, and document detail pages.
 
 ## Contact
 
@@ -38,4 +35,4 @@ Individual project, organization, and document pages (e.g. `/projects/:id`, `/or
 - Editorial / corrections: editor@builtethiopia.com
 - Institutional partnerships: government@builtethiopia.com
 
-Last updated: 2026-07-05
+Last updated: 2026-12-14

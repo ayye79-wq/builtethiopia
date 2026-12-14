@@ -4,6 +4,7 @@ import {
   useListProjects,
   useListCategories,
   useGetPlatformStats,
+  useGetStatsByRegion,
 } from "@workspace/api-client-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -16,6 +17,8 @@ import {
   CheckCircle2, Loader2, CircleDashed, Building2, Users,
   Globe, X,
 } from "lucide-react";
+import { ProjectImage } from "@/components/ProjectImage";
+import { formatInvestment, formatYear, isHeritage, statusLabel, yearLabel } from "@/lib/project-format";
 import { VerificationPill, type VerificationLevel } from "@/components/ui/verification-badge";
 
 /* ── Category color system (by slug) ──────────────────────── */
@@ -63,7 +66,7 @@ const WHY_MATTERS: Record<string, string> = {
 
 const STATUS_META = {
   completed: { label: "Completed",   icon: <CheckCircle2 className="h-3 w-3" />, class: "bg-emerald-500/15 text-emerald-700 border-emerald-500/20" },
-  ongoing:   { label: "In Progress", icon: <Loader2     className="h-3 w-3 animate-spin" />, class: "bg-blue-500/15 text-blue-700 border-blue-500/20" },
+  ongoing:   { label: "In Progress", icon: <Loader2     className="h-3 w-3" />, class: "bg-blue-500/15 text-blue-700 border-blue-500/20" },
   planned:   { label: "Planned",     icon: <CircleDashed className="h-3 w-3" />, class: "bg-slate-500/15 text-slate-600 border-slate-500/20" },
 };
 
@@ -84,14 +87,17 @@ const CAT_EMOJI: Record<string, string> = {
 };
 
 export default function ExplorePage() {
-  const [search, setSearch]   = useState("");
+  const [initialParams]       = useState(() => new URLSearchParams(window.location.search));
+  const [search, setSearch]   = useState(initialParams.get("search") ?? "");
   const [status, setStatus]   = useState<string>("");
-  const [category, setCategory] = useState<string>("");
+  const [category, setCategory] = useState<string>(initialParams.get("category") ?? "");
   const [view, setView]       = useState<"grid" | "timeline">("grid");
   const [, navigate]          = useLocation();
 
   const { data: stats }      = useGetPlatformStats();
   const { data: categories } = useListCategories();
+  const { data: byRegion }   = useGetStatsByRegion();
+  const regionsCovered = byRegion?.filter((r) => r.projectCount > 0).length;
 
   const { data: projects, isLoading } = useListProjects({
     search: search || undefined,
@@ -134,10 +140,10 @@ export default function ExplorePage() {
             <div>
               <div className="text-[11px] uppercase tracking-[0.18em] text-slate-400 font-medium mb-1.5 flex items-center gap-2">
                 <span className="inline-block w-4 h-px bg-primary" />
-                National Transformation Dashboard
+                Open project atlas
               </div>
               <h1 className="text-3xl md:text-4xl font-serif font-bold text-white leading-tight">Project Explorer</h1>
-              <p className="text-slate-400 mt-1 text-sm">Every documented project — from corridors to heritage to energy.</p>
+              <p className="text-slate-400 mt-1 text-sm">Infrastructure, heritage and public spaces, mapped one record at a time.</p>
             </div>
             <div className="flex items-center gap-2 self-end">
               <button
@@ -166,10 +172,10 @@ export default function ExplorePage() {
           {/* KPI row */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-0 divide-y md:divide-y-0 md:divide-x divide-white/8">
             {[
-              { value: stats?.totalProjects ?? 113, label: "Projects Documented", accent: "text-primary",      sublabel: "across 10 categories" },
-              { value: "$18.4B+",                   label: "Investment Recorded",  accent: "text-amber-400",   sublabel: "public & private capital" },
-              { value: stats?.completedProjects ?? 47, label: "Completed",         accent: "text-emerald-400", sublabel: "fully delivered" },
-              { value: stats?.totalRegions ?? 13,   label: "Regions Covered",      accent: "text-sky-400",     sublabel: "nationwide reach" },
+              { value: stats?.totalProjects ?? "–", label: "Records", accent: "text-primary", sublabel: "and growing" },
+              { value: categories?.length ?? "–", label: "Categories", accent: "text-amber-400", sublabel: "from transport to heritage" },
+              { value: stats?.ongoingProjects ?? "–", label: "In progress", accent: "text-emerald-400", sublabel: "still being built" },
+              { value: regionsCovered ?? "–", label: "Regions", accent: "text-sky-400", sublabel: "with at least one record" },
             ].map(({ value, label, accent, sublabel }) => (
               <div key={label} className="px-5 py-3 first:pl-0 last:pr-0">
                 <div className={`text-4xl md:text-5xl font-serif font-bold ${accent} leading-none tabular-nums`}>{value}</div>
@@ -191,14 +197,14 @@ export default function ExplorePage() {
           <div className="flex flex-nowrap sm:flex-wrap gap-2 items-center pb-1 sm:pb-0">
             <button
               onClick={() => setCategory("")}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-medium transition-all ${
+              className={`inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-medium transition-all ${
                 !category
                   ? "bg-foreground text-background border-foreground"
                   : "bg-background border-border text-muted-foreground hover:border-foreground/40"
               }`}
             >
               All Projects
-              {!category && <span className="ml-1 opacity-70">{stats?.totalProjects ?? 113}</span>}
+              {!category && <span className="ml-1 opacity-70">{stats?.totalProjects}</span>}
             </button>
 
             {categories?.map((cat) => {
@@ -208,7 +214,7 @@ export default function ExplorePage() {
                 <button
                   key={cat.slug}
                   onClick={() => setCategory(active ? "" : cat.slug)}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-medium transition-all ${
+                  className={`inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-medium transition-all ${
                     active
                       ? `${cs.pill} ${cs.text} border-current`
                       : "bg-background border-border text-muted-foreground hover:border-foreground/30"
@@ -300,24 +306,19 @@ export default function ExplorePage() {
                       {/* Image */}
                       <Link href={`/projects/${project.id}`}>
                         <div className="h-48 w-full bg-muted relative overflow-hidden shrink-0">
-                          <img
-                            src={project.imageUrl || ""}
-                            alt={project.imageAltText ?? project.name}
-                            className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
-                            onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
-                          />
+                          <ProjectImage project={project} className="group-hover:scale-105 transition-transform duration-500" />
                           <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
                           {/* Status */}
                           <div className="absolute top-3 right-3">
-                            <span className={`inline-flex items-center gap-1 text-xs px-2 py-1 rounded-full border font-medium backdrop-blur-sm bg-background/80 ${sm.class}`}>
-                              {sm.icon} {sm.label}
+                            <span className={`inline-flex items-center gap-1 text-xs px-2 py-1 rounded-full border border-white/60 bg-white/95 text-stone-800 font-medium`}>
+                              {!isHeritage(project) && sm.icon} {statusLabel(project)}
                             </span>
                           </div>
                           {/* Investment overlay */}
                           {project.investmentAmount && (
                             <div className="absolute bottom-3 left-3">
                               <span className="text-xs px-2 py-1 rounded-full bg-black/60 text-white backdrop-blur font-medium">
-                                💰 {project.investmentAmount}
+                                {formatInvestment(project.investmentAmount)}
                               </span>
                             </div>
                           )}
@@ -359,13 +360,13 @@ export default function ExplorePage() {
                           <div className="flex gap-2">
                             {project.completionYear && (
                               <div className="flex-1 bg-muted/50 rounded-lg px-2.5 py-2 text-center">
-                                <div className="text-sm font-bold">{project.completionYear}</div>
-                                <div className="text-[11px] text-muted-foreground uppercase tracking-wide">Year</div>
+                                <div className="text-sm font-bold">{formatYear(project.completionYear)}</div>
+                                <div className="text-[11px] text-muted-foreground uppercase tracking-wide">{yearLabel(project)}</div>
                               </div>
                             )}
                             {project.investmentAmount && (
                               <div className="flex-1 bg-muted/50 rounded-lg px-2.5 py-2 text-center">
-                                <div className="text-sm font-bold text-primary leading-tight">{project.investmentAmount}</div>
+                                <div className="text-sm font-bold text-primary leading-tight">{formatInvestment(project.investmentAmount)}</div>
                                 <div className="text-[11px] text-muted-foreground uppercase tracking-wide">Investment</div>
                               </div>
                             )}
@@ -406,7 +407,7 @@ export default function ExplorePage() {
         <motion.div key="timeline" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
           <div className="mb-6">
             <h2 className="text-2xl font-serif font-bold mb-1">Transformation Timeline</h2>
-            <p className="text-sm text-muted-foreground">Ethiopia's completed projects, year by year — a chronicle of national development.</p>
+            <p className="text-sm text-muted-foreground">Completed projects by year.</p>
           </div>
 
           {timelineLoading ? (
@@ -451,16 +452,9 @@ export default function ExplorePage() {
                             <Link key={project.id} href={`/projects/${project.id}`}>
                               <div className="p-3 rounded-xl border border-border/60 bg-background hover:border-primary/30 hover:shadow-sm transition-all group">
                                 {/* Mini image */}
-                                {project.imageUrl && (
-                                  <div className="h-28 rounded-lg overflow-hidden mb-2.5 bg-muted">
-                                    <img
-                                      src={project.imageUrl}
-                                      alt={project.name}
-                                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                                      onError={(e) => { (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=400"; }}
-                                    />
-                                  </div>
-                                )}
+                                <div className="h-28 rounded-lg overflow-hidden mb-2.5 bg-muted">
+                                  <ProjectImage project={project} className="group-hover:scale-105 transition-transform duration-500" />
+                                </div>
                                 <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-xs font-medium mb-1.5 ${cs.pill} ${cs.text}`}>
                                   <span className={`w-1 h-1 rounded-full ${cs.dot}`} />
                                   {CAT_EMOJI[catSlug] ?? ""} {project.categoryName}
@@ -472,7 +466,7 @@ export default function ExplorePage() {
                                   <div className="text-xs text-muted-foreground mt-1">{project.regionName}</div>
                                 )}
                                 {project.investmentAmount && (
-                                  <div className="text-xs text-primary font-medium mt-1">💰 {project.investmentAmount}</div>
+                                  <div className="text-xs text-primary font-medium mt-1">{formatInvestment(project.investmentAmount)}</div>
                                 )}
                               </div>
                             </Link>

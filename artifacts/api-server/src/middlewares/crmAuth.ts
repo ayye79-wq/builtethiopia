@@ -60,8 +60,9 @@ export async function getOrProvisionCrmUser(clerkUserId: string): Promise<CrmUse
 }
 
 export async function requireCrmAuth(req: Request, res: Response, next: NextFunction): Promise<void> {
-  const auth = getAuth(req);
-  const userId = auth?.userId;
+  // clerkMiddleware is only mounted when Clerk is configured (see app.ts), and
+  // getAuth throws without it. No Clerk means nobody can be signed in.
+  const userId = process.env.CLERK_PUBLISHABLE_KEY ? getAuth(req)?.userId : null;
   if (!userId) {
     res.status(401).json({ error: "Unauthorized" });
     return;

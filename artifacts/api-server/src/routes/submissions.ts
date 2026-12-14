@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { db, submissionsTable } from "@workspace/db";
 import { eq, desc } from "drizzle-orm";
+import { formRateLimit } from "../middlewares/rateLimit";
 
 const router = Router();
 
@@ -19,7 +20,7 @@ function requireAdmin(req: import("express").Request, res: import("express").Res
 }
 
 // Public: submit a project update
-router.post("/submissions", async (req, res) => {
+router.post("/submissions", formRateLimit, async (req, res) => {
   try {
     const body = req.body;
 

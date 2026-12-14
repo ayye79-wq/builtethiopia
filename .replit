@@ -38,5 +38,4 @@ channel = "stable-25_05"
 [userenv]
 
 [userenv.shared]
-REFRESH_SECRET = "7306af4fab3aab6a0e426b7a41f06aab"
 RESEND_TO_EMAIL = "ayye79@gmail.com"

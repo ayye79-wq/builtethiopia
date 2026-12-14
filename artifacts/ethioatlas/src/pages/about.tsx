@@ -1,4 +1,4 @@
-import { Linkedin, Mail, Globe, ChevronRight } from "lucide-react";
+import { Mail, Globe, ChevronRight } from "lucide-react";
 import { Link } from "wouter";
 
 interface TeamMember {
@@ -97,14 +97,6 @@ function ProfileCard({ member }: { member: TeamMember }) {
           <span className="text-[11px] font-medium uppercase tracking-widest text-muted-foreground/60">
             {member.role === "leadership" ? "Leadership" : "Advisory Board"}
           </span>
-          <button
-            disabled
-            title="LinkedIn"
-            className="p-1.5 rounded-md text-muted-foreground/30 cursor-not-allowed"
-            aria-label="LinkedIn profile"
-          >
-            <Linkedin className="h-4 w-4" />
-          </button>
         </div>
       </div>
     </div>
@@ -136,7 +128,7 @@ export default function AboutPage() {
           <p className="text-slate-400 text-sm md:text-base leading-relaxed max-w-2xl mt-4">
             BuiltEthiopia is a digital knowledge platform that documents Ethiopia's infrastructure,
             development, institutions, heritage, investment opportunities, and transformation through
-            maps, verified data, and AI.
+            maps, public records, and AI.
           </p>
         </div>
       </div>
@@ -146,7 +138,7 @@ export default function AboutPage() {
         <div className="container max-w-5xl mx-auto px-6 py-4 flex flex-wrap gap-x-8 gap-y-2 text-xs text-muted-foreground">
           <span>Independent editorial platform</span>
           <span>·</span>
-          <span>Ethiopia's national development archive</span>
+          <span>Work in progress</span>
           <span>·</span>
           <span>Open to institutional cooperation</span>
         </div>
@@ -281,9 +273,10 @@ export default function AboutPage() {
               party, donor, or commercial partner.
             </p>
             <p>
-              We verify claims before publication. We clearly identify sources. We welcome
-              official corrections and updates, and we process them transparently. When
-              information changes, we update the record — and we note that we have done so.
+              The atlas is still being built. Today's records were compiled from public reports,
+              and each one shows its verification status. Attaching sources and checking every
+              claim is the next step. We welcome corrections, and when information changes we
+              update the record.
             </p>
             <p>
               We believe that public infrastructure is a matter of public record. Every
@@ -293,9 +286,8 @@ export default function AboutPage() {
             </p>
             <p>
               Our editorial standards are modelled on those of established institutional
-              knowledge platforms. We do not publish rumour, speculation, or unverified claims.
-              We present what can be documented, and we are honest about the limits of what
-              we know.
+              knowledge platforms. We present what can be documented, label what hasn't been
+              verified, and are honest about the limits of what we know.
             </p>
           </div>
         </section>
@@ -305,7 +297,7 @@ export default function AboutPage() {
           <SectionHeader label="07 · Partnerships" title="Institutional Partnerships" />
           <div className="pl-4 space-y-4 text-muted-foreground text-sm md:text-base leading-relaxed max-w-2xl mb-8">
             <p>
-              BuiltEthiopia works with government institutions, public enterprises,
+              BuiltEthiopia is open to working with government institutions, public enterprises,
               development organizations, universities, and other bodies that produce
               publicly shareable information about Ethiopia's development.
             </p>

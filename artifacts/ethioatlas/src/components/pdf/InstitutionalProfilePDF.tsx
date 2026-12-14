@@ -786,7 +786,7 @@ export function InstitutionalProfileDocument({ baseUrl }: { baseUrl: string }) {
           <ScreenshotCell
             src={screenshots.dashboard}
             title="National Development Dashboard"
-            caption="Real-time overview of 113+ projects across all regions — progress tracking, completion rates, and sector breakdowns."
+            caption="Overview of the projects in the atlas — progress tracking, completion rates, and sector breakdowns."
           />
           <ScreenshotCell
             src={screenshots.projects}

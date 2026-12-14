@@ -38,7 +38,7 @@ import { requireCrmAuth, requireCrmRole } from "../middlewares/crmAuth";
 
 const router: IRouter = Router();
 
-router.use(requireCrmAuth);
+router.use("/crm", requireCrmAuth);
 
 // Drizzle returns Date instances for timestamp columns, but the generated Zod
 // response schemas expect ISO date strings. Round-trip through JSON to coerce

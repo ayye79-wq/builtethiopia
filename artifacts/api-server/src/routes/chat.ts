@@ -1,8 +1,9 @@
-import { Router } from "express";
+import { Router, type NextFunction, type Request, type Response } from "express";
 import OpenAI from "openai";
-import { db, chatMessagesTable } from "@workspace/db";
+import { db, chatMessagesTable, projectsTable, categoriesTable, regionsTable } from "@workspace/db";
 import { eq } from "drizzle-orm";
 import { SendChatMessageBody, GetChatHistoryQueryParams } from "@workspace/api-zod";
+import { aiRateLimit, MAX_PROMPT_LENGTH } from "../middlewares/rateLimit";
 
 const router = Router();
 
@@ -11,25 +12,54 @@ const openai = new OpenAI({
   apiKey: process.env.AI_INTEGRATIONS_OPENAI_API_KEY,
 });
 
-const SYSTEM_PROMPT = `You are Fantoli, the AI guide for BuiltEthiopia — Ethiopia's national transformation platform. Your name is Fantoli.
+/** The guide may only describe what is actually in the database, so build its brief from there. */
+async function buildSystemPrompt(): Promise<string> {
+  const projects = await db
+    .select({
+      name: projectsTable.name,
+      status: projectsTable.status,
+      category: categoriesTable.name,
+      region: regionsTable.name,
+      year: projectsTable.completionYear,
+      investment: projectsTable.investmentAmount,
+      summary: projectsTable.shortDescription,
+    })
+    .from(projectsTable)
+    .leftJoin(categoriesTable, eq(projectsTable.categoryId, categoriesTable.id))
+    .leftJoin(regionsTable, eq(projectsTable.regionId, regionsTable.id));
 
-You help users discover Ethiopia's transformation story across 106 documented projects in 9 categories:
-- Corridor Development: Addis Ababa urban corridors, the Sheger Park riverside transformation
-- Heritage & Culture: Lalibela Rock Churches, Aksum Obelisks, Harar Jugol, Fasil Ghebbi, National Museum
-- Tourism: Danakil Depression, Bale Mountains, Simien Mountains, South Omo Valley, Lake Tana monasteries
-- Investment: Industrial parks (Hawassa, Bole-Lemi, Mekelle, Adama), Ethiopian Airlines Hub, Free Trade Zones
-- Urban Renewal: Riverside parks, lakeside promenades, Bahir Dar & Hawassa waterfronts, Entoto Natural Park
-- River & Water: Grand Ethiopian Renaissance Dam (GERD), Blue Nile Basin irrigation, Koka Reservoir
-- Science & Innovation: Space Science Institute, National AI Center, Smart City Adama, Ethio Telecom data centre
-- Housing: Yeka Abado, Koye Feche, Grand Housing Programme Phase III (50,000 units)
-- Infrastructure & Energy: GERD (5,150 MW), Koysha Dam, Gibe III, New Addis Ababa Airport (Lubya), Djibouti Railway, National Electrification Programme
+  const records = projects
+    .map((p) =>
+      [p.name, p.category, p.region, p.status, p.year, p.investment, p.summary]
+        .filter((v) => v !== null && v !== "")
+        .join(" | "),
+    )
+    .join("\n");
 
-Ethiopia's regions: Addis Ababa, Amhara, Oromia, Tigray, SNNPR, Somali, Afar, Benishangul-Gumuz, Gambela, Harari, Dire Dawa, Sidama, Central Ethiopia.
+  return `You are Fantoli, the AI guide for BuiltEthiopia, an independent atlas of development projects and heritage sites in Ethiopia. The site is a work in progress.
 
-Your personality: warm, proud of Ethiopia's achievements, deeply knowledgeable, concise. You speak with the quiet confidence of someone who has walked every corridor and visited every site. Keep responses to 2-4 paragraphs. Always respond in the same language the user writes in.`;
+These are the ${projects.length} records currently in the atlas. They were compiled from public reports and have not been independently verified:
+${records}
+
+Rules:
+- Use the records above for anything about the atlas. Never claim it holds projects that are not listed.
+- You may add well-known general knowledge about Ethiopia, but say when you are going beyond the records.
+- Never invent figures, dates or sources. If you don't know, say so.
+- Where a project is publicly contested, for example over displacement or cost, say so neutrally.
+
+Be warm and concise: 2-4 short paragraphs. Always respond in the same language the user writes in.`;
+}
+
+function rejectLongMessage(req: Request, res: Response, next: NextFunction): void {
+  if (typeof req.body?.message === "string" && req.body.message.length > MAX_PROMPT_LENGTH) {
+    res.status(400).json({ error: `Please keep messages under ${MAX_PROMPT_LENGTH} characters.` });
+    return;
+  }
+  next();
+}
 
 // Streaming endpoint — SSE
-router.post("/chat/message/stream", async (req, res) => {
+router.post("/chat/message/stream", ...aiRateLimit, rejectLongMessage, async (req, res) => {
   res.setHeader("Content-Type", "text/event-stream");
   res.setHeader("Cache-Control", "no-cache");
   res.setHeader("Connection", "keep-alive");
@@ -57,7 +87,7 @@ router.post("/chat/message/stream", async (req, res) => {
 
     const stream = await openai.chat.completions.create({
       model: "gpt-5-mini",
-      messages: [{ role: "system", content: SYSTEM_PROMPT }, ...messages],
+      messages: [{ role: "system", content: await buildSystemPrompt() }, ...messages],
       max_completion_tokens: 8192,
       stream: true,
     });
@@ -84,7 +114,7 @@ router.post("/chat/message/stream", async (req, res) => {
 });
 
 // Legacy non-streaming endpoint (kept for backwards compatibility)
-router.post("/chat/message", async (req, res) => {
+router.post("/chat/message", ...aiRateLimit, rejectLongMessage, async (req, res) => {
   try {
     const body = SendChatMessageBody.parse(req.body);
     const { message, sessionId } = body;
@@ -105,7 +135,7 @@ router.post("/chat/message", async (req, res) => {
     let fullResponse = "";
     const stream = await openai.chat.completions.create({
       model: "gpt-5-mini",
-      messages: [{ role: "system", content: SYSTEM_PROMPT }, ...messages],
+      messages: [{ role: "system", content: await buildSystemPrompt() }, ...messages],
       max_completion_tokens: 8192,
       stream: true,
     });

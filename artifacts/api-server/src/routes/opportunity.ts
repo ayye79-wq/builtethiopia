@@ -2,6 +2,7 @@ import { Router } from "express";
 import OpenAI from "openai";
 import { db, projectsTable, categoriesTable, regionsTable } from "@workspace/db";
 import { sql, eq } from "drizzle-orm";
+import { aiRateLimit, MAX_PROMPT_LENGTH } from "../middlewares/rateLimit";
 
 const router = Router();
 
@@ -84,9 +85,9 @@ Rules:
 - Never fabricate statistics; use what is in the data or well-known Ethiopia facts
 - Respond ONLY with the JSON object — no preamble, no markdown code blocks`;
 
-router.post("/opportunity/analyze", async (req, res) => {
+router.post("/opportunity/analyze", ...aiRateLimit, async (req, res) => {
   try {
-    const { mode, query, budget, region } = req.body as {
+    const { mode, query, budget, region } = (req.body ?? {}) as {
       mode: "investor" | "diaspora" | "government";
       query: string;
       budget?: string;
@@ -95,6 +96,10 @@ router.post("/opportunity/analyze", async (req, res) => {
 
     if (!mode || !query) {
       res.status(400).json({ error: "mode and query are required" });
+      return;
+    }
+    if ([query, budget ?? "", region ?? ""].some((v) => typeof v !== "string" || v.length > MAX_PROMPT_LENGTH)) {
+      res.status(400).json({ error: `Please keep each field under ${MAX_PROMPT_LENGTH} characters.` });
       return;
     }
 

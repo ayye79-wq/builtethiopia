@@ -108,6 +108,7 @@ export default function ChatPage() {
             };
 
             if (parsed.error) {
+              fullContent = parsed.error;
               setMessages((prev) => {
                 const updated = [...prev];
                 const last = updated[updated.length - 1];
@@ -191,7 +192,7 @@ export default function ChatPage() {
   const hasMessages = messages.length > 0 || isThinking;
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", height: "calc(100vh - 56px)", maxWidth: 860, margin: "0 auto", padding: "16px" }}>
+    <div style={{ display: "flex", flexDirection: "column", height: "calc(100dvh - 112px)", minHeight: 480, maxWidth: 860, margin: "0 auto", padding: "16px" }}>
 
       {/* Header */}
       <div style={{ textAlign: "center", marginBottom: 16, flexShrink: 0 }}>
@@ -203,7 +204,7 @@ export default function ChatPage() {
           Your BuiltEthiopia AI guide — ask about projects, history, tourism, and investment.
         </p>
         <p style={{ color: "#888", fontSize: 13, margin: 0 }}>
-          Powered by BuiltEthiopia's database of 113 projects, heritage sites, tourism destinations, and investment opportunities.
+          Answers are AI-generated from the atlas records and can be wrong. Check anything important.
         </p>
       </div>
 
@@ -339,6 +340,8 @@ export default function ChatPage() {
         style={{ display: "flex", gap: 8, flexShrink: 0, position: "relative" }}
       >
         <input
+          maxLength={1000}
+          aria-label="Message Fantoli"
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder="Ask Fantoli about Ethiopia…"
