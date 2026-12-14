@@ -31,8 +31,6 @@ Individual project, organization, and document pages (e.g. `/projects/:id`, `/or
 
 ## Contact
 
-- General inquiries: info@builtethiopia.com
-- Editorial / corrections: editor@builtethiopia.com
-- Institutional partnerships: government@builtethiopia.com
+- All inquiries: hello@builtethiopia.com
 
 Last updated: 2026-12-14

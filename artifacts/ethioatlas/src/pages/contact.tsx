@@ -6,7 +6,7 @@ const CHANNELS = [
   {
     id: "advisory",
     label: "Intelligence & Advisory",
-    email: "info@builtethiopia.com",
+    email: "hello@builtethiopia.com",
     description:
       "For investors, developers, donors, consultants, and institutions seeking opportunity screening, briefing packs, research, site visits, or field support.",
     audience: [
@@ -21,7 +21,7 @@ const CHANNELS = [
   {
     id: "government",
     label: "Government Relations",
-    email: "government@builtethiopia.com",
+    email: "hello@builtethiopia.com",
     description:
       "For institutions seeking a selective research, evidence-sharing, or factual-clarification relationship with BuiltEthiopia.",
     audience: [
@@ -37,7 +37,7 @@ const CHANNELS = [
   {
     id: "editorial",
     label: "Editorial",
-    email: "editor@builtethiopia.com",
+    email: "hello@builtethiopia.com",
     description:
       "For corrections to published records, sourcing questions, editorial complaints, and requests for updates to project or organization information. Please include the project name and specific claim in your message.",
     audience: [
@@ -52,7 +52,7 @@ const CHANNELS = [
   {
     id: "media",
     label: "Media",
-    email: "media@builtethiopia.com",
+    email: "hello@builtethiopia.com",
     description:
       "For journalists, broadcasters, researchers, and documentary producers seeking background information, interview requests, platform data, or access to our media kit and press resources.",
     audience: [
@@ -68,7 +68,7 @@ const CHANNELS = [
   {
     id: "general",
     label: "General Information",
-    email: "info@builtethiopia.com",
+    email: "hello@builtethiopia.com",
     description:
       "For general questions about the platform, partnership enquiries not covered by the government relations channel, technical feedback, or any other matters not listed above.",
     audience: [

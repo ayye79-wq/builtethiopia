@@ -38,11 +38,11 @@ export default function PressKitPage() {
             </p>
             <div className="mt-6">
               <a
-                href="mailto:media@builtethiopia.com"
+                href="mailto:hello@builtethiopia.com"
                 className="inline-flex items-center gap-2 text-sm font-medium px-5 py-2.5 rounded-full bg-orange-500 text-white hover:bg-orange-400 transition-colors"
               >
                 <Mail className="h-4 w-4" />
-                media@builtethiopia.com
+                hello@builtethiopia.com
               </a>
             </div>
           </motion.div>
@@ -110,10 +110,10 @@ export default function PressKitPage() {
               </div>
               <div className="mt-5 pt-4 border-t border-border/40">
                 <a
-                  href="mailto:media@builtethiopia.com"
+                  href="mailto:hello@builtethiopia.com"
                   className="text-sm text-orange-600 hover:text-orange-700 transition-colors font-medium"
                 >
-                  Request interview or additional biography → media@builtethiopia.com
+                  Request interview or additional biography → hello@builtethiopia.com
                 </a>
               </div>
             </div>
@@ -169,7 +169,7 @@ export default function PressKitPage() {
             </div>
 
             <div className="mt-5 p-4 rounded-xl bg-amber-50 border border-amber-100 text-sm text-amber-800 max-w-3xl">
-              <strong>Usage guidelines:</strong> Use the BuiltEthiopia wordmark in orange on dark backgrounds or on white. Do not alter the typography or colours. For print-ready assets, contact media@builtethiopia.com.
+              <strong>Usage guidelines:</strong> Use the BuiltEthiopia wordmark in orange on dark backgrounds or on white. Do not alter the typography or colours. For print-ready assets, contact hello@builtethiopia.com.
             </div>
           </div>
         </motion.section>
@@ -184,7 +184,7 @@ export default function PressKitPage() {
             <h3 className="text-xl md:text-2xl font-serif font-bold text-foreground mb-2">Platform Screenshots</h3>
             <p className="text-sm text-muted-foreground mb-5 max-w-2xl">
               High-resolution screenshots available on request. Contact{" "}
-              <a href="mailto:media@builtethiopia.com" className="text-orange-600 hover:underline">media@builtethiopia.com</a>.
+              <a href="mailto:hello@builtethiopia.com" className="text-orange-600 hover:underline">hello@builtethiopia.com</a>.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
               {SCREENSHOTS.map((s) => (
@@ -245,11 +245,11 @@ export default function PressKitPage() {
             </div>
             <div className="flex flex-col gap-2 shrink-0">
               <a
-                href="mailto:media@builtethiopia.com"
+                href="mailto:hello@builtethiopia.com"
                 className="inline-flex items-center gap-2 text-sm font-medium px-5 py-2.5 rounded-full bg-orange-500 text-white hover:bg-orange-400 transition-colors"
               >
                 <Mail className="h-4 w-4" />
-                media@builtethiopia.com
+                hello@builtethiopia.com
               </a>
               <Link
                 href="/media-kit"

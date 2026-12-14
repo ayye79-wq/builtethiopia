@@ -318,9 +318,9 @@ function BrandAssetsSection() {
 
       <div className="border border-primary/20 bg-primary/5 rounded-xl p-5">
         <p className="text-sm font-semibold text-primary mb-1">Media Usage Request</p>
-        <p className="text-sm text-muted-foreground">For official logo files, high-resolution assets, or custom branding usage approvals, contact the media team.</p>
-        <a href="mailto:media@builtethiopia.com" className="inline-flex items-center gap-1.5 text-sm text-primary hover:text-primary/80 font-medium mt-3 transition-colors">
-          <Mail className="h-4 w-4" /> media@builtethiopia.com
+        <p className="text-sm text-muted-foreground">For official logo files, high-resolution assets, or custom branding usage approvals, write to:</p>
+        <a href="mailto:hello@builtethiopia.com" className="inline-flex items-center gap-1.5 text-sm text-primary hover:text-primary/80 font-medium mt-3 transition-colors">
+          <Mail className="h-4 w-4" /> hello@builtethiopia.com
         </a>
       </div>
     </div>
@@ -369,7 +369,7 @@ function PressResourcesSection() {
         <p className="text-xs uppercase tracking-widest text-primary mb-3">Accreditation</p>
         <h3 className="text-2xl font-bold mb-2">Press Accreditation</h3>
         <p className="text-slate-400 mb-6 max-w-xl">Journalists and researchers can apply for accredited media access to BuiltEthiopia's full data archive, embargo releases, and briefing sessions.</p>
-        <a href="mailto:media@builtethiopia.com"
+        <a href="mailto:hello@builtethiopia.com"
           className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary text-white text-sm font-medium hover:bg-primary/90 transition-colors">
           <Mail className="h-4 w-4" /> Apply for Accreditation
         </a>
@@ -381,10 +381,10 @@ function PressResourcesSection() {
 /* ── Media contacts (static) ─────────────────────────────────── */
 function ContactsBar() {
   const CONTACTS = [
-    { role: "Government Relations", email: "government@builtethiopia.com", icon: Shield },
-    { role: "Editorial",            email: "editor@builtethiopia.com",     icon: FileText },
-    { role: "Media",                email: "media@builtethiopia.com",      icon: Newspaper },
-    { role: "General",              email: "info@builtethiopia.com",       icon: Mail },
+    { role: "Government Relations", email: "hello@builtethiopia.com", icon: Shield },
+    { role: "Editorial",            email: "hello@builtethiopia.com",     icon: FileText },
+    { role: "Media",                email: "hello@builtethiopia.com",      icon: Newspaper },
+    { role: "General",              email: "hello@builtethiopia.com",       icon: Mail },
   ];
   return (
     <div className="border-t border-border bg-muted/30 mt-16">
@@ -394,7 +394,7 @@ function ContactsBar() {
         </h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {CONTACTS.map(c => (
-            <div key={c.email} className="bg-card border border-border rounded-xl p-4 flex flex-col gap-2">
+            <div key={c.role} className="bg-card border border-border rounded-xl p-4 flex flex-col gap-2">
               <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center">
                 <c.icon className="h-4 w-4 text-primary" />
               </div>

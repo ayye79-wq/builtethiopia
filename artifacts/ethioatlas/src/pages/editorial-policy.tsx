@@ -49,9 +49,9 @@ const SECTIONS: PolicySection[] = [
     icon: Scale,
     title: "Accuracy & Corrections",
     body: [
-      "BuiltEthiopia is committed to correcting errors promptly and transparently. When an error in a published record is identified — whether by our editorial team, a government partner, or a member of the public — we will review the claim, correct the record if warranted, and note the correction date.",
+      "BuiltEthiopia is committed to correcting errors promptly and transparently. When an error in a published record is identified — whether by BuiltEthiopia, an institution, or a member of the public — we will review the claim, correct the record if warranted, and note the correction date.",
       "We do not silently alter published records. Substantive corrections are flagged so that readers and researchers relying on our data can identify what changed and when.",
-      "To report an inaccuracy, contact our editorial team at info@builtethiopia.com with the project name, the specific claim in question, and any supporting evidence.",
+      "To report an inaccuracy, email hello@builtethiopia.com with the project name, the specific claim in question, and any supporting evidence.",
     ],
   },
   {
@@ -61,7 +61,7 @@ const SECTIONS: PolicySection[] = [
     title: "Editorial Independence",
     body: [
       "BuiltEthiopia's editorial decisions are made independently of government, commercial, or political influence. Government partnerships, institutional relationships, and data-sharing arrangements do not grant any party editorial control over how their projects or activities are described.",
-      "Organizations that submit data through our portal understand that information is published at the editorial team's discretion. Submission does not guarantee publication. We may edit for accuracy, clarity, and completeness. We will always maintain the integrity of the factual record.",
+      "Organizations that submit data through our portal understand that information is published at BuiltEthiopia's discretion. Submission does not guarantee publication. We may edit for accuracy, clarity, and completeness. We will always maintain the integrity of the factual record.",
     ],
   },
   {
@@ -88,7 +88,7 @@ const SECTIONS: PolicySection[] = [
 
 const REVIEW_STAGES = [
   { status: "Submitted",           desc: "Update received from public portal. No information is live yet." },
-  { status: "Under Review",        desc: "Editorial team is verifying sources, cross-checking project data." },
+  { status: "Under Review",        desc: "Sources are being verified and project data cross-checked." },
   { status: "Needs Clarification", desc: "Submitter contacted for additional sourcing or detail." },
   { status: "Approved",            desc: "Information verified and cleared for publication." },
   { status: "Published",           desc: "Record live on BuiltEthiopia. Submitter notified." },
@@ -208,16 +208,16 @@ export default function EditorialPolicyPage() {
               <h3 className="text-lg font-serif font-bold mb-2">Editorial Contact</h3>
               <p className="text-slate-300 text-sm leading-relaxed max-w-md">
                 For corrections, complaints, data partnerships, or editorial enquiries,
-                contact the BuiltEthiopia editorial team.
+                contact BuiltEthiopia.
               </p>
             </div>
             <div className="flex flex-col gap-2 shrink-0">
               <a
-                href="mailto:info@builtethiopia.com"
+                href="mailto:hello@builtethiopia.com"
                 className="inline-flex items-center gap-2 text-sm font-medium px-5 py-2.5 rounded-full bg-orange-500 text-white hover:bg-orange-400 transition-colors"
               >
                 <Mail className="h-4 w-4" />
-                info@builtethiopia.com
+                hello@builtethiopia.com
               </a>
               <Link
                 href="/submit"

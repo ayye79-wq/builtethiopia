@@ -117,10 +117,10 @@ const TEAM = [
 ];
 
 const CONTACT = [
-  { label: "Government Relations", value: "government@builtethiopia.com", sub: "Institutional partnerships & submissions" },
-  { label: "Editorial",            value: "editor@builtethiopia.com",      sub: "Editorial queries & corrections" },
-  { label: "Media",                value: "media@builtethiopia.com",        sub: "Press requests & media resources" },
-  { label: "General Information",  value: "info@builtethiopia.com",         sub: "General inquiries" },
+  { label: "Government Relations", value: "hello@builtethiopia.com", sub: "Institutional partnerships & submissions" },
+  { label: "Editorial",            value: "hello@builtethiopia.com",      sub: "Editorial queries & corrections" },
+  { label: "Media",                value: "hello@builtethiopia.com",        sub: "Press requests & media resources" },
+  { label: "General Information",  value: "hello@builtethiopia.com",         sub: "General inquiries" },
 ];
 
 const PARTNERS = [

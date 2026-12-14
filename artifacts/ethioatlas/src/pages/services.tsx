@@ -80,7 +80,7 @@ export default function ServicesPage() {
               relevant enquiries.
             </p>
             <div className="flex flex-wrap gap-3">
-              <a href="mailto:info@builtethiopia.com?subject=Advisory%20or%20Site%20Visit%20Enquiry">
+              <a href="mailto:hello@builtethiopia.com?subject=Advisory%20or%20Site%20Visit%20Enquiry">
                 <Button size="lg" className="rounded-full">
                   Discuss an assignment <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>

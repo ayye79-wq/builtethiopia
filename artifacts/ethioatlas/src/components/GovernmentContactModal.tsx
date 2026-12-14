@@ -56,7 +56,7 @@ function buildMailtoFallback(f: FormState) {
     f.message,
   ].filter(Boolean).join("\n");
 
-  return `mailto:government@builtethiopia.com?subject=${encodeURIComponent(`Institutional Cooperation Inquiry — ${f.organizationName || "BuiltEthiopia"}`)}&body=${encodeURIComponent(body)}`;
+  return `mailto:hello@builtethiopia.com?subject=${encodeURIComponent(`Institutional Cooperation Inquiry — ${f.organizationName || "BuiltEthiopia"}`)}&body=${encodeURIComponent(body)}`;
 }
 
 interface Props {
@@ -130,9 +130,9 @@ export function GovernmentContactModal({ open, onClose }: Props) {
         <div className="sticky top-0 bg-slate-950 text-white px-6 py-5 rounded-t-2xl z-10">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="text-xs font-semibold tracking-widest text-orange-400 uppercase mb-1">Official Contact</p>
-              <h2 className="text-xl font-serif font-bold">Government Relations</h2>
-              <p className="text-slate-400 text-sm mt-1">BuiltEthiopia — Institutional Cooperation</p>
+              <p className="text-xs font-semibold tracking-widest text-orange-400 uppercase mb-1">For Public Institutions</p>
+              <h2 className="text-xl font-serif font-bold">Message BuiltEthiopia</h2>
+              <p className="text-slate-400 text-sm mt-1">Corrections, source material and photo permissions</p>
             </div>
             <button
               type="button"
@@ -152,8 +152,8 @@ export function GovernmentContactModal({ open, onClose }: Props) {
             </div>
             <h3 className="text-xl font-serif font-bold text-foreground mb-3">Message Received</h3>
             <p className="text-muted-foreground text-sm leading-relaxed max-w-md mx-auto mb-8">
-              Thank you. Your message has been received. A member of the BuiltEthiopia
-              Government Relations team will respond as soon as possible.
+              Thank you. Your message has been received, and BuiltEthiopia will reply as soon
+              as possible.
             </p>
             <button
               type="button"
@@ -307,7 +307,7 @@ export function GovernmentContactModal({ open, onClose }: Props) {
             {/* Footer */}
             <div className="flex items-center justify-between pt-2 border-t border-border">
               <p className="text-xs text-muted-foreground">
-                Sent to <span className="font-medium">government@builtethiopia.com</span>
+                Sent to <span className="font-medium">hello@builtethiopia.com</span>
               </p>
               <button
                 type="submit"

@@ -46,7 +46,7 @@ const SECTIONS = [
     ],
     steps: [
       { label: "Acknowledgement", time: "Within 5 business days", desc: "We confirm receipt of your correction request." },
-      { label: "Review", time: "Within 10 business days", desc: "Our editorial team reviews the evidence provided." },
+      { label: "Review", time: "Within 10 business days", desc: "The evidence provided is reviewed." },
       { label: "Decision", time: "Within 20 business days", desc: "We publish a correction, explain why no correction is warranted, or request further information." },
       { label: "Complex Cases", time: "30+ business days", desc: "For disputes involving competing official sources, we may consult additional expertise before deciding." },
     ],
@@ -57,7 +57,7 @@ const SECTIONS = [
     icon: Mail,
     title: "How to Submit a Correction",
     body: [
-      "To request a correction, email our editorial team at editor@builtethiopia.com. Please include the following in your message:",
+      "To request a correction, email hello@builtethiopia.com. Please include the following in your message:",
     ],
     checklist: [
       "The name of the project or organization where the error appears",
@@ -196,15 +196,15 @@ export default function CorrectionsPage() {
             <div>
               <h3 className="text-lg font-serif font-bold mb-2">Submit a Correction</h3>
               <p className="text-slate-300 text-sm leading-relaxed max-w-md">
-                Found an error in a published record? Contact our editorial team with the details and supporting evidence.
+                Found an error in a published record? Send the details and supporting evidence.
               </p>
             </div>
             <a
-              href="mailto:editor@builtethiopia.com"
+              href="mailto:hello@builtethiopia.com"
               className="inline-flex items-center gap-2 text-sm font-medium px-5 py-2.5 rounded-full bg-orange-500 text-white hover:bg-orange-400 transition-colors whitespace-nowrap shrink-0"
             >
               <Mail className="h-4 w-4" />
-              editor@builtethiopia.com
+              hello@builtethiopia.com
             </a>
           </div>
         </section>

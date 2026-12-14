@@ -311,7 +311,7 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pl-4">
             {[
               { label: "Government Partnership", href: "/government", icon: Globe, desc: "Formal cooperation with ministries, agencies & public institutions", internal: true },
-              { label: "Editorial Submissions", href: "mailto:editor@builtethiopia.com", icon: Mail, desc: "Submit project information, updates, or corrections", internal: false },
+              { label: "Editorial Submissions", href: "mailto:hello@builtethiopia.com", icon: Mail, desc: "Submit project information, updates, or corrections", internal: false },
             ].map((c) => (
               c.internal
                 ? <Link key={c.label} href={c.href as string} className="group bg-card border border-border/60 hover:border-orange-200 hover:bg-orange-50/30 rounded-xl p-5 transition-all duration-200 block">
@@ -371,11 +371,11 @@ export default function AboutPage() {
             BuiltEthiopia — Ethiopia's Digital Atlas of Development, Heritage &amp; Opportunity
           </p>
           <a
-            href="mailto:info@builtethiopia.com"
+            href="mailto:hello@builtethiopia.com"
             className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors"
           >
             <Mail className="h-3.5 w-3.5" />
-            info@builtethiopia.com
+            hello@builtethiopia.com
           </a>
         </div>
       </div>

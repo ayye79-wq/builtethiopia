@@ -740,13 +740,13 @@ export default function AnnualReportPage() {
             <h3 className="text-2xl font-serif font-bold text-foreground mb-5">Get in Touch</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
               {[
-                { label: "Government Relations", email: "government@builtethiopia.com", desc: "Institutional partnerships, data sharing, and official cooperation", color: "border-l-orange-500" },
-                { label: "Editorial",            email: "editor@builtethiopia.com",      desc: "Corrections, sourcing questions, and editorial enquiries", color: "border-l-blue-500" },
-                { label: "Media",                email: "media@builtethiopia.com",        desc: "Press resources, interviews, and broadcast enquiries", color: "border-l-slate-500" },
-                { label: "General",              email: "info@builtethiopia.com",         desc: "General questions and platform feedback", color: "border-l-emerald-500" },
+                { label: "Government Relations", email: "hello@builtethiopia.com", desc: "Institutional partnerships, data sharing, and official cooperation", color: "border-l-orange-500" },
+                { label: "Editorial",            email: "hello@builtethiopia.com",      desc: "Corrections, sourcing questions, and editorial enquiries", color: "border-l-blue-500" },
+                { label: "Media",                email: "hello@builtethiopia.com",        desc: "Press resources, interviews, and broadcast enquiries", color: "border-l-slate-500" },
+                { label: "General",              email: "hello@builtethiopia.com",         desc: "General questions and platform feedback", color: "border-l-emerald-500" },
               ].map(({ label, email, desc, color }) => (
                 <a
-                  key={email}
+                  key={label}
                   href={`mailto:${email}`}
                   className={`group bg-card border border-border/60 border-l-4 ${color} rounded-xl p-5 hover:border-border transition-all`}
                 >

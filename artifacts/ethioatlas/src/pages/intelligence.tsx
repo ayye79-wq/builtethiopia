@@ -99,7 +99,7 @@ export default function IntelligencePage() {
                   Screen opportunities <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
               </Link>
-              <a href="mailto:info@builtethiopia.com?subject=Professional%20Intelligence%20Enquiry">
+              <a href="mailto:hello@builtethiopia.com?subject=Professional%20Intelligence%20Enquiry">
                 <Button
                   size="lg"
                   variant="outline"

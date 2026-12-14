@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Mail, FileText, Shield, Building2, ChevronRight, Clock, Upload, BarChart2, UserCircle, Bell } from "lucide-react";
+import { useGetPlatformStats, useGetStatsByRegion } from "@workspace/api-client-react";
 import { GovernmentContactModal } from "@/components/GovernmentContactModal";
 
 const INSTITUTION_TYPES = [
@@ -54,40 +55,17 @@ const EDITORIAL_PRINCIPLES = [
   {
     icon: FileText,
     title: "Source Identification",
-    body: "All institutional sources are credited and verified. Verification status is displayed on each project record.",
+    body: "Project records link to their sources and show their verification status. Records are marked unverified until they have been independently checked.",
   },
   {
     icon: Building2,
-    title: "Official Review",
+    title: "Independent Review",
     body: "Information shared by institutions is treated as source material for independent review. Institutions cannot create, manage, or publish platform records.",
   },
   {
     icon: Mail,
     title: "Correction Process",
-    body: "Institutions may submit correction requests through a formal channel. All accepted corrections are documented publicly.",
-  },
-];
-
-const CONTACTS = [
-  {
-    label: "Government Relations",
-    email: "government@builtethiopia.com",
-    description: "For selective research relationships, evidence sharing, and cooperation enquiries.",
-  },
-  {
-    label: "Editorial",
-    email: "editor@builtethiopia.com",
-    description: "For editorial queries, fact-checking requests, and correction submissions.",
-  },
-  {
-    label: "Media",
-    email: "media@builtethiopia.com",
-    description: "For press requests, media resources, and photography licensing.",
-  },
-  {
-    label: "General",
-    email: "info@builtethiopia.com",
-    description: "All other enquiries and public information requests.",
+    body: "Email the project name, what needs correcting and a supporting source. Each request is checked against the evidence before a record changes.",
   },
 ];
 
@@ -102,6 +80,15 @@ const FUTURE_FEATURES = [
 
 export default function GovernmentPage() {
   const [modalOpen, setModalOpen] = useState(false);
+  const { data: stats } = useGetPlatformStats();
+  const { data: byRegion } = useGetStatsByRegion();
+
+  const facts = [
+    "Independent atlas · work in progress",
+    stats && `${stats.totalProjects} projects and sites`,
+    stats && `${stats.totalCategories} categories`,
+    Array.isArray(byRegion) && `${byRegion.filter((r) => r.projectCount > 0).length} regions so far`,
+  ].filter((f): f is string => !!f);
 
   return (
     <div className="min-h-screen bg-background">
@@ -112,17 +99,17 @@ export default function GovernmentPage() {
         <div className="container max-w-5xl mx-auto px-6 py-16 md:py-20">
           <div className="flex items-center gap-2 text-slate-400 text-xs font-medium uppercase tracking-widest mb-6">
             <span className="w-5 h-px bg-slate-500" />
-            Official Cooperation
+            For Public Institutions
           </div>
           <h1 className="text-3xl md:text-4xl lg:text-5xl font-serif font-bold text-white leading-tight mb-5 max-w-3xl">
-            Government &amp; Institutional<br className="hidden md:block" /> Partnership
+            Help keep the<br className="hidden md:block" /> record accurate
           </h1>
           <p className="text-slate-300 text-base md:text-lg leading-relaxed max-w-2xl mb-8">
-            BuiltEthiopia is Ethiopia's central platform for documenting infrastructure
-            and development. We invite federal ministries, regional governments, public
-            enterprises, and authorized institutions to collaborate by sharing official,
-            publicly available information to improve the accuracy and completeness of
-            the national development record.
+            BuiltEthiopia is an independent online atlas of Ethiopia's development projects
+            and heritage sites. It is not affiliated with any government body. Ministries,
+            regional governments, public enterprises and other institutions are welcome to
+            correct a record, share public source material, or advise on permission to use
+            official photographs.
           </p>
           <div className="flex flex-col items-start gap-5">
             <button
@@ -131,18 +118,18 @@ export default function GovernmentPage() {
               className="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-medium px-6 py-3 rounded-lg transition-colors text-sm"
             >
               <Mail className="h-4 w-4" />
-              Contact Government Relations
+              Send a message
             </button>
             <div className="flex flex-col gap-1.5">
               <a
-                href="mailto:government@builtethiopia.com"
+                href="mailto:hello@builtethiopia.com"
                 className="inline-flex items-center gap-2 text-slate-300 hover:text-white transition-colors text-sm group"
               >
                 <Mail className="h-4 w-4 text-orange-400 group-hover:text-orange-300 transition-colors shrink-0" />
-                government@builtethiopia.com
+                hello@builtethiopia.com
               </a>
               <p className="text-slate-500 text-xs pl-6">
-                Government inquiries are reviewed by our Government Relations team.
+                Messages go to the founder, Kalid Kayo.
               </p>
             </div>
           </div>
@@ -152,13 +139,9 @@ export default function GovernmentPage() {
       {/* ── Divider strip ─────────────────────────────────────────────── */}
       <div className="border-b border-border bg-muted/30">
         <div className="container max-w-5xl mx-auto px-6 py-4 flex flex-wrap gap-x-8 gap-y-2 text-xs text-muted-foreground">
-          <span>Independent platform · work in progress</span>
-          <span>·</span>
-          <span>10 development categories</span>
-          <span>·</span>
-          <span>13 regions covered</span>
-          <span>·</span>
-          <span>Independent editorial review</span>
+          {facts.map((fact) => (
+            <span key={fact}>{fact}</span>
+          ))}
         </div>
       </div>
 
@@ -168,15 +151,14 @@ export default function GovernmentPage() {
         <section>
           <div className="flex items-center gap-3 mb-2">
             <span className="w-1 h-5 bg-orange-500 rounded-full shrink-0" />
-            <h2 className="text-xs font-semibold text-muted-foreground uppercase tracking-widest">Eligible Institutions</h2>
+            <h2 className="text-xs font-semibold text-muted-foreground uppercase tracking-widest">Institutions</h2>
           </div>
           <h3 className="text-xl md:text-2xl font-serif font-bold text-foreground mb-6 pl-4">
-            Who we cooperate with
+            Who can contribute
           </h3>
           <p className="text-muted-foreground text-sm md:text-base leading-relaxed mb-8 pl-4 max-w-2xl">
-            BuiltEthiopia cooperates with any government body or authorized organization
-            that produces publicly shareable information about Ethiopia's development.
-            Cooperation is open to the following institutional categories:
+            Any organization that holds public information about Ethiopia's development can
+            share it or ask for a correction, including:
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pl-4">
             {INSTITUTION_TYPES.map((inst) => (
@@ -254,37 +236,26 @@ export default function GovernmentPage() {
             <h2 className="text-xs font-semibold text-muted-foreground uppercase tracking-widest">Contact</h2>
           </div>
           <h3 className="text-xl md:text-2xl font-serif font-bold text-foreground mb-3 pl-4">
-            Dedicated communication channels
+            One address for everything
           </h3>
           <p className="text-muted-foreground text-sm md:text-base leading-relaxed mb-8 pl-4 max-w-2xl">
-            BuiltEthiopia maintains separate channels for different categories of institutional
-            communication. All channels are monitored by the editorial team.
+            For corrections, source material, photo permissions, press questions and anything
+            else, write to{" "}
+            <a href="mailto:hello@builtethiopia.com" className="text-orange-600 font-medium hover:underline">
+              hello@builtethiopia.com
+            </a>
+            .
           </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pl-4">
-            {CONTACTS.map((c) => (
-              <div
-                key={c.email}
-                className="bg-card border border-border/60 rounded-xl p-5"
-              >
-                <div className="flex items-start justify-between mb-3">
-                  <span className="text-xs font-semibold text-orange-600 uppercase tracking-wider">{c.label}</span>
-                  <Mail className="h-4 w-4 text-muted-foreground/50 shrink-0" />
-                </div>
-                <div className="text-sm font-medium text-foreground mb-2">{c.email}</div>
-                <p className="text-xs text-muted-foreground leading-relaxed">{c.description}</p>
-              </div>
-            ))}
-          </div>
 
           {/* CTA to open the form */}
-          <div className="mt-8 pl-4">
+          <div className="pl-4">
             <button
               type="button"
               onClick={() => setModalOpen(true)}
               className="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-medium px-6 py-3 rounded-lg transition-colors text-sm"
             >
               <Mail className="h-4 w-4" />
-              Send a Message to Government Relations
+              Send a message
             </button>
           </div>
         </section>
@@ -300,8 +271,8 @@ export default function GovernmentPage() {
               Research &amp; Evidence Partnerships
             </h3>
             <p className="text-sm text-muted-foreground leading-relaxed mb-8 max-w-2xl">
-              BuiltEthiopia is developing selective research relationships rather than an open
-              institutional portal. Organizations may share evidence or clarify facts, while
+              These features are planned and not available yet. BuiltEthiopia aims to build selective
+              research relationships rather than an open institutional portal. Organizations may share evidence or clarify facts, while
               BuiltEthiopia retains full control over verification, editing, and publication.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
@@ -332,7 +303,7 @@ export default function GovernmentPage() {
           </p>
           <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
             <Mail className="h-3.5 w-3.5" />
-            government@builtethiopia.com
+            hello@builtethiopia.com
           </span>
         </div>
       </div>

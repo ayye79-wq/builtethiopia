@@ -407,7 +407,7 @@ export default function ProjectDetail() {
                     </p>
                   </div>
                   <a
-                    href={`mailto:info@builtethiopia.com?subject=${encodeURIComponent(`Briefing request: ${project.name}`)}`}
+                    href={`mailto:hello@builtethiopia.com?subject=${encodeURIComponent(`Briefing request: ${project.name}`)}`}
                     className="inline-flex items-center gap-1.5 text-xs px-4 py-2 rounded-full bg-primary text-white hover:bg-primary/90 transition-colors font-medium shrink-0"
                   >
                     Request briefing

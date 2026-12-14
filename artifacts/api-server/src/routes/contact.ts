@@ -160,7 +160,7 @@ router.post("/contact/government", formRateLimit, async (req, res) => {
       },
       body: JSON.stringify({
         from: process.env.RESEND_FROM_EMAIL ?? "BuiltEthiopia <onboarding@resend.dev>",
-        to: [process.env.RESEND_TO_EMAIL ?? "government@builtethiopia.com"],
+        to: [process.env.RESEND_TO_EMAIL ?? "hello@builtethiopia.com"],
         reply_to: email,
         subject: `[${purpose}] ${organizationName} — ${contactPerson}`,
         html: htmlBody,

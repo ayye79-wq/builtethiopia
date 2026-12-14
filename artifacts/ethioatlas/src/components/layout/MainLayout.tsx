@@ -18,7 +18,7 @@ const PAGE_TITLES: Record<string, string> = {
   "/media": "Media Centre — BuiltEthiopia",
   "/submit": "Share Information — BuiltEthiopia",
   "/contact": "Contact — BuiltEthiopia",
-  "/government": "Government Partnership — BuiltEthiopia",
+  "/government": "For Public Institutions — BuiltEthiopia",
   "/annual-report": "Annual Development Report — BuiltEthiopia",
   "/media-kit": "Media Kit — BuiltEthiopia",
   "/press-kit": "Press Kit — BuiltEthiopia",
@@ -232,10 +232,10 @@ export default function MainLayout({ children }: { children: ReactNode }) {
                 preserving. Not affiliated with any government body.
               </p>
               <a
-                href="mailto:info@builtethiopia.com"
+                href="mailto:hello@builtethiopia.com"
                 className="text-sm text-orange-400 hover:text-orange-300 transition-colors font-medium"
               >
-                info@builtethiopia.com
+                hello@builtethiopia.com
               </a>
             </div>
             {[

@@ -796,7 +796,7 @@ export function InstitutionalProfileDocument({ baseUrl }: { baseUrl: string }) {
           <ScreenshotCell
             src={screenshots.map}
             title="Interactive Development Map"
-            caption="Color-coded map of all projects across Ethiopia's 13 regions — filter by category, status, or region."
+            caption="Color-coded map of all projects across Ethiopia — filter by category, status, or region."
           />
           <ScreenshotCell
             src={screenshots.detail}
@@ -910,8 +910,8 @@ export function InstitutionalProfileDocument({ baseUrl }: { baseUrl: string }) {
         </View>
 
         <Text style={[s.body, { marginTop: 16, fontFamily: "Helvetica-Oblique", color: SLATE2 }]}>
-          To initiate a partnership or submit information, contact the Government Relations team at
-          government@builtethiopia.com or visit builtethiopia.com/government.
+          To submit information or ask for a correction, write to
+          hello@builtethiopia.com or visit builtethiopia.com/government.
         </Text>
 
         <PageFooter />
@@ -982,22 +982,22 @@ export function InstitutionalProfileDocument({ baseUrl }: { baseUrl: string }) {
           </View>
           <View style={s.contactItem}>
             <Text style={s.contactLabel}>GOVERNMENT RELATIONS</Text>
-            <Text style={s.contactValue}>government@builtethiopia.com</Text>
+            <Text style={s.contactValue}>hello@builtethiopia.com</Text>
             <Text style={s.contactSub}>Institutional partnerships &amp; submissions</Text>
           </View>
           <View style={s.contactItem}>
             <Text style={s.contactLabel}>EDITORIAL</Text>
-            <Text style={s.contactValue}>editor@builtethiopia.com</Text>
+            <Text style={s.contactValue}>hello@builtethiopia.com</Text>
             <Text style={s.contactSub}>Editorial queries &amp; corrections</Text>
           </View>
           <View style={s.contactItem}>
             <Text style={s.contactLabel}>MEDIA</Text>
-            <Text style={s.contactValue}>media@builtethiopia.com</Text>
+            <Text style={s.contactValue}>hello@builtethiopia.com</Text>
             <Text style={s.contactSub}>Press requests &amp; media resources</Text>
           </View>
           <View style={s.contactItem}>
             <Text style={s.contactLabel}>GENERAL INFORMATION</Text>
-            <Text style={s.contactValue}>info@builtethiopia.com</Text>
+            <Text style={s.contactValue}>hello@builtethiopia.com</Text>
             <Text style={s.contactSub}>General inquiries</Text>
           </View>
           <View style={s.contactItem}>

@@ -189,9 +189,9 @@ export default function SubmitPage() {
         </div>
         <div className="container max-w-3xl mx-auto px-6 py-12">
           <div className="bg-card border border-border/60 rounded-2xl p-8 space-y-4 text-sm text-muted-foreground leading-relaxed">
-            <p><span className="font-semibold text-foreground">What happens next:</span> Our researchers evaluate the source, seek independent confirmation where needed, and decide whether the information supports a new record, an update, or a correction.</p>
+            <p><span className="font-semibold text-foreground">What happens next:</span> BuiltEthiopia evaluates the source, seeks independent confirmation where needed, and decides whether the information supports a new record, an update, or a correction.</p>
             <p>BuiltEthiopia retains full editorial control. Source acknowledgement may be provided to <span className="font-medium text-foreground">{form.orgName}</span>, but contributors do not manage or publish platform records.</p>
-            <p>For questions, contact <a href="mailto:editor@builtethiopia.com" className="text-orange-600 hover:underline">editor@builtethiopia.com</a>.</p>
+            <p>For questions, contact <a href="mailto:hello@builtethiopia.com" className="text-orange-600 hover:underline">hello@builtethiopia.com</a>.</p>
           </div>
         </div>
       </div>
@@ -213,7 +213,7 @@ export default function SubmitPage() {
           </h1>
           <p className="text-slate-300 text-sm md:text-base leading-relaxed max-w-2xl">
             Privately share a source, project lead, document, field observation, or factual
-            correction with BuiltEthiopia's research team. This is not an institutional
+            correction with BuiltEthiopia. This is not an institutional
             publishing portal, and no contributor receives control over platform records.
           </p>
         </div>
@@ -366,7 +366,7 @@ export default function SubmitPage() {
               </Field>
               <div className="bg-slate-50 border border-border/40 rounded-lg p-4 text-xs text-muted-foreground leading-relaxed">
                 <p>To send large files directly, email them to{" "}
-                  <a href="mailto:editor@builtethiopia.com" className="text-orange-600 font-medium hover:underline">editor@builtethiopia.com</a>{" "}
+                  <a href="mailto:hello@builtethiopia.com" className="text-orange-600 font-medium hover:underline">hello@builtethiopia.com</a>{" "}
                   with your project name in the subject line. Include the submission reference you receive after submitting this form.
                 </p>
               </div>
