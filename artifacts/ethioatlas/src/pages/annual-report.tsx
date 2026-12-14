@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { Link, useParams } from "wouter";
 import { motion } from "framer-motion";
+import { projectImageUrl } from "@/components/ProjectImage";
 import {
   useGetPlatformStats,
   useGetStatsByRegion,
@@ -448,10 +449,10 @@ export default function AnnualReportPage() {
                   {featured.slice(0, 2).map(project => (
                     <Link key={project.id} href={`/projects/${project.id}`}>
                       <div className="group relative overflow-hidden rounded-2xl border border-border/60 hover:border-orange-300 transition-all duration-200 bg-card h-full">
-                        {project.imageUrl && (
+                        {projectImageUrl(project) && (
                           <div className="h-48 overflow-hidden">
                             <img
-                              src={project.imageUrl}
+                              src={projectImageUrl(project)!}
                               alt={project.name}
                               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                             />

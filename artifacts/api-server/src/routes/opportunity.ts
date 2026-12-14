@@ -2,6 +2,7 @@ import { Router } from "express";
 import OpenAI from "openai";
 import { db, projectsTable, categoriesTable, regionsTable } from "@workspace/db";
 import { sql, eq } from "drizzle-orm";
+import { withRecord } from "../data/project-records";
 import { aiRateLimit, MAX_PROMPT_LENGTH } from "../middlewares/rateLimit";
 
 const router = Router();
@@ -117,6 +118,8 @@ router.post("/opportunity/analyze", ...aiRateLimit, async (req, res) => {
 
       db
         .select({
+          slug: projectsTable.slug,
+          updatedAt: projectsTable.updatedAt,
           name: projectsTable.name,
           region: regionsTable.name,
           category: categoriesTable.name,
@@ -127,7 +130,7 @@ router.post("/opportunity/analyze", ...aiRateLimit, async (req, res) => {
         .leftJoin(categoriesTable, eq(projectsTable.categoryId, categoriesTable.id)),
     ]);
 
-    const contextSummary = buildContextSummary(regionStats, allProjects);
+    const contextSummary = buildContextSummary(regionStats, allProjects.map(withRecord));
 
     let userMessage = `MODE: ${mode.toUpperCase()}\n`;
     if (budget) userMessage += `Budget available: ${budget}\n`;

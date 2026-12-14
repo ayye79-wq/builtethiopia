@@ -1,20 +1,22 @@
 import { Router } from "express";
 import { db, projectsTable, categoriesTable, regionsTable } from "@workspace/db";
 import { eq, sql } from "drizzle-orm";
+import { withRecord } from "../data/project-records";
 
 const router = Router();
 
 router.get("/stats/summary", async (req, res) => {
   try {
-    const [totals] = await db
+    const rows = await db
       .select({
-        totalProjects: sql<number>`count(*)::int`,
-        completedProjects: sql<number>`sum(case when ${projectsTable.status} = 'completed' then 1 else 0 end)::int`,
-        ongoingProjects: sql<number>`sum(case when ${projectsTable.status} = 'ongoing' then 1 else 0 end)::int`,
-        plannedProjects: sql<number>`sum(case when ${projectsTable.status} = 'planned' then 1 else 0 end)::int`,
-        featuredCount: sql<number>`sum(case when ${projectsTable.featured} = true then 1 else 0 end)::int`,
+        slug: projectsTable.slug,
+        status: projectsTable.status,
+        featured: projectsTable.featured,
+        updatedAt: projectsTable.updatedAt,
       })
       .from(projectsTable);
+    const projects = rows.map(withRecord);
+    const countStatus = (status: string) => projects.filter((p) => p.status === status).length;
 
     const [{ totalRegions }] = await db
       .select({ totalRegions: sql<number>`count(*)::int` })
@@ -24,13 +26,13 @@ router.get("/stats/summary", async (req, res) => {
       .from(categoriesTable);
 
     res.json({
-      totalProjects: totals.totalProjects ?? 0,
-      completedProjects: totals.completedProjects ?? 0,
-      ongoingProjects: totals.ongoingProjects ?? 0,
-      plannedProjects: totals.plannedProjects ?? 0,
+      totalProjects: projects.length,
+      completedProjects: countStatus("completed"),
+      ongoingProjects: countStatus("ongoing"),
+      plannedProjects: countStatus("planned"),
       totalRegions: totalRegions ?? 0,
       totalCategories: totalCategories ?? 0,
-      featuredCount: totals.featuredCount ?? 0,
+      featuredCount: projects.filter((p) => p.featured).length,
     });
   } catch (err) {
     req.log.error(err);

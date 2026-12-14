@@ -12,7 +12,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { ProjectImage } from "@/components/ProjectImage";
 import { statusLabel } from "@/lib/project-format";
 
-const GOV_PHOTOS = "https://corridorandriverside.gov.et/images";
+const CORRIDOR_PHOTOS = `${import.meta.env.BASE_URL}images/home`;
 const PHOTO_CREDIT = "Photos: Addis Ababa Corridor & Riverside Project (corridorandriverside.gov.et)";
 
 const hideBrokenImage = (e: React.SyntheticEvent<HTMLImageElement>) => {
@@ -41,7 +41,7 @@ export default function Home() {
       {/* ── Hero ─────────────────────────────────────────────── */}
       <section className="relative min-h-[78vh] flex items-end overflow-hidden bg-slate-950">
         <img
-          src={`${GOV_PHOTOS}/CorridorImages/Img4.jpg`}
+          src={`${CORRIDOR_PHOTOS}/corridor-hero.webp`}
           alt="Addis Ababa at night, seen from above"
           fetchPriority="high"
           onError={hideBrokenImage}
@@ -156,14 +156,14 @@ export default function Home() {
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 md:grid-rows-2 gap-2 md:h-[520px]">
             {[
-              { src: "CorridorImages/Img1.jpg", alt: "Addis Ababa corridor at night", cls: "col-span-2 md:row-span-2 h-60 md:h-auto" },
-              { src: "CorridorImages/Img9.jpg", alt: "Rebuilt boulevard in Addis Ababa", cls: "col-span-2 h-40 md:h-auto" },
-              { src: "CorridorImages/Img13.jpg", alt: "New streetscape in Addis Ababa", cls: "h-36 md:h-auto" },
-              { src: "IM5.jpg", alt: "Riverside park in Addis Ababa", cls: "h-36 md:h-auto" },
+              { src: "corridor-1.webp", alt: "Traffic passing a landscaped roundabout lined with African flags in Addis Ababa", cls: "col-span-2 md:row-span-2 h-60 md:h-auto" },
+              { src: "corridor-2.webp", alt: "African flags along a rebuilt road in Addis Ababa", cls: "col-span-2 h-40 md:h-auto" },
+              { src: "corridor-3.webp", alt: "Rebuilt junction in Addis Ababa at night, from above", cls: "h-36 md:h-auto" },
+              { src: "corridor-4.webp", alt: "New road with cycle lanes and walkways, from above", cls: "h-36 md:h-auto" },
             ].map(({ src, alt, cls }) => (
               <div key={src} className={`rounded-xl overflow-hidden bg-slate-900 ${cls}`}>
                 <img
-                  src={`${GOV_PHOTOS}/${src}`}
+                  src={`${CORRIDOR_PHOTOS}/${src}`}
                   alt={alt}
                   loading="lazy"
                   onError={hideBrokenImage}

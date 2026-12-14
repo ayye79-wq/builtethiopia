@@ -61,7 +61,7 @@ export const VERIFICATION_CONFIG: Record<VerificationLevel, {
   research: {
     label: "Not yet verified",
     shortLabel: "Unverified",
-    description: "Compiled from public reports. Sources have not been attached or independently checked yet.",
+    description: "Compiled from the sources listed below where available. Not independently checked.",
     dotClass: "bg-slate-400",
     pillClass: "bg-slate-50 border-slate-200",
     textClass: "text-slate-600",
@@ -91,10 +91,25 @@ function fmtDate(iso?: string | null) {
   }
 }
 
-function parseLinks(raw?: string | null): string[] {
+interface SourceLink { title: string; url: string }
+
+/** Accepts a JSON array of URLs or { title, url } objects, or a comma/newline separated list. */
+function parseLinks(raw?: string | null): SourceLink[] {
   if (!raw) return [];
-  try { return JSON.parse(raw) as string[]; } catch { /* fall through */ }
-  return raw.split(/[,\n]/).map(s => s.trim()).filter(Boolean);
+  let items: unknown[];
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    items = Array.isArray(parsed) ? parsed : [parsed];
+  } catch {
+    items = raw.split(/[,\n]/).map(s => s.trim());
+  }
+  return items
+    .map((item) => {
+      if (typeof item === "string") return { title: item, url: item };
+      const { title, url } = (item ?? {}) as Partial<SourceLink>;
+      return { title: title || url || "", url: url ?? "" };
+    })
+    .filter(({ url }) => /^https?:\/\//i.test(url));
 }
 
 /* ─── Compact pill (for project cards, list views) ───────────────────────── */
@@ -197,16 +212,16 @@ export function VerificationPanel({ info }: { info: VerificationInfo }) {
         <div>
           <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-medium mb-1.5">Source links</p>
           <div className="flex flex-col gap-1">
-            {links.map((url, i) => (
+            {links.map(({ title, url }, i) => (
               <a
                 key={i}
                 href={url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`inline-flex items-center gap-1.5 text-xs ${cfg.textClass} hover:underline font-medium`}
+                className={`inline-flex items-start gap-1.5 text-xs ${cfg.textClass} hover:underline font-medium`}
               >
-                <ExternalLink className="h-3 w-3 shrink-0" />
-                <span className="truncate">{url}</span>
+                <ExternalLink className="h-3 w-3 shrink-0 mt-0.5" />
+                <span>{title}</span>
               </a>
             ))}
           </div>

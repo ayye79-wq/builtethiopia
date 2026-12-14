@@ -2,28 +2,11 @@ import { useState } from "react";
 import { Factory, Landmark, Mountain, Route, TreePine, Waves, Building2 } from "lucide-react";
 
 interface ProjectImageSource {
-  slug?: string | null;
   name: string;
   categoryName?: string | null;
   imageUrl?: string | null;
   imageAltText?: string | null;
 }
-
-/**
- * Photos that replace the hotlinked URL in the database. Paths are relative to
- * public/images; full URLs are used as they are.
- * `null` means the stored photo shows something else, so use the category tile.
- */
-const OVERRIDES: Record<string, string | null> = {
-  "addis-ababa-corridor-development": "projects/addis-corridor.webp",
-  "sheger-river-restoration": "projects/sheger-riverside.webp",
-  // Stored URL is dead. Pexels licence.
-  "lalibela-rock-hewn-churches":
-    "https://images.pexels.com/photos/7438884/pexels-photo-7438884.jpeg?auto=compress&cs=tinysrgb&w=1280",
-  "harar-jugol-walled-city": "projects/harar-jugol.webp",
-  // Stored photo is of Hawassa Industrial Park, a different project.
-  "bole-lemi-industrial-park": null,
-};
 
 const CATEGORY_TILES: Array<[RegExp, React.ElementType, string]> = [
   [/heritage/i, Landmark, "from-amber-800 to-stone-900"],
@@ -34,12 +17,11 @@ const CATEGORY_TILES: Array<[RegExp, React.ElementType, string]> = [
   [/corridor/i, Route, "from-orange-800 to-stone-900"],
 ];
 
-export function projectImageUrl(project: ProjectImageSource): string | null {
-  const override = OVERRIDES[project.slug ?? ""];
-  if (override === null) return null;
-  if (override?.startsWith("https://")) return override;
-  if (override) return `${import.meta.env.BASE_URL}images/${override}`;
-  return project.imageUrl || null;
+/** Site photos are stored as "/images/…" and served from wherever the app is mounted. */
+export function projectImageUrl(project: { imageUrl?: string | null }): string | null {
+  const url = project.imageUrl;
+  if (url?.startsWith("/")) return `${import.meta.env.BASE_URL}${url.slice(1)}`;
+  return url || null;
 }
 
 /** Project photo that falls back to a category tile, never to an unrelated stock photo. */

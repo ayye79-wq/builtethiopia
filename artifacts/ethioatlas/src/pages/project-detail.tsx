@@ -205,9 +205,21 @@ export default function ProjectDetail() {
               <div className="rounded-2xl overflow-hidden aspect-video bg-muted">
                 <ProjectImage project={project} />
               </div>
-              {project.imageCredit && projectImageUrl(project) === project.imageUrl && (
+              {project.imageCredit && projectImageUrl(project) && (
                 <p className="text-xs text-muted-foreground mt-1.5 text-right pr-1">
-                  Photo: {project.imageCredit}
+                  Photo:{" "}
+                  {project.imageSourceUrl ? (
+                    <a
+                      href={project.imageSourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline hover:text-foreground"
+                    >
+                      {project.imageCredit}
+                    </a>
+                  ) : (
+                    project.imageCredit
+                  )}
                 </p>
               )}
             </div>

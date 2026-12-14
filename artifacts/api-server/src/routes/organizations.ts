@@ -2,6 +2,8 @@ import { Router } from "express";
 import { db, organizationsTable, projectsTable, categoriesTable, regionsTable } from "@workspace/db";
 import { eq, ilike, sql, and, type SQL } from "drizzle-orm";
 
+import { withRecord } from "../data/project-records";
+
 const VALID_ORG_TYPES = ["ministry", "agency", "enterprise", "regional", "city", "university", "other"] as const;
 type OrgType = (typeof VALID_ORG_TYPES)[number];
 
@@ -64,17 +66,7 @@ router.get("/organizations/:slug", async (req, res) => {
       return;
     }
 
-    const [stats] = await db
-      .select({
-        totalProjects: sql<number>`count(*)::int`,
-        completedProjects: sql<number>`sum(case when ${projectsTable.status} = 'completed' then 1 else 0 end)::int`,
-        ongoingProjects: sql<number>`sum(case when ${projectsTable.status} = 'ongoing' then 1 else 0 end)::int`,
-        plannedProjects: sql<number>`sum(case when ${projectsTable.status} = 'planned' then 1 else 0 end)::int`,
-      })
-      .from(projectsTable)
-      .where(eq(projectsTable.organizationId, org.id));
-
-    const projects = await db
+    const rows = await db
       .select({
         id: projectsTable.id,
         name: projectsTable.name,
@@ -88,20 +80,23 @@ router.get("/organizations/:slug", async (req, res) => {
         completionYear: projectsTable.completionYear,
         imageUrl: projectsTable.imageUrl,
         createdAt: projectsTable.createdAt,
+        updatedAt: projectsTable.updatedAt,
       })
       .from(projectsTable)
       .leftJoin(categoriesTable, eq(projectsTable.categoryId, categoriesTable.id))
       .leftJoin(regionsTable, eq(projectsTable.regionId, regionsTable.id))
       .where(eq(projectsTable.organizationId, org.id))
       .orderBy(projectsTable.createdAt);
+    const projects = rows.map(withRecord);
+    const countStatus = (status: string) => projects.filter((p) => p.status === status).length;
 
     res.json({
       ...org,
       stats: {
-        totalProjects: stats?.totalProjects ?? 0,
-        completedProjects: stats?.completedProjects ?? 0,
-        ongoingProjects: stats?.ongoingProjects ?? 0,
-        plannedProjects: stats?.plannedProjects ?? 0,
+        totalProjects: projects.length,
+        completedProjects: countStatus("completed"),
+        ongoingProjects: countStatus("ongoing"),
+        plannedProjects: countStatus("planned"),
       },
       projects,
     });

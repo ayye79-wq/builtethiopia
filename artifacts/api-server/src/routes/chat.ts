@@ -3,6 +3,7 @@ import OpenAI from "openai";
 import { db, chatMessagesTable, projectsTable, categoriesTable, regionsTable } from "@workspace/db";
 import { eq } from "drizzle-orm";
 import { SendChatMessageBody, GetChatHistoryQueryParams } from "@workspace/api-zod";
+import { withRecord } from "../data/project-records";
 import { aiRateLimit, MAX_PROMPT_LENGTH } from "../middlewares/rateLimit";
 
 const router = Router();
@@ -14,23 +15,28 @@ const openai = new OpenAI({
 
 /** The guide may only describe what is actually in the database, so build its brief from there. */
 async function buildSystemPrompt(): Promise<string> {
-  const projects = await db
+  const rows = await db
     .select({
+      slug: projectsTable.slug,
+      updatedAt: projectsTable.updatedAt,
       name: projectsTable.name,
       status: projectsTable.status,
       category: categoriesTable.name,
-      region: regionsTable.name,
-      year: projectsTable.completionYear,
-      investment: projectsTable.investmentAmount,
-      summary: projectsTable.shortDescription,
+      regionName: regionsTable.name,
+      completionYear: projectsTable.completionYear,
+      investmentAmount: projectsTable.investmentAmount,
+      shortDescription: projectsTable.shortDescription,
+      description: projectsTable.description,
     })
     .from(projectsTable)
     .leftJoin(categoriesTable, eq(projectsTable.categoryId, categoriesTable.id))
     .leftJoin(regionsTable, eq(projectsTable.regionId, regionsTable.id));
 
+  const projects = rows.map(withRecord);
+
   const records = projects
     .map((p) =>
-      [p.name, p.category, p.region, p.status, p.year, p.investment, p.summary]
+      [p.name, p.category, p.regionName, p.status, p.completionYear, p.investmentAmount, p.shortDescription, p.description]
         .filter((v) => v !== null && v !== "")
         .join(" | "),
     )
@@ -38,7 +44,7 @@ async function buildSystemPrompt(): Promise<string> {
 
   return `You are Fantoli, the AI guide for BuiltEthiopia, an independent atlas of development projects and heritage sites in Ethiopia. The site is a work in progress.
 
-These are the ${projects.length} records currently in the atlas. They were compiled from public reports and have not been independently verified:
+These are the ${projects.length} records currently in the atlas. They were compiled from government and UNESCO pages, linked on each project page, and have not been independently verified:
 ${records}
 
 Rules:

@@ -11,6 +11,7 @@ import {
   GetProjectsMapDataQueryParams,
 } from "@workspace/api-zod";
 import { requireCrmAuth, requireCrmRole } from "../middlewares/crmAuth";
+import { seedValues, withAttractionRecord, withRecord } from "../data/project-records";
 
 const router = Router();
 
@@ -70,24 +71,30 @@ router.get("/projects/map", async (req, res) => {
       const reg = await db.select().from(regionsTable).where(eq(regionsTable.slug, query.region)).limit(1);
       if (reg.length) conditions.push(eq(projectsTable.regionId, reg[0].id));
     }
-    if (query.status) conditions.push(eq(projectsTable.status, query.status));
 
     const projects = await db
       .select({
         id: projectsTable.id,
         name: projectsTable.name,
+        slug: projectsTable.slug,
         latitude: projectsTable.latitude,
         longitude: projectsTable.longitude,
         categoryId: projectsTable.categoryId,
         categoryName: categoriesTable.name,
         status: projectsTable.status,
         imageUrl: projectsTable.imageUrl,
+        updatedAt: projectsTable.updatedAt,
       })
       .from(projectsTable)
       .leftJoin(categoriesTable, eq(projectsTable.categoryId, categoriesTable.id))
       .where(conditions.length ? and(...conditions) : undefined);
 
-    res.json(projects);
+    res.json(
+      projects
+        .map(withRecord)
+        .filter((p) => !query.status || p.status === query.status)
+        .map(({ slug: _slug, updatedAt: _updatedAt, ...p }) => p),
+    );
   } catch (err) {
     req.log.error(err);
     res.status(400).json({ error: "Bad request" });
@@ -104,7 +111,7 @@ router.get("/projects/featured", async (req, res) => {
       .where(eq(projectsTable.featured, true))
       .limit(6);
 
-    res.json(projects.map(serializeProject));
+    res.json(projects.map((p) => serializeProject(withRecord(p))));
   } catch (err) {
     req.log.error(err);
     res.status(500).json({ error: "Internal server error" });
@@ -124,7 +131,6 @@ router.get("/projects", async (req, res) => {
       const reg = await db.select().from(regionsTable).where(eq(regionsTable.slug, query.region)).limit(1);
       if (reg.length) conditions.push(eq(projectsTable.regionId, reg[0].id));
     }
-    if (query.status) conditions.push(eq(projectsTable.status, query.status));
     if (query.search) conditions.push(ilike(projectsTable.name, `%${query.search}%`));
     if (query.featured !== undefined) conditions.push(eq(projectsTable.featured, query.featured));
 
@@ -135,7 +141,12 @@ router.get("/projects", async (req, res) => {
       .leftJoin(regionsTable, eq(projectsTable.regionId, regionsTable.id))
       .where(conditions.length ? and(...conditions) : undefined);
 
-    res.json(projects.map(serializeProject));
+    res.json(
+      projects
+        .map(withRecord)
+        .filter((p) => !query.status || p.status === query.status)
+        .map(serializeProject),
+    );
   } catch (err) {
     req.log.error(err);
     res.status(400).json({ error: "Bad request" });
@@ -177,8 +188,8 @@ router.get("/projects/:id", async (req, res) => {
       .where(eq(attractionsTable.projectId, id));
 
     return void res.json({
-      ...serializeProject(project as unknown as Record<string, unknown>),
-      attractions,
+      ...serializeProject(withRecord(project)),
+      attractions: attractions.map((a) => withAttractionRecord(project, a)),
     });
   } catch (err) {
     req.log.error(err);
@@ -191,10 +202,13 @@ router.patch("/projects/:id", ...requireEditor, async (req, res) => {
     const { id } = UpdateProjectParams.parse(req.params);
     const body = UpdateProjectBody.parse(req.body);
     const { verifiedAt, updatedAt, ...rest } = body;
+    const [current] = await db.select().from(projectsTable).where(eq(projectsTable.id, id)).limit(1);
+    if (!current) return void res.status(404).json({ error: "Not found" });
     const updateValues = {
+      ...seedValues(current),
       ...rest,
       ...(verifiedAt !== undefined ? { verifiedAt: verifiedAt === null ? null : new Date(verifiedAt) } : {}),
-      ...(updatedAt !== undefined ? { updatedAt: updatedAt === null ? null : new Date(updatedAt) } : {}),
+      updatedAt: updatedAt ? new Date(updatedAt) : new Date(),
     };
     const [project] = await db
       .update(projectsTable)
