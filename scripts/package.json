@@ -6,6 +6,7 @@
   "scripts": {
     "hello": "tsx ./src/hello.ts",
     "seed-milestones": "tsx ./src/seed-milestones.ts",
+    "add-december-2026-projects": "tsx ./src/add-december-2026-projects.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "devDependencies": {

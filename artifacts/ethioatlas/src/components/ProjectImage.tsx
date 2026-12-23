@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Factory, Landmark, Mountain, Route, TreePine, Waves, Building2 } from "lucide-react";
+import { Factory, Landmark, Mountain, Route, TreePine, Waves, Building2, Zap } from "lucide-react";
 
 interface ProjectImageSource {
   name: string;
@@ -14,6 +14,7 @@ const CATEGORY_TILES: Array<[RegExp, React.ElementType, string]> = [
   [/tourism/i, Mountain, "from-emerald-800 to-slate-950"],
   [/river|water/i, Waves, "from-cyan-800 to-slate-950"],
   [/urban/i, TreePine, "from-rose-900 to-slate-950"],
+  [/energy/i, Zap, "from-purple-900 to-slate-950"],
   [/corridor/i, Route, "from-orange-800 to-stone-900"],
 ];
 

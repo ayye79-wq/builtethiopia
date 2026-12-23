@@ -284,6 +284,15 @@ const RECORDS: Record<string, ProjectRecord> = {
   },
 };
 
+/**
+ * Projects spanning more than one region. The table holds one region per
+ * project, so `label` is shown while the row still points at `listedAs`.
+ */
+const MULTI_REGION: Record<string, { listedAs: string; label: string }> = {
+  "prime-1-phase-1-lot-3": { listedAs: "SNNPR", label: "South Ethiopia, Central Ethiopia and Gambella" },
+  "adele-off-grid-solar-lot-2": { listedAs: "Oromia", label: "Somali and Oromia" },
+};
+
 type Row = { slug: string; updatedAt?: Date | string | null };
 
 function recordFor(row: Row): ProjectRecord | undefined {
@@ -306,10 +315,11 @@ function columnValues(record: ProjectRecord) {
 /** Layer the researched values over a row, limited to the columns that row selected. */
 export function withRecord<T extends Row>(row: T): T {
   const record = recordFor(row);
-  const regionName = RECORDS[row.slug]?.regionName;
+  const regionName = RECORDS[row.slug]?.regionName ?? MULTI_REGION[row.slug]?.label;
+  const listedAs = MULTI_REGION[row.slug]?.listedAs ?? "SNNPR";
   const values = {
     ...(record ? { ...columnValues(record), updatedAt: RESEARCHED_AT } : {}),
-    ...(regionName && "regionName" in row && row.regionName === "SNNPR" ? { regionName } : {}),
+    ...(regionName && "regionName" in row && row.regionName === listedAs ? { regionName } : {}),
   };
   return {
     ...row,
