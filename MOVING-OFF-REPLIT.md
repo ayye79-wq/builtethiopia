@@ -52,9 +52,8 @@ forms, chat messages and admin edits made while testing are real.
 
 - Home, Projects, Map and a project page load, including after a refresh.
 - `/projects/14` shows "South Ethiopia, Central Ethiopia and Gambella".
-- Visitor addresses: the AI and form limits count per visitor. In Render's logs
-  or with a test, confirm two different networks are counted separately. If
-  they are not, raise `TRUST_PROXY_HOPS` by one and test again.
+- Form limit: seven empty posts to `/api/submissions` within ten minutes should
+  return 400 five times, then 429. Empty forms are rejected and save nothing.
 
 ## 5. Switch the domain
 

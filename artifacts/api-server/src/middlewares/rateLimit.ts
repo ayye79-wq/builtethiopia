@@ -1,5 +1,14 @@
 import type { NextFunction, Request, Response } from "express";
 
+// Render's proxies change from request to request, so req.ip can't tell visitors
+// apart there. Name the header the host itself sets with the visitor's address.
+// Only set this where the host overwrites whatever the visitor sends.
+const clientIpHeader = process.env.CLIENT_IP_HEADER;
+
+function visitorKey(req: Request): string {
+  return (clientIpHeader && req.get(clientIpHeader)) || req.ip || "unknown";
+}
+
 interface Bucket {
   count: number;
   resetAt: number;
@@ -22,7 +31,7 @@ export function rateLimit({ windowMs, max }: { windowMs: number; max: number }) 
       }
     }
 
-    const key = req.ip ?? "unknown";
+    const key = visitorKey(req);
     let bucket = buckets.get(key);
     if (!bucket || bucket.resetAt <= now) {
       bucket = { count: 0, resetAt: now + windowMs };
