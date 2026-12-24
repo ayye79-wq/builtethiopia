@@ -11,6 +11,8 @@ export VITE_CLERK_PUBLISHABLE_KEY="${VITE_CLERK_PUBLISHABLE_KEY:-${CLERK_PUBLISH
 
 (
   cd artifacts/ethioatlas
+  # Stops Git Bash on Windows rewriting "/" to its install folder.
+  export MSYS2_ENV_CONV_EXCL=BASE_PATH
   export PORT=22023 BASE_PATH=/ NODE_ENV=production
   ./node_modules/.bin/tsx scripts/generate-sitemap.ts
   ./node_modules/.bin/vite build --config vite.config.ts
