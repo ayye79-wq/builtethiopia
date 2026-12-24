@@ -5,6 +5,7 @@ import { clerkMiddleware } from "@clerk/express";
 import { publishableKeyFromHost } from "@clerk/shared/keys";
 import router from "./routes";
 import { logger } from "./lib/logger";
+import { serveSite } from "./lib/serve-site";
 import {
   CLERK_PROXY_PATH,
   clerkProxyMiddleware,
@@ -13,8 +14,9 @@ import {
 
 const app: Express = express();
 
-// One proxy hop (the hosting load balancer), so req.ip is the visitor.
-app.set("trust proxy", 1);
+// Proxies between the visitor and this server, so req.ip is the visitor. Too low
+// and everyone shares one rate limit; too high and visitors can fake their IP.
+app.set("trust proxy", Number(process.env.TRUST_PROXY_HOPS ?? 1));
 
 app.use(
   pinoHttp({
@@ -54,5 +56,6 @@ if (process.env.CLERK_PUBLISHABLE_KEY) {
 }
 
 app.use("/api", router);
+serveSite(app);
 
 export default app;

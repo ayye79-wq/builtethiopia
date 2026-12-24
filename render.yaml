@@ -1,0 +1,36 @@
+# One Render web service that runs both the website and the API.
+# Values marked "sync: false" are typed into Render, never stored here.
+# See MOVING-OFF-REPLIT.md.
+services:
+  - type: web
+    name: builtethiopia
+    runtime: node
+    region: virginia # nearest the database (us-east-1); cannot be changed later
+    plan: 0.5c-512mb
+    buildCommand: bash scripts/build-site.sh
+    startCommand: node --enable-source-maps artifacts/api-server/dist/index.mjs
+    healthCheckPath: /api/healthz
+    autoDeployTrigger: commit
+    envVars:
+      - key: NODE_VERSION
+        value: "24.15.0"
+      - key: SERVE_SITE
+        value: "true"
+      - key: TRUST_PROXY_HOPS
+        value: "1"
+      - key: DATABASE_URL
+        sync: false
+      - key: CLERK_PUBLISHABLE_KEY
+        sync: false
+      - key: CLERK_SECRET_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: RESEND_FROM_EMAIL
+        sync: false
+      - key: RESEND_TO_EMAIL
+        sync: false
+      - key: REFRESH_SECRET
+        generateValue: true

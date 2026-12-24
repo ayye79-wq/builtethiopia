@@ -1,17 +1,12 @@
 import { Router, type NextFunction, type Request, type Response } from "express";
-import OpenAI from "openai";
 import { db, chatMessagesTable, projectsTable, categoriesTable, regionsTable } from "@workspace/db";
 import { eq } from "drizzle-orm";
 import { SendChatMessageBody, GetChatHistoryQueryParams } from "@workspace/api-zod";
 import { withRecord } from "../data/project-records";
+import { openai, requireAi } from "../lib/openai";
 import { aiRateLimit, MAX_PROMPT_LENGTH } from "../middlewares/rateLimit";
 
 const router = Router();
-
-const openai = new OpenAI({
-  baseURL: process.env.AI_INTEGRATIONS_OPENAI_BASE_URL,
-  apiKey: process.env.AI_INTEGRATIONS_OPENAI_API_KEY,
-});
 
 /** The guide may only describe what is actually in the database, so build its brief from there. */
 async function buildSystemPrompt(): Promise<string> {
@@ -65,7 +60,7 @@ function rejectLongMessage(req: Request, res: Response, next: NextFunction): voi
 }
 
 // Streaming endpoint — SSE
-router.post("/chat/message/stream", ...aiRateLimit, rejectLongMessage, async (req, res) => {
+router.post("/chat/message/stream", requireAi, ...aiRateLimit, rejectLongMessage, async (req, res) => {
   res.setHeader("Content-Type", "text/event-stream");
   res.setHeader("Cache-Control", "no-cache");
   res.setHeader("Connection", "keep-alive");
@@ -120,7 +115,7 @@ router.post("/chat/message/stream", ...aiRateLimit, rejectLongMessage, async (re
 });
 
 // Legacy non-streaming endpoint (kept for backwards compatibility)
-router.post("/chat/message", ...aiRateLimit, rejectLongMessage, async (req, res) => {
+router.post("/chat/message", requireAi, ...aiRateLimit, rejectLongMessage, async (req, res) => {
   try {
     const body = SendChatMessageBody.parse(req.body);
     const { message, sessionId } = body;

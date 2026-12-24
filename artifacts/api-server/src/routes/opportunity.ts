@@ -1,16 +1,11 @@
 import { Router } from "express";
-import OpenAI from "openai";
 import { db, projectsTable, categoriesTable, regionsTable } from "@workspace/db";
 import { sql, eq } from "drizzle-orm";
 import { withRecord } from "../data/project-records";
+import { openai, requireAi } from "../lib/openai";
 import { aiRateLimit, MAX_PROMPT_LENGTH } from "../middlewares/rateLimit";
 
 const router = Router();
-
-const openai = new OpenAI({
-  baseURL: process.env.AI_INTEGRATIONS_OPENAI_BASE_URL,
-  apiKey: process.env.AI_INTEGRATIONS_OPENAI_API_KEY,
-});
 
 function buildContextSummary(
   regionStats: Array<{ regionName: string | null; categoryName: string | null; count: number }>,
@@ -86,7 +81,7 @@ Rules:
 - Never fabricate statistics; use what is in the data or well-known Ethiopia facts
 - Respond ONLY with the JSON object — no preamble, no markdown code blocks`;
 
-router.post("/opportunity/analyze", ...aiRateLimit, async (req, res) => {
+router.post("/opportunity/analyze", requireAi, ...aiRateLimit, async (req, res) => {
   try {
     const { mode, query, budget, region } = (req.body ?? {}) as {
       mode: "investor" | "diaspora" | "government";
