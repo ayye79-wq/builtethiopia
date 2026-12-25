@@ -25,6 +25,19 @@ const INSTITUTION_TYPES = [
   "Other Government Body",
 ] as const;
 
+const HTML_ENTITIES: Record<string, string> = {
+  "&": "&amp;",
+  "<": "&lt;",
+  ">": "&gt;",
+  '"': "&quot;",
+  "'": "&#39;",
+};
+
+/** Visitors write these fields, so none of them may add markup to the email. */
+function escapeHtml(value: string): string {
+  return value.replace(/[&<>"']/g, (c) => HTML_ENTITIES[c]!);
+}
+
 router.post("/contact/government", formRateLimit, async (req, res) => {
   const {
     organizationName,
@@ -49,7 +62,8 @@ router.post("/contact/government", formRateLimit, async (req, res) => {
   ];
 
   for (const [field, label] of required) {
-    if (!req.body[field]?.trim()) {
+    const value: unknown = req.body?.[field];
+    if (typeof value !== "string" || !value.trim()) {
       res.status(400).json({ error: `${label} is required.` });
       return;
     }
@@ -83,38 +97,38 @@ router.post("/contact/government", formRateLimit, async (req, res) => {
   <table style="width: 100%; border-collapse: collapse; margin-bottom: 28px;">
     <tr>
       <td style="padding: 10px 0; border-bottom: 1px solid #e2e8f0; width: 40%; font-size: 11px; font-weight: bold; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px;">Purpose</td>
-      <td style="padding: 10px 0; border-bottom: 1px solid #e2e8f0; font-size: 14px; color: #d97706; font-weight: bold;">${purpose}</td>
+      <td style="padding: 10px 0; border-bottom: 1px solid #e2e8f0; font-size: 14px; color: #d97706; font-weight: bold;">${escapeHtml(purpose)}</td>
     </tr>
     <tr>
       <td style="padding: 10px 0; border-bottom: 1px solid #e2e8f0; font-size: 11px; font-weight: bold; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px;">Organization</td>
-      <td style="padding: 10px 0; border-bottom: 1px solid #e2e8f0; font-size: 14px; color: #0f172a;">${organizationName}</td>
+      <td style="padding: 10px 0; border-bottom: 1px solid #e2e8f0; font-size: 14px; color: #0f172a;">${escapeHtml(organizationName)}</td>
     </tr>
     <tr>
       <td style="padding: 10px 0; border-bottom: 1px solid #e2e8f0; font-size: 11px; font-weight: bold; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px;">Institution Type</td>
-      <td style="padding: 10px 0; border-bottom: 1px solid #e2e8f0; font-size: 14px; color: #0f172a;">${institutionType}</td>
+      <td style="padding: 10px 0; border-bottom: 1px solid #e2e8f0; font-size: 14px; color: #0f172a;">${escapeHtml(institutionType)}</td>
     </tr>
     <tr>
       <td style="padding: 10px 0; border-bottom: 1px solid #e2e8f0; font-size: 11px; font-weight: bold; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px;">Contact Person</td>
-      <td style="padding: 10px 0; border-bottom: 1px solid #e2e8f0; font-size: 14px; color: #0f172a;">${contactPerson}</td>
+      <td style="padding: 10px 0; border-bottom: 1px solid #e2e8f0; font-size: 14px; color: #0f172a;">${escapeHtml(contactPerson)}</td>
     </tr>
     <tr>
       <td style="padding: 10px 0; border-bottom: 1px solid #e2e8f0; font-size: 11px; font-weight: bold; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px;">Position / Title</td>
-      <td style="padding: 10px 0; border-bottom: 1px solid #e2e8f0; font-size: 14px; color: #0f172a;">${position}</td>
+      <td style="padding: 10px 0; border-bottom: 1px solid #e2e8f0; font-size: 14px; color: #0f172a;">${escapeHtml(position)}</td>
     </tr>
     <tr>
       <td style="padding: 10px 0; border-bottom: 1px solid #e2e8f0; font-size: 11px; font-weight: bold; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px;">Email</td>
-      <td style="padding: 10px 0; border-bottom: 1px solid #e2e8f0; font-size: 14px; color: #0f172a;"><a href="mailto:${email}" style="color: #d97706;">${email}</a></td>
+      <td style="padding: 10px 0; border-bottom: 1px solid #e2e8f0; font-size: 14px; color: #0f172a;"><a href="mailto:${escapeHtml(email)}" style="color: #d97706;">${escapeHtml(email)}</a></td>
     </tr>
     ${phone ? `
     <tr>
       <td style="padding: 10px 0; border-bottom: 1px solid #e2e8f0; font-size: 11px; font-weight: bold; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px;">Phone</td>
-      <td style="padding: 10px 0; border-bottom: 1px solid #e2e8f0; font-size: 14px; color: #0f172a;">${phone}</td>
+      <td style="padding: 10px 0; border-bottom: 1px solid #e2e8f0; font-size: 14px; color: #0f172a;">${escapeHtml(String(phone))}</td>
     </tr>` : ""}
   </table>
 
   <div style="background: #f8fafc; border-left: 3px solid #d97706; padding: 20px; margin-bottom: 32px;">
     <p style="font-size: 11px; font-weight: bold; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px; margin: 0 0 12px;">Message</p>
-    <p style="font-size: 14px; color: #334155; line-height: 1.7; margin: 0; white-space: pre-wrap;">${message.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</p>
+    <p style="font-size: 14px; color: #334155; line-height: 1.7; margin: 0; white-space: pre-wrap;">${escapeHtml(message)}</p>
   </div>
 
   <div style="border-top: 1px solid #e2e8f0; padding-top: 20px;">
@@ -162,7 +176,7 @@ router.post("/contact/government", formRateLimit, async (req, res) => {
         from: process.env.RESEND_FROM_EMAIL ?? "BuiltEthiopia <onboarding@resend.dev>",
         to: [process.env.RESEND_TO_EMAIL ?? "hello@builtethiopia.com"],
         reply_to: email,
-        subject: `[${purpose}] ${organizationName} — ${contactPerson}`,
+        subject: `[${purpose}] ${organizationName} — ${contactPerson}`.replace(/\s+/g, " "),
         html: htmlBody,
         text: textBody,
       }),
